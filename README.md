@@ -1,6 +1,6 @@
 # Sundial
 
-Our 10-623 project: teach SD3.5-Medium to put the light where the prompt asks, using a reward that
+Teach SD3.5-Medium to put the light where the prompt asks, using a reward that
 *measures* the shadows in each image (reinforcement learning with Flow-GRPO).
 
 **Where we are:** the data stage. This repo builds the prompt set and the human-labelled image set,
