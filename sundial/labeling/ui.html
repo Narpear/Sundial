@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundial Labeling</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --panel: #ffffff; --fg: #1f1e1b; --muted: #6d6a63; --line: #e2dfd6;
+    --accent: #c2410c; --accent-soft: #fdeee6; --ok: #2f7d4f; --warn: #b45309; --key: #efece4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --panel: #22201d; --fg: #eeebe4; --muted: #a39f95; --line: #36332e;
+            --accent: #fb923c; --accent-soft: #3a2518; --ok: #6cc28f; --warn: #f0a94d; --key: #2e2b27; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  header { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: 0.01em; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; width: 260px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 10px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .stage { display: flex; flex-direction: column; gap: 12px; }
+  .imgbox { position: relative; display: flex; justify-content: center; align-items: center; min-height: 420px;
+            background: var(--key); border-radius: 8px; overflow: hidden; }
+  .imgbox img { max-width: 100%; max-height: 66vh; display: block; }
+  .flash { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; font-size: 13px;
+           background: var(--panel); border: 1px solid var(--line); opacity: 0; transition: opacity .25s; }
+  .flash.show { opacity: 1; }
+  .flash.err { color: var(--warn); border-color: var(--warn); }
+  .q { font-weight: 600; text-align: center; }
+  .buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .buttons { grid-template-columns: repeat(2, 1fr); } }
+  button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 10px 8px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button .k { display: inline-block; min-width: 22px; margin-top: 4px; padding: 0 6px; border-radius: 5px;
+              background: var(--key); color: var(--muted); font-size: 12px; }
+  button b { display: block; }
+  .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  .side h2 { font-size: 14px; margin: 0 0 8px; }
+  .side dl { margin: 0; }
+  .side dt { font-weight: 600; margin-top: 8px; }
+  .side dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .diagrams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+  .diagrams figure { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+  .diagrams svg { width: 100%; height: auto; border-radius: 6px; background: var(--key); }
+  .others { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .chip { padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; }
+  .done { text-align: center; padding: 48px 16px; }
+  .done h2 { margin: 0 0 8px; }
+  code { background: var(--key); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sundial labeling <span id="who"></span></h1>
+    <div class="row"><div class="bar"><div id="fill"></div></div><span class="count" id="count"></span></div>
+  </header>
+
+  <main class="panel stage">
+    <div id="work">
+      <div class="imgbox"><img id="img" alt="image to label"><div class="flash" id="flash"></div></div>
+      <p class="q" id="question">Which side of the image is the sunlight coming from?</p>
+      <div class="others" id="others" hidden></div>
+      <div class="buttons" id="buttons"></div>
+      <div class="row" style="margin-top:10px">
+        <span class="muted" id="last"></span>
+        <button id="undo">Undo <span class="k">Z</span></button>
+      </div>
+    </div>
+    <div class="done" id="done" hidden>
+      <h2>All done.</h2>
+      <p id="donemsg"></p>
+    </div>
+  </main>
+
+  <aside class="panel side">
+    <h2>How to decide</h2>
+    <div class="diagrams" aria-hidden="true">
+      <figure>
+        <svg viewBox="0 0 120 80"><circle cx="16" cy="16" r="9" fill="#f5b301"/>
+          <line x1="0" y1="62" x2="120" y2="62" stroke="#8a857b" stroke-width="1"/>
+          <polygon points="58,62 68,62 104,70 92,70" fill="#3b3833" opacity=".75"/>
+          <rect x="54" y="30" width="14" height="32" rx="2" fill="#c2410c"/></svg>
+        <figcaption><b>Left</b>: shadow falls right</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 120 80"><circle cx="104" cy="16" r="9" fill="#f5b301"/>
+          <line x1="0" y1="62" x2="120" y2="62" stroke="#8a857b" stroke-width="1"/>
+          <polygon points="52,62 62,62 28,70 16,70" fill="#3b3833" opacity=".75"/>
+          <rect x="52" y="30" width="14" height="32" rx="2" fill="#c2410c"/></svg>
+        <figcaption><b>Right</b>: shadow falls left</figcaption>
+      </figure>
+    </div>
+    <dl id="help"></dl>
+    <p class="muted" style="font-size:14px">Judge the <b>cast shadow on the ground</b>, not the shading on the object.
+      Go with your first impression, a few seconds per image. Every click is saved immediately; you can stop and
+      come back at any time.</p>
+  </aside>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const KEYS = { ArrowLeft: "left", ArrowRight: "right", n: "none", u: "unclear", c: "conflict" };
+  const KEY_LABEL = { left: "←", right: "→", none: "N", unclear: "U", conflict: "C" };
+  const NAMES = { left: "Left", right: "Right", none: "None", unclear: "Unclear", conflict: "Conflict" };
+  const $ = (id) => document.getElementById(id);
+  let state = null, shownAt = 0, busy = false, preload = new Image();
+
+  async function api(path, body) {
+    const opts = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+    const r = await fetch(path, opts);
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || r.statusText);
+    return data;
+  }
+
+  function flash(text, err) {
+    const f = $("flash");
+    f.textContent = text; f.className = "flash show" + (err ? " err" : "");
+    clearTimeout(flash.t); flash.t = setTimeout(() => (f.className = "flash"), err ? 4000 : 900);
+  }
+
+  function render(s) {
+    state = s;
+    $("who").textContent = s.mode === "adjudicate" ? "· team review" : "· " + s.labeler;
+    $("count").textContent = s.done + " / " + s.total;
+    $("fill").style.width = (s.total ? (100 * s.done / s.total) : 0) + "%";
+    $("last").textContent = s.last ? "Last saved: " + NAMES[s.last.label] : "";
+    const finished = !s.next;
+    $("work").hidden = finished; $("done").hidden = !finished;
+    if (finished) {
+      $("donemsg").innerHTML = s.mode === "adjudicate"
+        ? "All disputed images have a team decision. Run <code>make finalize</code> again."
+        : "Your labels are in <code>data/labels/" + s.set + "/" + s.labeler + ".jsonl</code>. Commit and push that file. " +
+          "You can still press Z to undo the last label.";
+      return;
+    }
+    const others = $("others");
+    if (s.others) {
+      others.hidden = false;
+      others.innerHTML = Object.entries(s.others).map(([k, v]) => `<span class="chip">${k}: ${NAMES[v] || v}</span>`).join("");
+      $("question").textContent = "Team decision: which side is the sunlight coming from?";
+    } else { others.hidden = true; }
+    const img = $("img");
+    if (img.dataset.id !== s.next) {
+      img.src = "/img/" + s.next + ".png"; img.dataset.id = s.next; shownAt = performance.now();
+    }
+    if (s.upcoming) preload.src = "/img/" + s.upcoming + ".png";
+  }
+
+  async function label(l) {
+    if (busy || !state || !state.next) return;
+    busy = true;
+    try {
+      render(await api("/api/label", { image_id: state.next, label: l, sec: (performance.now() - shownAt) / 1000 }));
+      flash("Saved: " + NAMES[l]);
+    } catch (e) { flash("Not saved: " + e.message, true); }
+    finally { busy = false; }
+  }
+
+  async function undo() {
+    if (busy) return;
+    busy = true;
+    try { render(await api("/api/undo", {})); flash("Undone"); }
+    catch (e) { flash("Undo failed: " + e.message, true); }
+    finally { busy = false; }
+  }
+
+  function buildStatic(s) {
+    $("buttons").innerHTML = s.labels.map((l) =>
+      `<button data-l="${l}"><b>${NAMES[l]}</b><span class="k">${KEY_LABEL[l]}</span></button>`).join("");
+    $("buttons").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => label(b.dataset.l)));
+    $("help").innerHTML = s.labels.map((l) => `<dt>${NAMES[l]} <span class="k">${KEY_LABEL[l]}</span></dt><dd>${s.help[l]}</dd>`).join("");
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "z" || e.key === "Z" || e.key === "Backspace") { e.preventDefault(); undo(); return; }
+    const l = KEYS[e.key] || KEYS[e.key.toLowerCase()];
+    if (l) { e.preventDefault(); label(l); }
+  });
+  $("undo").addEventListener("click", undo);
+
+  api("/api/state").then((s) => { buildStatic(s); render(s); })
+    .catch((e) => { document.body.innerHTML = "<p style='padding:24px'>Could not reach the labeling server: " + e.message + "</p>"; });
+})();
+</script>
+</body>
+</html>

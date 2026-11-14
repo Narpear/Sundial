@@ -1,0 +1,47 @@
+# ---- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Secrets
+.env
+*.token
+
+# ---- Code from other projects: cloned by envs/setup_*.sh. Keep only the README and the
+#      .commit files that pin which version we use.
+third_party/*
+!third_party/README.md
+!third_party/*.commit
+
+# ---- Generated images: large, shared as zips on the drive instead of git.
+#      key.json stores each image's fingerprint, so the zip is checked when you label.
+runs/
+data/labelsets/*/images/
+data/*_images.zip
+
+# ---- Demo data (drawn images for trying the pipeline, never real data)
+data/labelsets/demo/
+data/labels/demo/
+data/final/demo/
+
+# ---- Training outputs (later)
+checkpoints/
+wandb/
+*.safetensors
+*.pth
+*.ckpt
+
+# KEEP IN GIT:
+#   data/prompts/                                   the prompt set and its report
+#   data/labelsets/<set>/key.json, set.json, report.md
+#   data/labels/<set>/*.jsonl                       everyone's labels: commit after every session
+#   data/final/<set>/                               final labels and the report

@@ -1,0 +1,26 @@
+# VERIFIER environment: runs the SSIS shadow detector (the reward's eyes). Kept separate because
+# SSIS needs an old PyTorch (1.10) and Python 3.8, which cannot live next to SD3.5's libraries.
+# The training code will talk to it over a local connection, so the two never share an env.
+#
+#   conda env create -f envs/verifier.yml
+#   conda activate sundial-verifier
+#   bash envs/setup_verifier.sh            # builds Detectron2 + SSIS, which conda cannot do alone
+#
+# Not needed for the data step. If Aryaman's smoke-test setup of SSIS used different versions
+# that worked, prefer those and update this file.
+name: sundial-verifier
+channels:
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pip
+  - pytest
+  - git
+  - pip:
+      - --find-links https://download.pytorch.org/whl/torch_stable.html
+      - torch==1.10.1+cu113
+      - torchvision==0.11.2+cu113
+      - numpy<1.24
+      - scipy
+      - pillow
+      - opencv-python

@@ -1,0 +1,33 @@
+# TRAINING environment: generates images with SD3.5-Medium now, and runs RL training (Flow-GRPO)
+# later. Needs an NVIDIA GPU and a recent NVIDIA driver. Also runs everything the data env runs.
+#
+#   conda env create -f envs/train.yml
+#   conda activate sundial-train
+#   python scripts/check_env.py            # confirms the GPU and packages are visible
+#
+# PyTorch comes from the CUDA 12.4 wheel index (works on Linux and Windows).
+# Flow-GRPO itself is added later with envs/setup_train.sh; if its README pins different
+# versions of torch/diffusers/transformers, update this file to match it (its code must work).
+name: sundial-train
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytest
+  - make
+  - git
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.5.1
+      - torchvision==0.20.1
+      - diffusers==0.32.2
+      - transformers==4.47.1
+      - accelerate==1.2.1
+      - peft==0.14.0
+      - sentencepiece
+      - protobuf
+      - huggingface_hub
+      - wandb
+      - ml_collections
+      - absl-py

@@ -1,0 +1,10 @@
+{
+  "set_name": "practice",
+  "purpose": "practice",
+  "source_run": "runs/label_images",
+  "seed": 0,
+  "n_images": 12,
+  "n_original": 12,
+  "n_repeat": 0,
+  "model": "SD3.5-Medium (untuned)"
+}
