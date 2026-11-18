@@ -6,8 +6,9 @@
 #   conda activate sundial-verifier
 #   bash envs/setup_verifier.sh            # builds Detectron2 + SSIS, which conda cannot do alone
 #
-# Not needed for the data step. If Aryaman's smoke-test setup of SSIS used different versions
-# that worked, prefer those and update this file.
+# Not used so far: the base200 check ran SSIS on Modal (sundial/verifier/modal_app.py) with the
+# smoke test's working versions: Python 3.11, torch 2.0.1+cu117, detectron2 @ 247691a, SSIS @ 9a1cac2.
+# If this local env is ever needed, copy those pins and the build fixes listed in modal_app.py.
 name: sundial-verifier
 channels:
   - conda-forge

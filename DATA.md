@@ -103,11 +103,12 @@ a "likely between" range (the 95% confidence range), which is wide for small gro
 | `data/labelsets/<set>/key.json`, `set.json`, `report.md` | which image is which prompt | yes (do not open key.json before you finish) |
 | `data/labels/<set>/<name>.jsonl` | each person's labels | **yes, commit after every session** |
 | `data/final/<set>/` | final labels + report | yes |
+| `data/verifier/<set>/` | SSIS pairs per image, the verifier's answers, its report | yes |
 | `runs/`, `third_party/` | raw images; cloned code | no |
 
 ## 5. How the code is tested
 
-`make test` runs 125 tests in about 10 seconds with only pytest installed. Each checks something with
+`make test` runs 147 tests in about 10 seconds with only pytest installed. Each checks something with
 a known right answer: the kappa code reproduces the standard textbook example (0.210); every prompt
 check is shown to fail on deliberately broken data; the labelling app is tested through its real
 web interface, including that it never sends prompts to the browser; and fake labellers (perfect,
