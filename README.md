@@ -50,7 +50,7 @@ For the training stage later: `bash envs/setup_train.sh` inside `sundial-train` 
 ### 2. Run the tests
 
 ```bash
-make test                              # 125 tests, about 10 seconds
+make test                              # 147 tests, about 10 seconds
 ```
 
 They need nothing but pytest and work in any of the environments. If one fails, stop and tell the
@@ -167,6 +167,22 @@ make finalize                          # again, after adjudicating
 Commit `data/final/base200/` and `data/labels/base200/adjudication.jsonl`.
 Read **`data/final/base200/report.md`**: it starts with a five-line summary.
 `make preview` shows the report before everyone has finished.
+
+### 10. Check the SSIS shadow verifier against our labels (one person, Modal)
+
+SSIS needs old PyTorch and a CUDA build, so it runs on Modal with the image and pins the smoke test
+validated (`sundial/verifier/modal_app.py`). No local GPU needed; about $0.10 of GPU time.
+
+```bash
+pip install modal && modal token new   # once
+make ssis-demo                         # SSIS's own demo photos: it runs and finds pairs
+make ssis                              # all 210 images + mirrors -> data/verifier/base200/pairs.jsonl
+make verifier-eval                     # tune on half, score on the other half -> data/verifier/base200/report.md
+make verifier-overlays                 # masks + arrows drawn on every image -> runs/verifier/base200/overlays/
+```
+
+`make verifier-eval` needs only Python; `pairs.jsonl` is in git, so the others can rerun it without Modal.
+Commit `data/verifier/base200/`.
 
 ---
 
