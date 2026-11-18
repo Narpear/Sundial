@@ -7,7 +7,8 @@ LABELER ?=
 PORT ?= 8765
 
 .PHONY: help env-data env-train env-verifier check-env test prompts images sets pack unpack \
-        practice label status preview finalize adjudicate demo demo-label clean-demo
+        practice label status preview finalize adjudicate demo demo-label clean-demo \
+        ssis-demo ssis verifier-eval verifier-overlays
 
 help:
 	@echo "Steps, in order (README.md explains each one):"
@@ -20,6 +21,7 @@ help:
 	@echo "  7  make practice LABELER=you   together: the 12-image practice round"
 	@echo "  8  make label LABELER=you      alone: label the 210 images"
 	@echo "  9  make status / make finalize / make adjudicate / make finalize"
+	@echo "  10 make ssis-demo / make ssis / make verifier-eval   SSIS on Modal, then score it vs our labels"
 	@echo "Try the labelling page without a GPU: make demo && make demo-label LABELER=you"
 
 # ---- 1. environments
@@ -81,6 +83,20 @@ finalize:
 
 adjudicate:
 	$(PY) scripts/label.py --set $(SET) --adjudicate --port $(PORT)
+
+# ---- 10. the SSIS verifier vs our labels (SSIS runs on Modal: pip install modal && modal token new)
+ssis-demo:
+	modal run sundial/verifier/modal_app.py --step demo
+
+ssis:
+	modal run sundial/verifier/modal_app.py --step detect --set $(SET)
+
+verifier-eval:
+	$(PY) scripts/evaluate_verifier.py --set $(SET)
+
+verifier-overlays:
+	$(PY) scripts/verifier_overlays.py --images data/labelsets/$(SET)/images --run runs/verifier/$(SET) \
+	    --report data/verifier/$(SET)/report.json --sheet runs/verifier/$(SET)/sheet.jpg
 
 # ---- demo: the whole labelling flow on drawn images, no GPU (ignored by git)
 demo:
