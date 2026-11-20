@@ -15,6 +15,8 @@ Thumbs.db
 # ---- Secrets
 .env
 *.token
+*.zip
+b4_sdxl1024_lgtm_r0.25_s0.2/
 
 # ---- Code from other projects: cloned by envs/setup_*.sh. Keep only the README and the
 #      .commit files that pin which version we use.
