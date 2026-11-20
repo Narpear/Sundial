@@ -46,6 +46,15 @@ def build_jobs(rows: list[dict], seeds: int, base_seed: int, run_tag: str) -> li
     return jobs
 
 
+def named_jobs(rows: list[dict], seeds: int, base_seed: int) -> list[dict]:
+    """One job per (prompt, seed) with a readable image id, <prompt id>_s<seed>, so images from different
+    methods on the same prompts and seeds can be matched by file name."""
+    keep = ("prompt", "direction", "split", "template", "phrasing", "objects", "scene", "expects_shadow")
+    return [{"prompt_id": r["id"], "image_id": f"{r['id']}_s{base_seed + k}", "seed": base_seed + k,
+             **{x: r.get(x) for x in keep}}
+            for r in rows for k in range(seeds)]
+
+
 # ------------------------------------------------------------------ GPU code (needs torch + diffusers)
 
 def pick_settings(dtype: str = "auto") -> dict:
@@ -156,10 +165,12 @@ def _to(x, device):
 
 def generate(pipe, jobs: list[dict], embeddings: dict[str, dict], out_dir: Path, steps: int = 40,
              guidance: float = 4.5, size: int = 512, device: str = "cuda", meta: dict | None = None,
-             make_generator=torch_generator) -> int:
+             make_generator=torch_generator, make_latents=None) -> int:
     """Generates one image per job from precomputed embeddings; appends to manifest.jsonl.
     Skips images that already exist, so an interrupted run can be resumed. Returns images written.
-    `make_generator` is replaceable so tests can run without torch."""
+    `make_generator` is replaceable so tests can run without torch. `make_latents(job)`, if given,
+    supplies the starting noise (used by the LGTM baseline). An embeddings entry may also be just
+    {"prompt": text} for pipelines that encode the prompt themselves (SDXL)."""
     img_dir = Path(out_dir) / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if not (img_dir / f"{j['image_id']}.png").exists()]
@@ -168,8 +179,9 @@ def generate(pipe, jobs: list[dict], embeddings: dict[str, dict], out_dir: Path,
     for k, j in enumerate(todo):
         emb = {name: _to(v, device) for name, v in embeddings[j["prompt"]].items()}
         t = time.time()
+        extra = {} if make_latents is None else {"latents": make_latents(j)}
         image = pipe(**emb, num_inference_steps=steps, guidance_scale=guidance, height=size, width=size,
-                     generator=make_generator(j["seed"])).images[0]
+                     generator=make_generator(j["seed"]), **extra).images[0]
         path = img_dir / f"{j['image_id']}.png"
         image.save(path)
         row = {**j, "path": f"images/{path.name}", "steps": steps, "guidance": guidance, "size": size,
