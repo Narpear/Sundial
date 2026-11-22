@@ -61,7 +61,7 @@ def main():
     out = a.out or Path(f"runs/lgtm_sweep_{a.model}")
 
     rows = sorted((json.loads(l) for l in open("data/prompts/prompts.jsonl")
-                   if json.loads(l)["split"] == "train_no_direction"), key=lambda r: r["id"])[:a.n_prompts]
+                   if json.loads(l).get("block") == "train_nodir_single"), key=lambda r: r["id"])[:a.n_prompts]
     jobs = sweep_jobs(rows, N_CHANNELS[a.model], a.seed)
     print(f"{len(jobs)} images ({N_CHANNELS[a.model]} channels x 2 sides x {len(rows)} prompts) -> {out}")
     if out.exists():

@@ -1,6 +1,6 @@
 """Generate the images we label (needs the `sundial-train` conda env and an NVIDIA GPU, 8 GB is enough).
 
-    python scripts/generate_label_images.py            # 200 main + 12 practice images
+    python scripts/generate_label_images.py            # LABEL_SET_SPEC: 120 validation + 12 practice images
     python scripts/generate_label_images.py --resume   # finish an interrupted run
     python scripts/generate_label_images.py --demo     # drawn stand-ins, no GPU (for trying things out)
 

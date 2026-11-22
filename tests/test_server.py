@@ -46,7 +46,7 @@ def test_app_labels_undo_and_resume(label_set):
     set_dir, labels_dir = label_set
     app = LabelingApp(set_dir, labels_dir, "alice")
     s = app.state()
-    assert s["done"] == 0 and s["total"] == 210 and s["next"] and s["upcoming"]
+    assert s["done"] == 0 and s["total"] == 130 and s["next"] and s["upcoming"]
     first = s["next"]
     s = app.label(first, "left", 1.0)
     assert s["done"] == 1 and s["next"] != first and s["last"] == {"image_id": first, "label": "left"}
@@ -113,7 +113,7 @@ def test_http_page_state_and_images(http):
     assert code == 200 and "text/html" in ctype and b"Sundial labeling" in body
     code, _, body = call("/api/state")
     state = json.loads(body)
-    assert state["total"] == 210 and state["labels"] == ["left", "right", "none", "unclear", "conflict"]
+    assert state["total"] == 130 and state["labels"] == ["left", "right", "none", "unclear", "conflict"]
     code, ctype, img = call(f"/img/{state['next']}.png")
     assert code == 200 and ctype == "image/png" and img[:8] == b"\x89PNG\r\n\x1a\n"
 
@@ -155,8 +155,8 @@ def test_full_session_over_http(http):
     s = json.loads(call("/api/state")[2])
     while s["next"]:
         s = json.loads(call("/api/label", {"image_id": s["next"], "label": "left", "sec": 1})[2])
-    assert s["done"] == 210 and s["next"] is None
-    assert len(app.log.current()) == 210
+    assert s["done"] == 130 and s["next"] is None
+    assert len(app.log.current()) == 130
 
 
 # ---- adjudication mode

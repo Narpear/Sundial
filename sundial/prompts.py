@@ -1,220 +1,324 @@
-"""The prompt set: what the model is asked to draw.
+"""The prompt set (v2): what the model is asked to draw, and how it is split. Standard library only.
 
-In RL the model learns from its own images, so the only data we create is a list of prompts.
-Each prompt is built from a fill-in-the-blank sentence (a "wording", also called a template),
-for example:
+In RL the model learns from its own images, so the only data we create is prompts. Every prompt is a
+combination of independent FACTORS:
 
-    "a photo of {object} {scene}, sunlight coming from the {side}"
+    object(s)  x  scene  x  light source  x  wording  x  direction (left / right / none)
 
-and stored with its metadata. The most important field is `direction`: the side the light comes
-from ("left" or "right"), or None if the prompt does not say. Prompts that describe the shadow
-("its shadow falls to the right") still store the side of the LIGHT ("left"), so every part of
-the project uses one convention.
+Any combination is allowed (a giraffe on a kitchen counter under a lamp is fine): we test physics,
+not plausibility. The `direction` field is the side the LIGHT comes from; prompts that name the
+shadow side ("its shadow falls to the right") still store the light side ("left").
 
-ONE LIGHT: every prompt asks for a single dominant light (the sun outdoors, one lamp indoors). Our
-reward reads the direction of shadows and assumes they all come from one light; scenes with several
-lights are outside what it can judge, so we never ask for them.
+HOW GENERALIZATION IS MEASURED
+About a quarter of the values of each factor are HELD OUT: they never appear in training. On top of
+that, 48 object-scene pairs made only of seen values are held out too ("giraffe + dirt road" never
+appears in training, although giraffes and dirt roads do). Test blocks then change one thing at a
+time (see BLOCKS):
+    ID  (in-distribution): seen values, but in held-out object-scene pairs
+    OOD (out-of-distribution): an unseen object, scene, light source or wording, or all of them
+Validation has the same blocks, smaller, with no prompt in common with test.
 
-Splits are groups of prompts with one job each; SPLITS below describes every one in plain words.
-The "test_new_..." splits contain something never used in training (new objects, new scenes or
-new wording), so doing well on them shows the model learned about lighting, not our sentences.
+NO-DIRECTION PROMPTS name no light source at all ("a photo of a bench in a grassy field"), so a
+sunny or an overcast image are both valid; they are judged on physical consistency only.
+
+The whole set is generated at exactly the sizes below, so every prompt has a role.
 """
 from __future__ import annotations
 
-import itertools
 import random
 import re
 
-from sundial.conventions import DIRECTIONS, opposite
+from sundial.conventions import opposite
 
-# ------------------------------------------------------------------ ingredients
+SEED = 0
 
-# Everyday objects (COCO classes) that stand on the ground outdoors and cast a clear shadow.
-TRAIN_OBJECTS = [
-    "bicycle", "motorcycle", "car", "truck", "bus", "bench", "fire hydrant", "stop sign",
-    "parking meter", "chair", "umbrella", "suitcase", "backpack", "potted plant", "skateboard",
-    "surfboard", "horse", "cow", "sheep", "elephant", "giraffe", "teddy bear", "sports ball",
-    "bottle",
-]
-NEW_OBJECTS = ["cat", "dog", "zebra", "bear", "traffic light", "vase", "toilet", "handbag"]
+# ------------------------------------------------------------------ factors (False = seen, True = held out)
 
-# Object groups, only used to describe the data in reports.
-CATEGORY = {
-    "bicycle": "vehicle", "motorcycle": "vehicle", "car": "vehicle", "truck": "vehicle",
-    "bus": "vehicle", "bench": "street object", "fire hydrant": "street object",
-    "stop sign": "street object", "parking meter": "street object", "traffic light": "street object",
-    "chair": "furniture", "potted plant": "furniture", "toilet": "furniture",
-    "umbrella": "bag or accessory", "suitcase": "bag or accessory", "backpack": "bag or accessory",
-    "handbag": "bag or accessory", "skateboard": "sports gear", "surfboard": "sports gear",
-    "sports ball": "sports gear", "horse": "animal", "cow": "animal", "sheep": "animal",
-    "elephant": "animal", "giraffe": "animal", "cat": "animal", "dog": "animal", "zebra": "animal",
-    "bear": "animal", "teddy bear": "small item", "vase": "small item", "bottle": "small item",
-    "cup": "indoor item", "book": "indoor item", "laptop": "indoor item", "clock": "indoor item",
-    "bowl": "indoor item", "apple": "indoor item", "cell phone": "indoor item", "scissors": "indoor item",
+OBJECTS = {  # name -> (kind, held_out). The kind is only used to describe the data.
+    "cow": ("animal", False), "elephant": ("animal", False), "giraffe": ("animal", False),
+    "horse": ("animal", False), "sheep": ("animal", False), "cat": ("animal", False), "bear": ("animal", False),
+    "teddy bear": ("animal", False), "zebra": ("animal", True), "dog": ("animal", True),
+    "car": ("vehicle", False), "bus": ("vehicle", False), "truck": ("vehicle", False),
+    "bicycle": ("vehicle", False), "motorcycle": ("vehicle", True),
+    "bench": ("street object", False), "fire hydrant": ("street object", False),
+    "parking meter": ("street object", False), "stop sign": ("street object", False),
+    "traffic light": ("street object", True),
+    "chair": ("furniture", False), "potted plant": ("furniture", False), "toilet": ("furniture", True),
+    "backpack": ("bag or gear", False), "suitcase": ("bag or gear", False), "umbrella": ("bag or gear", False),
+    "surfboard": ("bag or gear", False), "skateboard": ("bag or gear", False),
+    "sports ball": ("bag or gear", False), "handbag": ("bag or gear", True),
+    "bottle": ("small item", False), "cup": ("small item", False), "bowl": ("small item", False),
+    "book": ("small item", False), "apple": ("small item", False), "cell phone": ("small item", False),
+    "vase": ("small item", True), "clock": ("small item", True), "laptop": ("small item", True),
+    "scissors": ("small item", True),
 }
 
-TRAIN_SCENES = [
-    "on a sandy beach", "in a grassy field", "in an empty parking lot",
-    "on a city sidewalk", "on a dirt road", "in a paved plaza",
-]
-NEW_SCENES = ["on a snowy field", "on a wooden deck", "in a desert"]
+SCENES = {  # phrase -> (setting, held_out)
+    "on a sandy beach": ("outdoor", False), "on a city sidewalk": ("outdoor", False),
+    "in a grassy field": ("outdoor", False), "on a dirt road": ("outdoor", False),
+    "in a paved plaza": ("outdoor", False), "in an empty parking lot": ("outdoor", False),
+    "on a wooden deck": ("outdoor", False), "on a snowy field": ("outdoor", True), "in a desert": ("outdoor", True),
+    "on a wooden desk": ("indoor", False), "on a dining table": ("indoor", False),
+    "on a tiled floor": ("indoor", False), "on a living room rug": ("indoor", False),
+    "on an office floor": ("indoor", False), "on a kitchen counter": ("indoor", True),
+    "on a bedroom carpet": ("indoor", True),
+}
 
-# Wordings. {a} = first object with "a"/"an", {b} = second object, {light} = side the light comes
-# from, {shadow} = the opposite side. Each: id -> (what the sentence talks about, sentence).
-# "light" wordings name where the sun is; "shadow" wordings name where the shadow falls.
-TRAIN_WORDINGS = {
-    "L1": ("light", "a photo of {a} {scene}, sunlight coming from the {light}"),
-    "L2": ("light", "{a} {scene} on a sunny day, lit by the sun from the {light} side"),
-    "L4": ("light", "{a} {scene}, light coming from the {light}"),
-    "L5": ("light", "a photo of {a} {scene}, lit from the {light}"),
-    "S1": ("shadow", "a photo of {a} {scene}, its shadow falls to the {shadow}"),
-    "S2": ("shadow", "{a} {scene} in bright sunlight, casting a shadow toward the {shadow}"),
-    "S4": ("shadow", "{a} {scene}, with its shadow on the {shadow}"),
-    "S5": ("shadow", "a photo of {a} {scene}, the shadow points to the {shadow}"),
-}
-NEW_WORDINGS = {
-    "L3": ("light", "a sunlit photo of {a} {scene}, with the sun low on the {light}"),
-    "S3": ("shadow", "{a} {scene}, its shadow stretching to the {shadow} side of the frame"),
-}
-# Indoor, one lamp: a different kind of light (a nearby lamp instead of the sun), used only for testing.
-INDOOR_OBJECTS = ["cup", "book", "laptop", "clock", "bowl", "apple", "cell phone", "scissors"]
-INDOOR_SCENES = ["on a wooden desk", "on a kitchen counter", "on a dining table", "on a tiled floor"]
-INDOOR_WORDINGS = {
-    "I1": ("light", "{a} {scene}, lit by a single lamp on the {light}"),
-    "I2": ("shadow", "a photo of {a} {scene} under one lamp, its shadow falls to the {shadow}"),
-}
-PAIR_WORDINGS = {
-    "P1": ("light", "a photo of {a} and {b} {scene}, sunlight coming from the {light}"),
-    "P2": ("shadow", "{a} and {b} {scene} in bright sunlight, both casting shadows toward the {shadow}"),
-}
-NO_DIRECTION_WORDINGS = {
-    "N1": ("none", "a photo of {a} {scene} on a sunny day"),
-    "N2": ("none", "{a} {scene} in bright sunlight"),
-    "N4": ("none", "a photo of {a} {scene} in the sun"),
-    "N5": ("none", "{a} {scene} on a bright, clear day"),
-}
-NO_DIRECTION_PAIR_WORDINGS = {"N3": ("none", "a photo of {a} and {b} {scene} on a sunny day")}
-OVERCAST_WORDINGS = {"C1": ("none", "a photo of {a} {scene} on an overcast day, soft diffuse light")}
+SOURCES = {"the sun": False, "a lamp": False, "a spotlight": False, "a flashlight": True, "a lantern": True}
 
-ALL_WORDINGS = {**TRAIN_WORDINGS, **NEW_WORDINGS, **INDOOR_WORDINGS, **PAIR_WORDINGS, **NO_DIRECTION_WORDINGS,
-                **NO_DIRECTION_PAIR_WORDINGS, **OVERCAST_WORDINGS}
-
-# ------------------------------------------------------------------ splits
-
-SPLITS = {
-    "train": "What the model trains on. 24 objects x 6 scenes x 8 wordings x 2 directions.",
-    "test_new_objects": "Training scenes and wordings, but 8 objects never seen in training (e.g. cat, dog).",
-    "test_new_scenes": "Training objects and wordings, but 3 scenes never seen in training (snow, wooden deck, desert).",
-    "test_new_wording": "Training objects and scenes, but 2 sentence wordings never seen in training.",
-    "test_all_new": "New objects, new scenes and new wording at once: the hardest test.",
-    "test_indoor": "Indoor objects on a table or floor lit by one lamp: a different kind of light than the sun.",
-    "train_pairs": "Two objects in one image, with a direction: both shadows must agree.",
-    "test_pairs": "Two new objects in a new scene, with a direction.",
-    "train_no_direction": "One object on a sunny day, no direction asked for.",
-    "train_no_direction_pairs": "Two objects on a sunny day, no direction asked for: the shadows should still agree.",
-    "test_no_direction_pairs": "Two new objects in a new scene, sunny, no direction asked for.",
-    "control_overcast": "Overcast day, soft light. We expect no clear shadow: a sanity check, not training data.",
+# Wordings that name a side. {obj}: "a cow" or "a cow and a bench"; {side}: the light side for
+# "light" wordings, the shadow side for "shadow" wordings. (singular, plural) forms.
+DIR_WORDINGS = {  # id -> (phrasing, singular, plural, held_out)
+    "L1": ("light", "{obj} {scene}, lit by {source} from the {side}", None, False),
+    "L2": ("light", "{obj} {scene}, with {source} on the {side}", None, False),
+    "L3": ("light", "{obj} {scene}, light from {source} coming from the {side}", None, False),
+    "L4": ("light", "a photo of {obj} {scene}, {source} shining from the {side}", None, False),
+    "L5": ("light", "{obj} {scene}, {source} low on the {side}", None, True),
+    "S1": ("shadow", "{obj} {scene} under {source}, its shadow falls to the {side}",
+           "{obj} {scene} under {source}, their shadows fall to the {side}", False),
+    "S2": ("shadow", "a photo of {obj} {scene} lit by {source}, casting a shadow to the {side}",
+           "a photo of {obj} {scene} lit by {source}, casting shadows to the {side}", False),
+    "S3": ("shadow", "{obj} {scene} under {source}, the shadow points to the {side}",
+           "{obj} {scene} under {source}, the shadows point to the {side}", False),
+    "S4": ("shadow", "{obj} {scene} lit by {source}, with its shadow on the {side}",
+           "{obj} {scene} lit by {source}, with their shadows on the {side}", False),
+    "S5": ("shadow", "{obj} {scene} lit by {source}, its shadow stretching to the {side} of the frame",
+           "{obj} {scene} lit by {source}, their shadows stretching to the {side} of the frame", True),
 }
+
+# Wordings with no direction and no light source: sunny or overcast are both valid answers.
+NODIR_WORDINGS = {  # id -> (template, held_out)
+    "N1": ("a photo of {obj} {scene}", False),
+    "N2": ("{obj} {scene}", False),
+    "N3": ("a picture of {obj} {scene}", False),
+    "N4": ("an image showing {obj} {scene}", True),
+}
+
+N_HELD_PAIRS = 48  # seen object-scene pairs kept out of training, for the in-distribution test
+
+# ------------------------------------------------------------------ blocks and sizes
+
+N_TEST, N_VAL = 96, 24  # per test/validation block
+
+BLOCKS = {  # name -> (group, plain description)
+    "train_single": ("train", "one object, light from left or right"),
+    "train_pairs": ("train", "two objects, light from left or right"),
+    "train_nodir_single": ("train", "one object, no direction"),
+    "train_nodir_pairs": ("train", "two objects, no direction"),
+    "id_single": ("ID", "seen words, held-out object-scene pair; one object"),
+    "id_pairs": ("ID", "seen words, held-out object-scene pairs; two objects"),
+    "id_nodir": ("ID", "seen words, held-out object-scene pair; no direction"),
+    "new_object": ("OOD", "unseen object; everything else seen"),
+    "new_scene": ("OOD", "unseen scene; everything else seen"),
+    "new_source": ("OOD", "unseen light source; everything else seen"),
+    "new_wording": ("OOD", "unseen wording; everything else seen"),
+    "all_new": ("OOD", "unseen object, scene, light source and wording"),
+    "ood_pairs": ("OOD", "two unseen objects; everything else seen"),
+    "ood_nodir": ("OOD", "no direction; unseen object, scene or wording (a third each)"),
+}
+TRAIN_SIZES = {"train_single": 2160, "train_pairs": 240, "train_nodir_single": 480, "train_nodir_pairs": 120}
+TEST_BLOCKS = [b for b, (g, _) in BLOCKS.items() if g != "train"]
+
+
+def seen(d: dict) -> list[str]:
+    return [k for k, v in d.items() if not (v if isinstance(v, bool) else v[-1])]
+
+
+def held(d: dict) -> list[str]:
+    return [k for k, v in d.items() if (v if isinstance(v, bool) else v[-1])]
+
+
+PLURAL_NOUNS = {"scissors": "a pair of scissors"}
 
 
 def with_article(noun: str) -> str:
+    if noun in PLURAL_NOUNS:
+        return PLURAL_NOUNS[noun]
     return ("an " if noun[0] in "aeiou" else "a ") + noun
 
 
-def _row(split, i, objects, scene, wid, kind, sentence, direction, expects_shadow=True):
-    fill = {"a": with_article(objects[0]),
-            "b": with_article(objects[1]) if len(objects) > 1 else None,
-            "scene": scene}
-    if direction is not None:
-        fill.update(light=direction, shadow=opposite(direction))
+def held_out_pairs(seed: int = SEED, n: int = N_HELD_PAIRS) -> set[tuple[str, str]]:
+    """n seen (object, scene) pairs, spread evenly: each seen scene gets n / #scenes objects, and no
+    object is held out more than twice, so every object and scene keeps most pairs in training."""
+    rng = random.Random(seed + 7)
+    objs, scenes = seen(OBJECTS), seen(SCENES)
+    count = {o: 0 for o in objs}
+    pairs = set()
+    per_scene = n // len(scenes)
+    for s in scenes:
+        order = sorted(objs, key=lambda o: (count[o], rng.random()))
+        for o in order[:per_scene]:
+            pairs.add((o, s))
+            count[o] += 1
+    return pairs
+
+
+# ------------------------------------------------------------------ making prompts
+
+def make_prompt(objects: list[str], scene: str, wording: str, direction: str | None, source: str | None) -> dict:
+    """One prompt row (without split/block/id) from its factors."""
+    obj = " and ".join(with_article(o) for o in objects)
+    if direction is None:
+        text, phrasing = NODIR_WORDINGS[wording][0].format(obj=obj, scene=scene), "none"
+    else:
+        phrasing, singular, plural, _ = DIR_WORDINGS[wording]
+        tpl = plural if (len(objects) > 1 and plural) else singular
+        side = direction if phrasing == "light" else opposite(direction)
+        text = tpl.format(obj=obj, scene=scene, source=source, side=side)
+    return {"prompt": text, "direction": direction, "phrasing": phrasing, "wording": wording, "template": wording,
+            "objects": list(objects), "scene": scene, "setting": SCENES[scene][0], "source": source,
+            "n_objects": len(objects), "expects_shadow": True if direction else None,
+            "unseen": unseen_factors(objects, scene, wording, source)}
+
+
+def unseen_factors(objects, scene, wording, source) -> list[str]:
+    """Which factors of a prompt are held out ('object', 'scene', 'source', 'wording'), plus
+    'combination' if all values are seen but an object-scene pair is held out."""
+    out = []
+    if any(OBJECTS[o][1] for o in objects):
+        out.append("object")
+    if SCENES[scene][1]:
+        out.append("scene")
+    if source is not None and SOURCES[source]:
+        out.append("source")
+    if (DIR_WORDINGS[wording][3] if wording in DIR_WORDINGS else NODIR_WORDINGS[wording][1]):
+        out.append("wording")
+    if not out and any((o, scene) in HELD_PAIRS for o in objects):
+        out.append("combination")
+    return out
+
+
+HELD_PAIRS = held_out_pairs()
+
+
+def _balanced(values: list, n: int, rng: random.Random) -> list:
+    """n items from values, each used as equally often as possible, in random order."""
+    vals = list(values)
+    rng.shuffle(vals)
+    out = (vals * (n // len(vals) + 1))[:n]
+    rng.shuffle(out)
+    return out
+
+
+def _spec(block: str):
+    """What each block draws from: (object choices, n objects, scene choices, source choices,
+    wording choices, directional?, extra test on the object-scene pairs)."""
+    O_s, O_h, S_s, S_h = seen(OBJECTS), held(OBJECTS), seen(SCENES), held(SCENES)
+    L_s, L_h = seen(SOURCES), held(SOURCES)
+    W_s = [w for w in seen(DIR_WORDINGS)]
+    W_h = [w for w in held(DIR_WORDINGS)]
+    N_s, N_h = seen(NODIR_WORDINGS), held(NODIR_WORDINGS)
+    not_held = lambda objs, s: all((o, s) not in HELD_PAIRS for o in objs)  # noqa: E731
+    all_held = lambda objs, s: all((o, s) in HELD_PAIRS for o in objs)  # noqa: E731
+    anything = lambda objs, s: True  # noqa: E731
     return {
-        "id": f"{split}-{i:05d}",
-        "prompt": sentence.format(**fill),
-        "direction": direction,
-        "split": split,
-        "objects": list(objects),
-        "categories": [CATEGORY[o] for o in objects],
-        "scene": scene,
-        "template": wid,
-        "phrasing": kind,
-        "expects_shadow": expects_shadow,
-    }
+        "train_single": (O_s, 1, S_s, L_s, W_s, True, not_held),
+        "train_pairs": (O_s, 2, S_s, L_s, W_s, True, not_held),
+        "train_nodir_single": (O_s, 1, S_s, None, N_s, False, not_held),
+        "train_nodir_pairs": (O_s, 2, S_s, None, N_s, False, not_held),
+        "id_single": (O_s, 1, S_s, L_s, W_s, True, all_held),
+        "id_pairs": (O_s, 2, S_s, L_s, W_s, True, all_held),
+        "id_nodir": (O_s, 1, S_s, None, N_s, False, all_held),
+        "new_object": (O_h, 1, S_s, L_s, W_s, True, anything),
+        "new_scene": (O_s, 1, S_h, L_s, W_s, True, anything),
+        "new_source": (O_s, 1, S_s, L_h, W_s, True, not_held),
+        "new_wording": (O_s, 1, S_s, L_s, W_h, True, not_held),
+        "all_new": (O_h, 1, S_h, L_h, W_h, True, anything),
+        "ood_pairs": (O_h, 2, S_s, L_s, W_s, True, anything),
+        # ood_nodir is three sub-blocks, see make_block
+        "ood_nodir:object": (O_h, 1, S_s, None, N_s, False, anything),
+        "ood_nodir:scene": (O_s, 1, S_h, None, N_s, False, anything),
+        "ood_nodir:wording": (O_s, 1, S_s, None, N_h, False, not_held),
+    }[block]
 
 
-def all_combinations(split, objects, scenes, wordings, directions=DIRECTIONS, expects_shadow=True):
-    """Every object x scene x wording x direction."""
+def _draw(block: str, n: int, rng: random.Random, taken: set[str]) -> list[dict]:
+    """n distinct prompts for one block. Direction x phrasing is exactly balanced; objects, scenes,
+    sources and wordings are spread as evenly as the block's rules allow."""
+    objs, k, scenes, sources, wordings, directional, ok = _spec(block)
+    if directional:
+        if n % 4:
+            raise ValueError(f"{block}: size {n} must be a multiple of 4 to balance direction x phrasing")
+        cells = [(d, p) for d in ("left", "right") for p in ("light", "shadow")] * (n // 4)
+        rng.shuffle(cells)
+        by_phr = {p: [w for w in wordings if DIR_WORDINGS[w][0] == p] for p in ("light", "shadow")}
+        w_cols = {p: _balanced(by_phr[p], n, rng) for p in by_phr}
+    else:
+        cells = [(None, "none")] * n
+    obj_col = [_balanced(objs, n, rng) for _ in range(k)]
+    scene_col = _balanced(scenes, n, rng)
+    src_col = _balanced(sources, n, rng) if sources else [None] * n
+    nod_col = _balanced(wordings, n, rng) if not directional else None
     rows = []
-    for obj, scene, (wid, (kind, sentence)), d in itertools.product(objects, scenes, wordings.items(), directions):
-        rows.append(_row(split, len(rows), [obj], scene, wid, kind, sentence, d, expects_shadow))
+    for i, (d, p) in enumerate(cells):
+        o = [obj_col[j][i] for j in range(k)]
+        s, src = scene_col[i], src_col[i]
+        w = w_cols[p][i] if directional else nod_col[i]
+        for attempt in range(10_000):
+            if len(set(o)) == k and ok(o, s):
+                row = make_prompt(o, s, w, d, src)
+                if row["prompt"] not in taken:
+                    break
+            # redraw the free factors of this row, keeping direction and phrasing
+            o = rng.sample(objs, k)
+            s = rng.choice(scenes)
+            src = rng.choice(sources) if sources else None
+            w = rng.choice(by_phr[p]) if directional else rng.choice(wordings)
+        else:
+            raise RuntimeError(f"{block}: could not find {n} distinct prompts")
+        taken.add(row["prompt"])
+        rows.append(row)
     return rows
 
 
-def random_pairs(split, objects, scenes, wordings, n, seed, directed=True):
-    """n distinct two-object prompts drawn at random; directions alternate so they stay balanced."""
+def build_all(seed: int = SEED) -> list[dict]:
+    """Every prompt, with split ('train' / 'val' / 'test'), block and id. Deterministic for a seed."""
     rng = random.Random(seed)
-    combos = list(itertools.combinations(objects, 2))
-    rows, seen = [], set()
-    for _ in range(100 * n):
-        if len(rows) == n:
-            break
-        objs = list(rng.choice(combos))
-        rng.shuffle(objs)
-        scene = rng.choice(scenes)
-        wid, (kind, sentence) = rng.choice(sorted(wordings.items()))
-        d = DIRECTIONS[len(rows) % 2] if directed else None
-        row = _row(split, len(rows), objs, scene, wid, kind, sentence, d)
-        if row["prompt"] not in seen:
-            seen.add(row["prompt"])
-            rows.append(row)
-    if len(rows) < n:
-        raise ValueError(f"could only draw {len(rows)} distinct prompts for {split}")
-    return rows
+    taken: set[str] = set()
+    out = []
+
+    def add(rows, split, block):
+        for i, r in enumerate(rows):
+            out.append({"id": f"{split}-{block}-{i:04d}", "split": split, "block": block,
+                        "group": BLOCKS[block][0], **r})
+
+    for block, n in TRAIN_SIZES.items():
+        add(_draw(block, n, rng, taken), "train", block)
+    for block in TEST_BLOCKS:
+        n = N_TEST + N_VAL
+        if block == "ood_nodir":
+            rows = []
+            for sub, m in zip(("object", "scene", "wording"), (40, 40, 40)):
+                rows += _draw(f"ood_nodir:{sub}", m, rng, taken)
+        else:
+            rows = _draw(block, n, rng, taken)
+        test, val = split_test_val(rows, N_VAL, rng)
+        add(test, "test", block)
+        add(val, "val", block)
+    return out
 
 
-def build_all(seed: int = 0) -> list[dict]:
-    rows = []
-    rows += all_combinations("train", TRAIN_OBJECTS, TRAIN_SCENES, TRAIN_WORDINGS)
-    rows += all_combinations("test_new_objects", NEW_OBJECTS, TRAIN_SCENES, TRAIN_WORDINGS)
-    rows += all_combinations("test_new_scenes", TRAIN_OBJECTS, NEW_SCENES, TRAIN_WORDINGS)
-    rows += all_combinations("test_new_wording", TRAIN_OBJECTS, TRAIN_SCENES, NEW_WORDINGS)
-    rows += all_combinations("test_all_new", NEW_OBJECTS, NEW_SCENES, NEW_WORDINGS)
-    rows += all_combinations("test_indoor", INDOOR_OBJECTS, INDOOR_SCENES, INDOOR_WORDINGS)
-    rows += random_pairs("train_pairs", TRAIN_OBJECTS, TRAIN_SCENES, PAIR_WORDINGS, 576, seed)
-    rows += random_pairs("test_pairs", NEW_OBJECTS, NEW_SCENES, PAIR_WORDINGS, 144, seed + 2)
-    rows += all_combinations("train_no_direction", TRAIN_OBJECTS, TRAIN_SCENES, NO_DIRECTION_WORDINGS, (None,))
-    rows += random_pairs("train_no_direction_pairs", TRAIN_OBJECTS, TRAIN_SCENES, NO_DIRECTION_PAIR_WORDINGS,
-                         288, seed + 1, directed=False)
-    rows += random_pairs("test_no_direction_pairs", NEW_OBJECTS, NEW_SCENES, NO_DIRECTION_PAIR_WORDINGS,
-                         96, seed + 3, directed=False)
-    rows += all_combinations("control_overcast", TRAIN_OBJECTS, TRAIN_SCENES, OVERCAST_WORDINGS, (None,),
-                             expects_shadow=False)
-    return rows
-
-
-def direction_dropout(directed: list[dict], pool: list[dict], p: float, seed: int) -> list[dict]:
-    """Add no-direction prompts to a training set so that a fraction `p` of it names no direction.
-
-    Why: if every training prompt names a direction, the model is only ever rewarded for good
-    lighting when asked. Mixing in prompts without a direction (rewarded only for shadows that
-    exist and agree with each other) pushes it to keep lighting sensible when nobody asks.
-    Nothing is removed: the sampled no-direction prompts are added on top.
-    """
-    if not 0 <= p < 1:
-        raise ValueError("p must be in [0, 1)")
-    n_add = round(p * len(directed) / (1 - p))
-    if n_add > len(pool):
-        raise ValueError(f"need {n_add} no-direction prompts for p={p}, pool has {len(pool)}")
-    if any(r["direction"] is not None for r in pool):
-        raise ValueError("dropout pool must contain only no-direction prompts")
-    return directed + random.Random(seed).sample(pool, n_add)
+def split_test_val(rows: list[dict], n_val: int, rng: random.Random) -> tuple[list[dict], list[dict]]:
+    """Validation keeps the block's balance: an equal share of every direction x phrasing cell
+    (and of each sub-block for ood_nodir)."""
+    cells: dict[tuple, list[dict]] = {}
+    for r in rows:
+        cells.setdefault((r["direction"], r["phrasing"], tuple(r["unseen"])), []).append(r)
+    val, frac = [], n_val / len(rows)
+    for key in sorted(cells, key=str):
+        c = cells[key]
+        rng.shuffle(c)
+        val += c[:round(len(c) * frac)]
+    val_ids = {id(r) for r in val}
+    return [r for r in rows if id(r) not in val_ids], val
 
 
 def balanced_sample(rows: list[dict], n: int, seed: int, keys=("direction", "template")) -> list[dict]:
-    """Up to n rows, spread as evenly as possible over every direction x wording combination."""
+    """Up to n rows, spread as evenly as possible over the combinations of `keys`."""
     rng = random.Random(seed)
     cells: dict[tuple, list[dict]] = {}
     for r in rows:
-        cells.setdefault(tuple(r[k] for k in keys), []).append(r)
+        cells.setdefault(tuple(r.get(k) for k in keys), []).append(r)
     for v in cells.values():
         rng.shuffle(v)
     out, k = [], 0
@@ -226,26 +330,24 @@ def balanced_sample(rows: list[dict], n: int, seed: int, keys=("direction", "tem
     return out
 
 
-# ------------------------------------------------------------------ independent check
+# ------------------------------------------------------------------ independent check of the text
 
-_LIGHT_PHRASES = re.compile(r"(?:coming from the|lit by the sun from the|sun low on the|lit from the|lamp on the) (left|right)")
-_SHADOW_PHRASES = re.compile(r"(?:shadow falls to the|shadows? toward the|shadow stretching to the|shadow on the|"
-                             r"shadow points to the) (left|right)")
+_SRC = "|".join(re.escape(s) for s in SOURCES)
+_LIGHT = re.compile(rf"(?:lit by (?:{_SRC}) from|with (?:{_SRC}) on|coming from|shining from|low on) the (left|right)")
+_SHADOW = re.compile(r"(?:shadows? (?:falls?|points?) to|casting (?:a )?shadows? to|shadows? on|"
+                     r"shadows? stretching to) the (left|right)")
 
 
 def direction_from_text(prompt: str) -> str | None:
-    """Reads the light side back out of the prompt's wording, without looking at the metadata.
-
-    The report compares this with the stored `direction` for every prompt. If a wording had a
-    mistake (say, a shadow sentence filled in with the light side), the two would disagree.
-    Returns None when the prompt names no side; raises if it names conflicting sides or mentions
-    a side in a phrase we do not recognise.
-    """
-    light = set(_LIGHT_PHRASES.findall(prompt))
-    shadow = {opposite(s) for s in _SHADOW_PHRASES.findall(prompt)}
-    sides = light | shadow
-    if len(sides) > 1:
-        raise ValueError(f"prompt names conflicting directions: {prompt!r}")
-    if not sides and re.search(r"\b(left|right)\b", prompt):
-        raise ValueError(f"prompt mentions a side in an unrecognised phrase: {prompt!r}")
-    return sides.pop() if sides else None
+    """Reads the light side back from the sentence alone (a check that the stored direction is right).
+    Returns None if the sentence names no side; raises if it names two or contradicts itself."""
+    light = {m.group(1) for m in _LIGHT.finditer(prompt)}
+    shadow = {opposite(m.group(1)) for m in _SHADOW.finditer(prompt)}
+    found = light | shadow
+    if len(found) > 1:
+        raise ValueError(f"conflicting directions in {prompt!r}")
+    if found:
+        return found.pop()
+    if re.search(r"\b(left|right)\b", prompt):
+        raise ValueError(f"unrecognised direction phrase in {prompt!r}")
+    return None

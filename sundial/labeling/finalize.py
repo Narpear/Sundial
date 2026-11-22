@@ -30,7 +30,8 @@ from sundial.labeling import LABELS, simple
 from sundial.labeling.agreement import cohen_kappa, counts_table, fleiss_kappa, interpret, wilson_ci
 from sundial.labeling.labelset import load_key
 from sundial.labeling.store import load_adjudication, load_all
-from sundial.prompts import SPLITS
+from sundial.labeling.labelset import group_of
+from sundial.prompts import BLOCKS
 
 SIMPLE = ("left", "right", "other")
 KAPPA_GOOD, KAPPA_MIN = 0.6, 0.4
@@ -145,6 +146,7 @@ def finalize(set_dir: Path, labels_dir: Path, out_dir: Path, people: list[str] |
         final.append({"label_id": i, "final_label": label, "decided_by": how, "labels": given,
                       **{f: v[f] for f in ("source_image_id", "prompt_id", "prompt", "direction", "split",
                                            "template", "phrasing", "objects", "scene", "expects_shadow", "seed")},
+                      **{f: v.get(f) for f in ("block", "setting", "source")},  # v2 prompts only
                       "follows_prompt": (label == v["direction"]) if (label and v["direction"]) else None})
         if how == "needs_team_decision":
             to_team.append({"image_id": i, "labels": given})
@@ -152,12 +154,11 @@ def finalize(set_dir: Path, labels_dir: Path, out_dir: Path, people: list[str] |
     # ---- 4. what it says about SD3.5
     done = [r for r in final if r["final_label"] is not None]
     directed = [r for r in done if r["direction"]]
-    by_split = {s: _rate([r for r in directed if r["split"] == s]) for s in SPLITS
-                if any(r["split"] == s for r in directed)}
+    by_split = {s: _rate([r for r in directed if group_of(r) == s]) for s in sorted({group_of(r) for r in directed})}
     by_kind = {k: _rate([r for r in directed if r["phrasing"] == k]) for k in ("light", "shadow")
                if any(r["phrasing"] == k for r in directed)}
-    no_dir = [r for r in done if r["direction"] is None and r["expects_shadow"]]
-    overcast = [r for r in done if not r["expects_shadow"]]
+    no_dir = [r for r in done if r["direction"] is None and r["expects_shadow"] is not False]
+    overcast = [r for r in done if r["expects_shadow"] is False]  # v1 prompts only
     sd = {"directed": _rate(directed), "by_split": by_split, "by_kind": by_kind,
           "directed_labels": dict(collections.Counter(simple(r["final_label"]) for r in directed)),
           "no_direction_clear_side": _share(simple(r["final_label"]) != "other" for r in no_dir),
@@ -265,7 +266,7 @@ def render(R: dict) -> str:
           f"**{pct(d['share'])}** ({d['follows']} of {d['n']}). Final labels on these images: "
           f"{_mix_sentence(sd['directed_labels'])}.", "", "By split:", ""]
     L += _table(["Split", "What it is", "Images", "Follows the prompt", "Likely between"],
-                [[f"`{s}`", SPLITS[s], b["n"], pct(b["share"]), f"{pct(b['range'][0])} - {pct(b['range'][1])}"]
+                [[f"`{s}`", BLOCKS.get(s.split("/")[-1], ("", ""))[1], b["n"], pct(b["share"]), f"{pct(b['range'][0])} - {pct(b['range'][1])}"]
                  for s, b in sd["by_split"].items()])
     L += ["", "By kind of sentence:", ""]
     L += _table(["The prompt names where...", "Images", "Follows the prompt", "Likely between"],

@@ -41,15 +41,17 @@ def build_jobs(rows: list[dict], seeds: int, base_seed: int, run_tag: str) -> li
         for k in range(seeds):
             seed = base_seed + k
             jobs.append({"prompt_id": r["id"], "image_id": image_id(run_tag, r["id"], seed), "seed": seed,
-                         **{x: r.get(x) for x in ("prompt", "direction", "split", "template", "phrasing",
-                                                  "objects", "scene", "expects_shadow", "purpose")}})
+                         **{x: r.get(x) for x in ("prompt", "direction", "split", "block", "template", "phrasing",
+                                                  "objects", "scene", "setting", "source", "expects_shadow",
+                                                  "purpose")}})
     return jobs
 
 
 def named_jobs(rows: list[dict], seeds: int, base_seed: int) -> list[dict]:
     """One job per (prompt, seed) with a readable image id, <prompt id>_s<seed>, so images from different
     methods on the same prompts and seeds can be matched by file name."""
-    keep = ("prompt", "direction", "split", "template", "phrasing", "objects", "scene", "expects_shadow")
+    keep = ("prompt", "direction", "split", "block", "template", "phrasing", "objects", "scene", "setting",
+            "source", "expects_shadow")
     return [{"prompt_id": r["id"], "image_id": f"{r['id']}_s{base_seed + k}", "seed": base_seed + k,
              **{x: r.get(x) for x in keep}}
             for r in rows for k in range(seeds)]

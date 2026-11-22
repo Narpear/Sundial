@@ -1,8 +1,0 @@
-{
-  "direction_dropout": 0.0,
-  "n_test": 96,
-  "seed": 0,
-  "train_by_split": {
-    "train": 2304
-  }
-}

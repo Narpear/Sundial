@@ -29,16 +29,21 @@ import random
 import shutil
 from pathlib import Path
 
-from sundial.prompts import SPLITS, balanced_sample
+from sundial.prompts import BLOCKS, TEST_BLOCKS, balanced_sample
 
-LABEL_SET_SPEC = {
-    "train": 80, "test_new_objects": 16, "test_new_scenes": 16, "test_new_wording": 16, "test_indoor": 16,
-    "train_pairs": 16, "train_no_direction": 12, "train_no_direction_pairs": 8, "control_overcast": 20,
-}
-PRACTICE_SPEC = {"train": 12}
+# Default label set for checking the reward on the v2 prompts: 12 validation prompts from every
+# test block (never test prompts, which stay untouched), plus a 12-image practice round from training.
+# Keys are "<split>/<block>". (base200, labelled earlier, came from the v1 prompt pool and keeps its own key.json.)
+LABEL_SET_SPEC = {f"val/{b}": 12 for b in TEST_BLOCKS}
+PRACTICE_SPEC = {"train/train_single": 12}
 
-KEY_FIELDS = ("prompt_id", "prompt", "direction", "split", "template", "phrasing", "objects",
-              "scene", "expects_shadow", "seed")
+KEY_FIELDS = ("prompt_id", "prompt", "direction", "split", "block", "template", "phrasing", "objects",
+              "scene", "setting", "source", "expects_shadow", "seed")
+
+
+def group_of(r: dict) -> str:
+    """'<split>/<block>' for v2 prompts; just the split name for v1 prompts (base200)."""
+    return f"{r['split']}/{r['block']}" if r.get("block") else r["split"]
 
 
 def stable_int(*parts) -> int:
@@ -51,15 +56,16 @@ def select_label_prompts(rows: list[dict], spec: dict = LABEL_SET_SPEC, practice
     """Prompt rows tagged purpose "main" or "practice"; the two never share a prompt."""
     by = collections.defaultdict(list)
     for r in rows:
-        by[r["split"]].append(r)
+        by[group_of(r)].append(r)
     chosen: list[dict] = []
     for purpose, sp in (("main", spec), ("practice", practice)):
         for split, n in sp.items():
             taken = {r["id"] for r in chosen}
             pool = [r for r in by[split] if r["id"] not in taken]
             if len(pool) < n:
-                raise ValueError(f"split {split} has {len(pool)} prompts left, need {n}")
-            chosen += [dict(r, purpose=purpose) for r in balanced_sample(pool, n, seed + stable_int(split, purpose))]
+                raise ValueError(f"group {split} has {len(pool)} prompts left, need {n}")
+            chosen += [dict(r, purpose=purpose) for r in balanced_sample(pool, n, seed + stable_int(split, purpose),
+                                                                         keys=("direction", "phrasing"))]
     return chosen
 
 
@@ -123,20 +129,20 @@ def write_set_report(out_dir: Path, key: dict, info: dict) -> None:
     orig = [v for v in key.values() if v["kind"] == "original"]
     by = collections.defaultdict(list)
     for v in orig:
-        by[v["split"]].append(v)
+        by[group_of(v)].append(v)
     L = [f"# Label set `{info['set_name']}`", "",
          f"**{info['n_images']} images to label**: {info['n_original']} different images plus "
          f"{info['n_repeat']} hidden repeats (the same image shown twice, to check consistency). "
          f"Made by: {info['model']}. Purpose: {info['purpose']}.", "",
          "Please do not open `key.json` until you have finished labelling: it contains the prompts.", "",
          "## What the images were asked to show", ""]
-    L += ["| Split | What it is | Images | Light asked from the left | ... from the right | No direction asked |",
+    L += ["| Group | What it is | Images | Light asked from the left | ... from the right | No direction asked |",
           "| --- | --- | --- | --- | --- | --- |"]
-    for s in SPLITS:
-        if s in by:
-            v = by[s]
-            L.append(f"| `{s}` | {SPLITS[s]} | {len(v)} | {sum(x['direction'] == 'left' for x in v)} | "
-                     f"{sum(x['direction'] == 'right' for x in v)} | {sum(x['direction'] is None for x in v)} |")
+    for s in sorted(by):
+        v = by[s]
+        what = BLOCKS.get(s.split("/")[-1], ("", ""))[1]
+        L.append(f"| `{s}` | {what} | {len(v)} | {sum(x['direction'] == 'left' for x in v)} | "
+                 f"{sum(x['direction'] == 'right' for x in v)} | {sum(x['direction'] is None for x in v)} |")
     light = sum(v["phrasing"] == "light" for v in orig)
     shadow = sum(v["phrasing"] == "shadow" for v in orig)
     L += ["", f"Of the prompts with a direction, {light} name where the light is and {shadow} name where the "

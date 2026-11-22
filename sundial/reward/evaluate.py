@@ -106,7 +106,7 @@ def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_S
     # 2. spectrum
     rho = spearman([r["light"] for r in rows], [r["vote"] for r in rows])
     # 3. overcast
-    overcast = [r for r in rows if not r["expects_shadow"]]
+    overcast = [r for r in rows if r["expects_shadow"] is False]
     overcast_size = _mean(abs(r["light"]) for r in overcast)
 
     checks = [
