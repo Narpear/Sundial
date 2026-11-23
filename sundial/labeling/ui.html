@@ -69,7 +69,7 @@
   <main class="panel stage">
     <div id="work">
       <div class="imgbox"><img id="img" alt="image to label"><div class="flash" id="flash"></div></div>
-      <p class="q" id="question">Which side of the image is the sunlight coming from?</p>
+      <p class="q" id="question">Judging by the cast shadows, which side does the light come from?</p>
       <div class="others" id="others" hidden></div>
       <div class="buttons" id="buttons"></div>
       <div class="row" style="margin-top:10px">
@@ -102,7 +102,9 @@
       </figure>
     </div>
     <dl id="help"></dl>
-    <p class="muted" style="font-size:14px">Judge the <b>cast shadow on the ground</b>, not the shading on the object.
+    <p class="muted" style="font-size:14px">Judge <b>cast shadows on any surface</b> (ground, table, floor, wall),
+      not the shading on the object itself. The light may be the sun, a lamp or any other single light, and the scene
+      may be strange (a giraffe on a desk): judge only where the shadows fall. With two objects, use both shadows.
       Go with your first impression, a few seconds per image. Every click is saved immediately; you can stop and
       come back at any time.</p>
   </aside>
@@ -150,7 +152,7 @@
     if (s.others) {
       others.hidden = false;
       others.innerHTML = Object.entries(s.others).map(([k, v]) => `<span class="chip">${k}: ${NAMES[v] || v}</span>`).join("");
-      $("question").textContent = "Team decision: which side is the sunlight coming from?";
+      $("question").textContent = "Team decision: judging by the cast shadows, which side does the light come from?";
     } else { others.hidden = true; }
     const img = $("img");
     if (img.dataset.id !== s.next) {

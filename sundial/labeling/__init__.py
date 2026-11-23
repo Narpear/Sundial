@@ -11,11 +11,12 @@ No script ever deletes anything in data/labels/. Everything else is rebuilt when
 LABELS = ("left", "right", "none", "unclear", "conflict")
 
 LABEL_HELP = {
-    "left": "Light comes from the left, so cast shadows fall toward the right.",
-    "right": "Light comes from the right, so cast shadows fall toward the left.",
-    "none": "No cast shadow on the ground you can read (e.g. only a soft dark blob right under the object).",
+    "left": "Light comes from the left: cast shadows fall toward the right, on whatever surface is there.",
+    "right": "Light comes from the right: cast shadows fall toward the left, on whatever surface is there.",
+    "none": "No readable cast shadow: no shadow at all, only a soft dark blob right under the object (overcast "
+            "look), or no surface for a shadow to fall on. Also when only the shading on the object shows a side.",
     "unclear": "There is a cast shadow, but it points mostly toward or away from the camera, or you cannot tell the side.",
-    "conflict": "Several shadows point to different sides.",
+    "conflict": "Shadows point to different sides (e.g. two objects whose shadows disagree).",
 }
 
 
