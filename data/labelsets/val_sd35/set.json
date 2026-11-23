@@ -1,0 +1,10 @@
+{
+  "set_name": "val_sd35",
+  "purpose": "main",
+  "source_run": "runs/val_sd35",
+  "seed": 0,
+  "n_images": 250,
+  "n_original": 240,
+  "n_repeat": 10,
+  "model": "SD3.5-Medium (untuned)"
+}
