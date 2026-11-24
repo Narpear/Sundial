@@ -4,9 +4,9 @@
 
 - **Labelled by**: adithya, aryaman, prerana (240 images each, plus hidden repeats).
 - **Do we agree?** Kappa = 0.60 (moderate). All 3 of us gave the same left/right/other answer on 63% of images.
-- **Final labels**: 124 everyone agreed; 93 2 of 3 agreed; 14 2 of 3 saw no clear side; 9 still need a team decision.
-- **Images from SD3.5-Medium (untuned) follow the requested light direction in 37% of cases** (68 of 183; the true rate is likely between 30% and 44%).
-- **All checks**: FAIL (see section 2)
+- **Final labels**: 124 everyone agreed; 93 2 of 3 agreed; 14 2 of 3 saw no clear side; 9 decided together.
+- **Images from SD3.5-Medium (untuned) follow the requested light direction in 36% of cases** (70 of 192; the true rate is likely between 30% and 43%).
+- **All checks**: WARN (see section 2)
 
 ## How to read this
 
@@ -36,7 +36,7 @@ Everyone gave exactly the same label (all five options) on 52% of images. Lower 
 | aryaman gives repeated images the same label | 80% | PASS at 85% or more (only 10 repeats) | **WARN** | Labels drift for the same image: slow down and re-read the rules. |
 | prerana matches the other two (where they agree) | 86% | PASS at 85% or more | **PASS** |  |
 | prerana gives repeated images the same label | 90% | PASS at 85% or more (only 10 repeats) | **PASS** |  |
-| Every image has a final label | 9 | PASS at 0 left | **FAIL** | Run `make adjudicate`, then `make finalize` again. |
+| Every image has a final label | 0 | PASS at 0 left | **PASS** |  |
 
 ## 3. Each person
 
@@ -50,30 +50,27 @@ Everyone gave exactly the same label (all five options) on 52% of images. Lower 
 
 | Final label | Images |
 | --- | --- |
-| (none yet) | 9 |
-| conflict | 1 |
-| left | 85 |
-| none | 61 |
+| conflict | 4 |
+| left | 88 |
+| none | 62 |
 | other | 14 |
 | right | 44 |
-| unclear | 26 |
-
-**9 images had no majority.** Review them together with `make adjudicate`, then run `make finalize` again.
+| unclear | 28 |
 
 ## 5. What this says about the images (SD3.5-Medium (untuned))
 
-Images whose prompt asked for a direction: the light came from the requested side in **37%** (68 of 183). Final labels on these images: 80 left, 35 right, 68 other.
+Images whose prompt asked for a direction: the light came from the requested side in **36%** (70 of 192). Final labels on these images: 83 left, 35 right, 74 other.
 
 By split:
 
 | Split | What it is | Images | Follows the prompt | Likely between |
 | --- | --- | --- | --- | --- |
-| `val/all_new` | unseen object, scene, light source and wording | 23 | 13% | 5% - 32% |
-| `val/id_pairs` | seen words, held-out object-scene pairs; two objects | 22 | 36% | 20% - 57% |
-| `val/id_single` | seen words, held-out object-scene pair; one object | 23 | 61% | 41% - 78% |
-| `val/new_object` | unseen object; everything else seen | 21 | 43% | 24% - 63% |
-| `val/new_scene` | unseen scene; everything else seen | 23 | 43% | 26% - 63% |
-| `val/new_source` | unseen light source; everything else seen | 23 | 48% | 29% - 67% |
+| `val/all_new` | unseen object, scene, light source and wording | 24 | 12% | 4% - 31% |
+| `val/id_pairs` | seen words, held-out object-scene pairs; two objects | 24 | 33% | 18% - 53% |
+| `val/id_single` | seen words, held-out object-scene pair; one object | 24 | 58% | 39% - 76% |
+| `val/new_object` | unseen object; everything else seen | 24 | 42% | 24% - 61% |
+| `val/new_scene` | unseen scene; everything else seen | 24 | 42% | 24% - 61% |
+| `val/new_source` | unseen light source; everything else seen | 24 | 50% | 31% - 69% |
 | `val/new_wording` | unseen wording; everything else seen | 24 | 29% | 15% - 49% |
 | `val/ood_pairs` | two unseen objects; everything else seen | 24 | 25% | 12% - 45% |
 
@@ -81,8 +78,8 @@ By kind of sentence:
 
 | The prompt names where... | Images | Follows the prompt | Likely between |
 | --- | --- | --- | --- |
-| the light is | 92 | 51% | 41% - 61% |
-| the shadow falls | 91 | 23% | 16% - 33% |
+| the light is | 96 | 50% | 40% - 60% |
+| the shadow falls | 96 | 23% | 16% - 32% |
 
 - Sunny prompts that asked for **no** direction: 29% of 48 images still have a clear light side.
 - Overcast prompts: - of 0 images have no clear light side, as expected. If this is low, either SD3.5 ignores "overcast" or we read sides into soft shadows.
