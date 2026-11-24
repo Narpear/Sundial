@@ -6,10 +6,13 @@ SHA-256 1fed82fb...04c6.
 One-time: `pip install modal && modal token new`.
   modal run sundial/verifier/modal_app.py --step demo                 # SSIS demo photos: does it run, classes right?
   modal run sundial/verifier/modal_app.py --step detect --set base200 # all label images + mirrors
+  modal run sundial/verifier/modal_app.py --step folder --images runs/eval_images/test960/sd35_base \
+      --out data/eval/test960/pairs/sd35_base.jsonl                     # any folder of images (+ mirrors)
 Outputs land in runs/verifier/<set>/ (pairs.jsonl, raw/*.npz, stats.json); `make ssis` also copies
 pairs.jsonl to data/verifier/<set>/ (small, committed).
 """
 import io
+import json
 import subprocess
 import tarfile
 from pathlib import Path
@@ -110,8 +113,59 @@ def detect(set_name: str) -> bytes:
     return run_detect(f"/root/labelsets/{set_name}/images", f"/tmp/out_{set_name}")
 
 
+@app.function(image=ssis_image, gpu="A10G", volumes={VOL: vol, SMOKE_VOL: smoke_vol}, timeout=3600)
+def detect_folder(images_tar: bytes) -> bytes:
+    """Images sent from the laptop as a tar (any folder, e.g. evaluation sets that are not label sets)."""
+    import tempfile
+    work = Path(tempfile.mkdtemp())  # a fresh folder per call: Modal reuses containers across chunks
+    with tarfile.open(fileobj=io.BytesIO(images_tar), mode="r:*") as t:
+        t.extractall(work / "in", filter="data")
+    return run_detect(str(work / "in"), str(work / "out"))
+
+
+CHUNK = 200  # images per call: keeps each upload well under Modal's input size limit; chunks run in parallel
+
+
+def run_folder(images: str, out: str):
+    src = Path(images)
+    src = src / "images" if (src / "images").is_dir() else src
+    pngs = sorted(p for p in src.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    if not pngs:
+        raise SystemExit(f"no images in {src}")
+    tars = []
+    for i in range(0, len(pngs), CHUNK):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as t:
+            for p in pngs[i:i + CHUNK]:
+                t.add(p, arcname=p.name)
+        tars.append(buf.getvalue())
+    print(f"sending {len(pngs)} images from {src} in {len(tars)} chunk(s)")
+    out = Path(out)
+    raw = ROOT / "runs/verifier/folders" / out.stem
+    raw.mkdir(parents=True, exist_ok=True)
+    recs = {}
+    for k, data in enumerate(detect_folder.map(tars)):
+        part = raw / f"chunk{k:02d}"
+        part.mkdir(exist_ok=True)
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+            t.extractall(part, filter="data")
+        for l in (part / "pairs.jsonl").read_text().splitlines():
+            if l.strip():
+                r = json.loads(l)
+                recs.setdefault((r["image_id"], r["flipped"]), l)
+    want = {(p.stem, f) for p in pngs for f in (False, True)}  # each image and its mirror
+    if set(recs) != want:
+        raise SystemExit(f"SSIS output covers {len(set(recs) & want)} of {len(want)} images (+ mirrors)")
+    lines = [recs[k] for k in sorted(want)]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n")
+    print(f"masks -> {raw}\npairs -> {out}")
+
+
 @app.local_entrypoint()
-def main(step: str = "detect", set: str = "base200"):
+def main(step: str = "detect", set: str = "base200", images: str = "", out: str = ""):
+    if step == "folder":
+        return run_folder(images, out)
     name = "demo" if step == "demo" else set
     data = demo.remote() if step == "demo" else detect.remote(set)
     out = ROOT / "runs/verifier" / name
