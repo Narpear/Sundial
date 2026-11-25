@@ -1,9 +1,9 @@
 """Run SSISv2 on a folder of images (and their mirrors) and save every object-shadow pair.
 
-Runs inside the SSIS environment only (Modal image in modal_app.py, or sundial-verifier). It needs
+Runs inside the SSIS environment only (Modal image in modal_ssis.py). It needs
 torch, detectron2, AdelaiDet (SSIS), OpenCV and numpy, so nothing else in the repo imports it.
-It makes NO left/right decision: rule.py does that from the saved pairs, so thresholds can be
-re-tuned without running SSIS again.
+It makes NO left/right decision: sundial/reward/direction.py scores the saved pairs, so the reward can
+change without running SSIS again.
 
 Writes to --out:
   pairs.jsonl      one line per image (and per mirror, "flipped": true):
@@ -14,11 +14,11 @@ Writes to --out:
                      obj_centre, sh_centre       mask centroids [x, y]
                      obj_bbox, sh_bbox           [x0, y0, x1, y1]
                      contact                     mean of object-mask pixels in the bottom 10% of its bbox
-                     obj_offset, sh_offset       SSIS association offsets (logged, not used by the rule)
-  raw/<id>.npz     masks + classes, for drawing overlays (not needed by the rule)
+                     obj_offset, sh_offset       SSIS association offsets (logged, not used by the reward)
+  raw/<id>.npz     masks + classes, for drawing overlays (not needed by the reward)
   stats.json       timing, GPU, versions
 
-  python sundial/verifier/ssis_detect.py --ssis-root third_party/SSIS --images DIR --out DIR --flip
+  python sundial/verifier/ssis_detect.py --ssis-root /opt/SSIS --images DIR --out DIR --flip
 """
 import argparse
 import json
@@ -43,7 +43,7 @@ def build_predictor(ssis_root: Path, score_th: float):
     cfg = get_cfg()
     cfg.merge_from_file(str(ssis_root / "configs/SSIS/MS_R_101_BiFPN_SSISv2_demo.yaml"))
     cfg.MODEL.WEIGHTS = str(ssis_root / CKPT)
-    # the official demo's thresholds; the real confidence cut is applied later, in rule.py
+    # the official demo's thresholds; the real confidence cut is applied later, in sundial/reward/direction.py
     cfg.MODEL.FCOS.INFERENCE_TH_TEST = score_th
     cfg.MODEL.RETINANET.SCORE_THRESH_TEST = score_th
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = score_th

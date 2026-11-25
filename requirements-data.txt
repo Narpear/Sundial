@@ -1,2 +1,0 @@
-# Data environment (same as envs/data.yml, for pip users): only pytest, everything else is the standard library.
-pytest

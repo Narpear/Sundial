@@ -1,0 +1,241 @@
+image_id,prompt,seed,target,phrasing,split,object,category,n_pairs,n_used,has_shadow,offset,offset_mirrored,r_dir,reward,outcome
+val-id_single-0000_s1000,"a bear on a wooden desk, lit by a spotlight from the left",1000,left,light,val,bear,?,1,1,True,0.7579,,0.7579,0.7579,correct
+val-id_single-0001_s1000,"a truck on a sandy beach, light from a lamp coming from the left",1000,left,light,val,truck,?,1,1,True,0.2355,-0.2615,0.2355,0.2355,correct
+val-id_single-0002_s1000,"a chair on a dining table, light from the sun coming from the left",1000,left,light,val,chair,?,0,0,False,,,,-1.0,no_shadow
+val-id_single-0003_s1000,"a surfboard on a tiled floor, light from a lamp coming from the left",1000,left,light,val,surfboard,?,1,0,False,,-0.0303,,-1.0,no_shadow
+val-id_single-0004_s1000,"a parking meter on an office floor, lit by the sun from the left",1000,left,light,val,parking meter,?,2,1,True,0.5602,,0.5602,0.5602,correct
+val-id_single-0005_s1000,"a bowl on a dining table, light from a lamp coming from the left",1000,left,light,val,bowl,?,1,1,True,0.0009,-0.0061,0.0009,0.0009,no_side
+val-id_single-0006_s1000,"a bear on a wooden desk lit by a lamp, with its shadow on the right",1000,left,shadow,val,bear,?,1,0,False,,-0.7634,,-1.0,no_shadow
+val-id_single-0007_s1000,"a potted plant on a wooden deck lit by a spotlight, with its shadow on the right",1000,left,shadow,val,potted plant,?,1,1,True,0.4675,-0.4919,0.4675,0.4675,correct
+val-id_single-0008_s1000,"a horse on a living room rug under the sun, its shadow falls to the right",1000,left,shadow,val,horse,?,1,1,True,-0.069,-0.001,-0.069,-0.069,no_side
+val-id_single-0009_s1000,"a surfboard on a sandy beach under a spotlight, the shadow points to the right",1000,left,shadow,val,surfboard,?,1,1,True,-0.0118,,-0.0118,-0.0118,no_side
+val-id_single-0010_s1000,"a chair on a dirt road under the sun, its shadow falls to the right",1000,left,shadow,val,chair,?,1,1,True,0.2376,-0.2296,0.2376,0.2376,correct
+val-id_single-0011_s1000,"a chair on a dirt road lit by a spotlight, with its shadow on the right",1000,left,shadow,val,chair,?,1,1,True,0.8859,-0.9155,0.8859,0.8859,correct
+val-id_single-0012_s1000,"an umbrella in a grassy field, lit by the sun from the right",1000,right,light,val,umbrella,?,1,0,False,,,,-1.0,no_shadow
+val-id_single-0013_s1000,"a cup on a tiled floor, with a spotlight on the right",1000,right,light,val,cup,?,1,1,True,-0.714,0.7158,0.714,0.714,correct
+val-id_single-0014_s1000,"a stop sign on an office floor, light from the sun coming from the right",1000,right,light,val,stop sign,?,1,0,False,,,,-1.0,no_shadow
+val-id_single-0015_s1000,"a stop sign on a wooden desk, light from a lamp coming from the right",1000,right,light,val,stop sign,?,1,0,False,,,,-1.0,no_shadow
+val-id_single-0016_s1000,"a skateboard on a tiled floor, light from a spotlight coming from the right",1000,right,light,val,skateboard,?,0,0,False,,-0.0357,,-1.0,no_shadow
+val-id_single-0017_s1000,"a backpack on an office floor, light from the sun coming from the right",1000,right,light,val,backpack,?,1,1,True,0.0205,0.069,-0.0205,-0.0205,no_side
+val-id_single-0018_s1000,"a teddy bear in an empty parking lot lit by a lamp, with its shadow on the left",1000,right,shadow,val,teddy bear,?,1,1,True,0.5601,-0.5662,-0.5601,-0.5601,wrong
+val-id_single-0019_s1000,"a photo of a backpack in a grassy field lit by a lamp, casting a shadow to the left",1000,right,shadow,val,backpack,?,1,1,True,0.56,,-0.56,-0.56,wrong
+val-id_single-0020_s1000,"a bowl on a city sidewalk under a lamp, the shadow points to the left",1000,right,shadow,val,bowl,?,1,1,True,0.0777,-0.0784,-0.0777,-0.0777,no_side
+val-id_single-0021_s1000,"a cat in a paved plaza under the sun, its shadow falls to the left",1000,right,shadow,val,cat,?,1,1,True,-0.5241,0.5284,0.5241,0.5241,correct
+val-id_single-0022_s1000,"a horse on a living room rug under a lamp, the shadow points to the left",1000,right,shadow,val,horse,?,0,0,False,,,,-1.0,no_shadow
+val-id_single-0023_s1000,"a photo of a fire hydrant on a wooden deck lit by the sun, casting a shadow to the left",1000,right,shadow,val,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+val-id_pairs-0000_s1000,"a photo of a truck and a surfboard on a sandy beach, a spotlight shining from the left",1000,left,light,val,truck,?,1,1,True,0.121,-0.113,0.121,0.121,correct
+val-id_pairs-0001_s1000,"a cat and a stop sign on an office floor, lit by a lamp from the left",1000,left,light,val,cat,?,1,1,True,-0.7336,-0.2215,-0.7336,-0.7336,wrong
+val-id_pairs-0002_s1000,"a photo of a cup and a bottle on a tiled floor, a lamp shining from the left",1000,left,light,val,cup,?,2,2,True,0.2206,-0.1792,0.2206,0.2206,correct
+val-id_pairs-0003_s1000,"a surfboard and a bear on a sandy beach, lit by a spotlight from the left",1000,left,light,val,surfboard,?,1,1,True,0.1167,0.1023,0.1167,0.1167,correct
+val-id_pairs-0004_s1000,"a photo of a bench and a parking meter in a paved plaza, the sun shining from the left",1000,left,light,val,bench,?,2,2,True,0.4652,-0.5207,0.4652,0.4652,correct
+val-id_pairs-0005_s1000,"a suitcase and a stop sign on a wooden desk, lit by a lamp from the left",1000,left,light,val,suitcase,?,1,1,True,0.1549,,0.1549,0.1549,correct
+val-id_pairs-0006_s1000,"a cup and a bottle on a tiled floor under a spotlight, the shadows point to the right",1000,left,shadow,val,cup,?,1,1,True,-0.1572,0.1406,-0.1572,-0.1572,wrong
+val-id_pairs-0007_s1000,"a skateboard and an apple in a grassy field lit by a lamp, with their shadows on the right",1000,left,shadow,val,skateboard,?,1,1,True,-0.0783,0.7954,-0.0783,-0.0783,no_side
+val-id_pairs-0008_s1000,"a bus and a chair on a dirt road under a lamp, their shadows fall to the right",1000,left,shadow,val,bus,?,1,1,True,0.1517,-0.1478,0.1517,0.1517,correct
+val-id_pairs-0009_s1000,"a bear and a potted plant on a wooden desk under a spotlight, the shadows point to the right",1000,left,shadow,val,bear,?,1,1,True,0.2588,,0.2588,0.2588,correct
+val-id_pairs-0010_s1000,"a photo of a parking meter and a backpack on an office floor lit by a lamp, casting shadows to the right",1000,left,shadow,val,parking meter,?,1,0,False,,,,-1.0,no_shadow
+val-id_pairs-0011_s1000,"a bench and a book in a paved plaza lit by the sun, with their shadows on the right",1000,left,shadow,val,bench,?,1,1,True,-0.1485,,-0.1485,-0.1485,wrong
+val-id_pairs-0012_s1000,"a photo of a chair and a bicycle on a dirt road, a lamp shining from the right",1000,right,light,val,chair,?,1,1,True,-0.7329,0.0078,0.7329,0.7329,correct
+val-id_pairs-0013_s1000,"a stop sign and a parking meter on an office floor, with the sun on the right",1000,right,light,val,stop sign,?,1,1,True,0.3455,-0.3981,-0.3455,-0.3455,wrong
+val-id_pairs-0014_s1000,"a stop sign and a bear on a wooden desk, lit by the sun from the right",1000,right,light,val,stop sign,?,1,1,True,0.3645,-0.096,-0.3645,-0.3645,wrong
+val-id_pairs-0015_s1000,"a bicycle and a bus on a dirt road, with the sun on the right",1000,right,light,val,bicycle,?,2,2,True,-0.2306,0.2383,0.2306,0.2306,correct
+val-id_pairs-0016_s1000,"a chair and a bus on a dirt road, light from a lamp coming from the right",1000,right,light,val,chair,?,2,2,True,-0.0767,0.1179,0.0767,0.0767,no_side
+val-id_pairs-0017_s1000,"a truck and a bear on a sandy beach, lit by a lamp from the right",1000,right,light,val,truck,?,2,2,True,0.013,0.089,-0.013,-0.013,no_side
+val-id_pairs-0018_s1000,"a sheep and a horse on a city sidewalk under the sun, their shadows fall to the left",1000,right,shadow,val,sheep,?,3,3,True,0.4175,-0.4273,-0.4175,-0.4175,wrong
+val-id_pairs-0019_s1000,"a skateboard and a surfboard on a tiled floor lit by the sun, with their shadows on the left",1000,right,shadow,val,skateboard,?,2,0,False,,,,-1.0,no_shadow
+val-id_pairs-0020_s1000,"a photo of a horse and a suitcase on a living room rug lit by a spotlight, casting shadows to the left",1000,right,shadow,val,horse,?,2,2,True,0.1403,0.2487,-0.1403,-0.1403,wrong
+val-id_pairs-0021_s1000,"a teddy bear and an elephant in an empty parking lot lit by a lamp, with their shadows on the left",1000,right,shadow,val,teddy bear,?,2,2,True,0.196,-0.1841,-0.196,-0.196,wrong
+val-id_pairs-0022_s1000,"a bench and a book in a paved plaza under the sun, the shadows point to the left",1000,right,shadow,val,bench,?,1,0,False,,,,-1.0,no_shadow
+val-id_pairs-0023_s1000,"a cat and a parking meter on an office floor under a spotlight, their shadows fall to the left",1000,right,shadow,val,cat,?,2,2,True,0.6278,0.1494,-0.6278,-0.6278,wrong
+val-id_nodir-0000_s1000,a truck on a sandy beach,1000,,none,val,truck,?,1,1,True,-0.1641,0.1571,,0.0,no_side
+val-id_nodir-0001_s1000,a photo of a giraffe on a dining table,1000,,none,val,giraffe,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0002_s1000,a sheep on a city sidewalk,1000,,none,val,sheep,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0003_s1000,a photo of a bench in a paved plaza,1000,,none,val,bench,?,1,1,True,0.0492,-0.0893,,0.0,no_side
+val-id_nodir-0004_s1000,a photo of a car on a sandy beach,1000,,none,val,car,?,1,1,True,-0.354,0.3555,,0.0,no_side
+val-id_nodir-0005_s1000,a photo of a bottle on a tiled floor,1000,,none,val,bottle,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0006_s1000,a photo of a cat on an office floor,1000,,none,val,cat,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0007_s1000,a photo of a potted plant on a wooden deck,1000,,none,val,potted plant,?,1,0,False,,,,-1.0,no_shadow
+val-id_nodir-0008_s1000,a photo of a bear on a wooden desk,1000,,none,val,bear,?,1,1,True,0.032,,,0.0,no_side
+val-id_nodir-0009_s1000,a photo of a horse on a living room rug,1000,,none,val,horse,?,4,0,False,,,,-1.0,no_shadow
+val-id_nodir-0010_s1000,a photo of a bowl on a city sidewalk,1000,,none,val,bowl,?,1,1,True,0.0217,-0.0728,,0.0,no_side
+val-id_nodir-0011_s1000,a photo of a truck on a sandy beach,1000,,none,val,truck,?,1,1,True,-0.4683,0.4727,,0.0,no_side
+val-id_nodir-0012_s1000,a photo of a book in a paved plaza,1000,,none,val,book,?,2,2,True,-0.3101,0.0521,,0.0,no_side
+val-id_nodir-0013_s1000,a photo of a bus on a dirt road,1000,,none,val,bus,?,1,1,True,-0.6105,0.6847,,0.0,no_side
+val-id_nodir-0014_s1000,a photo of a bottle on a city sidewalk,1000,,none,val,bottle,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0015_s1000,a picture of a cell phone in an empty parking lot,1000,,none,val,cell phone,?,1,0,False,,0.0483,,-1.0,no_shadow
+val-id_nodir-0016_s1000,a bear on a sandy beach,1000,,none,val,bear,?,1,1,True,0.7539,-0.7611,,0.0,no_side
+val-id_nodir-0017_s1000,an elephant in an empty parking lot,1000,,none,val,elephant,?,1,1,True,0.1299,-0.0524,,0.0,no_side
+val-id_nodir-0018_s1000,a photo of a fire hydrant on a wooden deck,1000,,none,val,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0019_s1000,a chair on a dining table,1000,,none,val,chair,?,0,0,False,,,,-1.0,no_shadow
+val-id_nodir-0020_s1000,a skateboard in a grassy field,1000,,none,val,skateboard,?,3,0,False,,,,-1.0,no_shadow
+val-id_nodir-0021_s1000,a horse on a city sidewalk,1000,,none,val,horse,?,2,0,False,,,,-1.0,no_shadow
+val-id_nodir-0022_s1000,a photo of a potted plant on a wooden desk,1000,,none,val,potted plant,?,1,0,False,,,,-1.0,no_shadow
+val-id_nodir-0023_s1000,a bear on a wooden desk,1000,,none,val,bear,?,1,1,True,0.585,-0.2714,,0.0,no_side
+val-new_object-0000_s1000,"a traffic light in an empty parking lot, lit by the sun from the left",1000,left,light,val,traffic light,?,2,0,False,,,,-1.0,no_shadow
+val-new_object-0001_s1000,"a dog in a grassy field, light from a spotlight coming from the left",1000,left,light,val,dog,?,1,0,False,,-0.96,,-1.0,no_shadow
+val-new_object-0002_s1000,"a photo of a handbag in a grassy field, the sun shining from the left",1000,left,light,val,handbag,?,0,0,False,,,,-1.0,no_shadow
+val-new_object-0003_s1000,"a dog on a dining table, light from a spotlight coming from the left",1000,left,light,val,dog,?,1,0,False,,-0.2777,,-1.0,no_shadow
+val-new_object-0004_s1000,"a toilet on a city sidewalk, with the sun on the left",1000,left,light,val,toilet,?,1,1,True,0.3155,-0.3118,0.3155,0.3155,correct
+val-new_object-0005_s1000,"a laptop on a wooden desk, light from the sun coming from the left",1000,left,light,val,laptop,?,1,1,True,0.2201,,0.2201,0.2201,correct
+val-new_object-0006_s1000,"a photo of a pair of scissors on a dining table lit by a lamp, casting a shadow to the right",1000,left,shadow,val,scissors,?,0,0,False,,,,-1.0,no_shadow
+val-new_object-0007_s1000,"a laptop on a dining table under a spotlight, its shadow falls to the right",1000,left,shadow,val,laptop,?,0,0,False,,,,-1.0,no_shadow
+val-new_object-0008_s1000,"a dog on a tiled floor lit by the sun, with its shadow on the right",1000,left,shadow,val,dog,?,1,1,True,-0.3429,0.3208,-0.3429,-0.3429,wrong
+val-new_object-0009_s1000,"a dog in a grassy field under a spotlight, the shadow points to the right",1000,left,shadow,val,dog,?,1,1,True,0.6302,-0.5967,0.6302,0.6302,correct
+val-new_object-0010_s1000,"a zebra on a city sidewalk lit by a lamp, with its shadow on the right",1000,left,shadow,val,zebra,?,1,1,True,0.4691,-0.4659,0.4691,0.4691,correct
+val-new_object-0011_s1000,"a pair of scissors on a wooden deck under a spotlight, its shadow falls to the right",1000,left,shadow,val,scissors,?,0,0,False,,,,-1.0,no_shadow
+val-new_object-0012_s1000,"a handbag in a grassy field, with the sun on the right",1000,right,light,val,handbag,?,1,1,True,0.1338,,-0.1338,-0.1338,wrong
+val-new_object-0013_s1000,"a motorcycle in a grassy field, lit by the sun from the right",1000,right,light,val,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+val-new_object-0014_s1000,"a photo of a handbag on a sandy beach, a spotlight shining from the right",1000,right,light,val,handbag,?,2,1,True,-0.145,0.2702,0.145,0.145,correct
+val-new_object-0015_s1000,"a clock in an empty parking lot, with a lamp on the right",1000,right,light,val,clock,?,1,1,True,-0.6547,0.5824,0.6547,0.6547,correct
+val-new_object-0016_s1000,"a toilet on a wooden deck, lit by the sun from the right",1000,right,light,val,toilet,?,1,1,True,0.3379,-0.3041,-0.3379,-0.3379,wrong
+val-new_object-0017_s1000,"a toilet in a paved plaza, lit by the sun from the right",1000,right,light,val,toilet,?,1,1,True,0.0128,-0.0117,-0.0128,-0.0128,no_side
+val-new_object-0018_s1000,"a pair of scissors in an empty parking lot under a spotlight, its shadow falls to the left",1000,right,shadow,val,scissors,?,1,1,True,-0.0282,0.0386,0.0282,0.0282,no_side
+val-new_object-0019_s1000,"a photo of a clock in a paved plaza lit by the sun, casting a shadow to the left",1000,right,shadow,val,clock,?,1,0,False,,,,-1.0,no_shadow
+val-new_object-0020_s1000,"a photo of a pair of scissors on a tiled floor lit by the sun, casting a shadow to the left",1000,right,shadow,val,scissors,?,1,0,False,,,,-1.0,no_shadow
+val-new_object-0021_s1000,"a handbag on a dining table under the sun, the shadow points to the left",1000,right,shadow,val,handbag,?,2,1,True,0.5142,-0.5129,-0.5142,-0.5142,wrong
+val-new_object-0022_s1000,"a laptop on a living room rug lit by a lamp, with its shadow on the left",1000,right,shadow,val,laptop,?,2,0,False,,-0.1148,,-1.0,no_shadow
+val-new_object-0023_s1000,"a laptop on a city sidewalk lit by a lamp, with its shadow on the left",1000,right,shadow,val,laptop,?,3,1,True,0.0407,,-0.0407,-0.0407,no_side
+val-new_scene-0000_s1000,"a photo of a teddy bear in a desert, a spotlight shining from the left",1000,left,light,val,teddy bear,?,1,1,True,0.1334,-0.1342,0.1334,0.1334,correct
+val-new_scene-0001_s1000,"a bench on a bedroom carpet, light from the sun coming from the left",1000,left,light,val,bench,?,1,1,True,0.1112,-0.1191,0.1112,0.1112,correct
+val-new_scene-0002_s1000,"a photo of a parking meter on a bedroom carpet, a spotlight shining from the left",1000,left,light,val,parking meter,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0003_s1000,"a surfboard on a snowy field, light from a spotlight coming from the left",1000,left,light,val,surfboard,?,1,0,False,,,,-1.0,no_shadow
+val-new_scene-0004_s1000,"a parking meter on a snowy field, with a lamp on the left",1000,left,light,val,parking meter,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0005_s1000,"a bus on a kitchen counter, light from the sun coming from the left",1000,left,light,val,bus,?,1,0,False,,,,-1.0,no_shadow
+val-new_scene-0006_s1000,"an umbrella on a bedroom carpet under a spotlight, the shadow points to the right",1000,left,shadow,val,umbrella,?,1,1,True,-0.2415,0.3,-0.2415,-0.2415,wrong
+val-new_scene-0007_s1000,"a surfboard on a bedroom carpet under the sun, its shadow falls to the right",1000,left,shadow,val,surfboard,?,2,1,True,-0.6151,0.5576,-0.6151,-0.6151,wrong
+val-new_scene-0008_s1000,"a cat on a kitchen counter under the sun, the shadow points to the right",1000,left,shadow,val,cat,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0009_s1000,"a car in a desert lit by the sun, with its shadow on the right",1000,left,shadow,val,car,?,1,1,True,0.4915,-0.5041,0.4915,0.4915,correct
+val-new_scene-0010_s1000,"a bear on a kitchen counter under the sun, the shadow points to the right",1000,left,shadow,val,bear,?,1,1,True,-0.6275,0.6513,-0.6275,-0.6275,wrong
+val-new_scene-0011_s1000,"a photo of a bus on a kitchen counter lit by a lamp, casting a shadow to the right",1000,left,shadow,val,bus,?,1,1,True,-0.0891,0.0717,-0.0891,-0.0891,no_side
+val-new_scene-0012_s1000,"an elephant on a kitchen counter, with a spotlight on the right",1000,right,light,val,elephant,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0013_s1000,"a stop sign in a desert, lit by the sun from the right",1000,right,light,val,stop sign,?,1,0,False,,,,-1.0,no_shadow
+val-new_scene-0014_s1000,"a cup on a bedroom carpet, light from a lamp coming from the right",1000,right,light,val,cup,?,1,1,True,0.0104,-0.0025,-0.0104,-0.0104,no_side
+val-new_scene-0015_s1000,"a sports ball on a bedroom carpet, lit by a spotlight from the right",1000,right,light,val,sports ball,?,1,1,True,0.5959,-0.5406,-0.5959,-0.5959,wrong
+val-new_scene-0016_s1000,"a backpack on a kitchen counter, lit by a lamp from the right",1000,right,light,val,backpack,?,2,1,True,-0.2685,0.3351,0.2685,0.2685,correct
+val-new_scene-0017_s1000,"a chair in a desert, lit by the sun from the right",1000,right,light,val,chair,?,1,1,True,0.0852,-0.08,-0.0852,-0.0852,no_side
+val-new_scene-0018_s1000,"a surfboard in a desert lit by a spotlight, with its shadow on the left",1000,right,shadow,val,surfboard,?,1,0,False,,-0.1994,,-1.0,no_shadow
+val-new_scene-0019_s1000,"a cow on a bedroom carpet under a lamp, the shadow points to the left",1000,right,shadow,val,cow,?,2,1,True,-0.15,0.224,0.15,0.15,correct
+val-new_scene-0020_s1000,"a photo of a potted plant on a kitchen counter lit by a spotlight, casting a shadow to the left",1000,right,shadow,val,potted plant,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0021_s1000,"a teddy bear on a snowy field lit by the sun, with its shadow on the left",1000,right,shadow,val,teddy bear,?,0,0,False,,,,-1.0,no_shadow
+val-new_scene-0022_s1000,"a bowl on a kitchen counter under a spotlight, the shadow points to the left",1000,right,shadow,val,bowl,?,1,1,True,-0.0159,0.0548,0.0159,0.0159,no_side
+val-new_scene-0023_s1000,"an apple on a bedroom carpet lit by a spotlight, with its shadow on the left",1000,right,shadow,val,apple,?,1,1,True,-0.5796,0.5805,0.5796,0.5796,correct
+val-new_source-0000_s1000,"a photo of a teddy bear on an office floor, a flashlight shining from the left",1000,left,light,val,teddy bear,?,1,1,True,0.4137,-0.4273,0.4137,0.4137,correct
+val-new_source-0001_s1000,"a sports ball on a dirt road, with a lantern on the left",1000,left,light,val,sports ball,?,2,1,True,0.3342,-0.1455,0.3342,0.3342,correct
+val-new_source-0002_s1000,"a photo of a giraffe on a sandy beach, a flashlight shining from the left",1000,left,light,val,giraffe,?,0,0,False,,,,-1.0,no_shadow
+val-new_source-0003_s1000,"a bicycle on a sandy beach, light from a flashlight coming from the left",1000,left,light,val,bicycle,?,1,1,True,0.5184,-0.5994,0.5184,0.5184,correct
+val-new_source-0004_s1000,"a photo of a horse on a wooden desk, a lantern shining from the left",1000,left,light,val,horse,?,1,0,False,,,,-1.0,no_shadow
+val-new_source-0005_s1000,"a sheep in a paved plaza, with a flashlight on the left",1000,left,light,val,sheep,?,2,1,True,0.8048,-0.8152,0.8048,0.8048,correct
+val-new_source-0006_s1000,"a skateboard on a city sidewalk under a lantern, the shadow points to the right",1000,left,shadow,val,skateboard,?,2,0,False,,,,-1.0,no_shadow
+val-new_source-0007_s1000,"a bus on a sandy beach under a flashlight, the shadow points to the right",1000,left,shadow,val,bus,?,1,1,True,0.428,-0.4336,0.428,0.428,correct
+val-new_source-0008_s1000,"a photo of a truck on a tiled floor lit by a lantern, casting a shadow to the right",1000,left,shadow,val,truck,?,1,1,True,-0.0396,0.0168,-0.0396,-0.0396,no_side
+val-new_source-0009_s1000,"a potted plant on a dining table under a flashlight, its shadow falls to the right",1000,left,shadow,val,potted plant,?,1,1,True,-0.0095,0.0056,-0.0095,-0.0095,no_side
+val-new_source-0010_s1000,"an elephant in a paved plaza lit by a flashlight, with its shadow on the right",1000,left,shadow,val,elephant,?,1,1,True,0.587,-0.5876,0.587,0.587,correct
+val-new_source-0011_s1000,"a car on a wooden deck lit by a lantern, with its shadow on the right",1000,left,shadow,val,car,?,1,1,True,-0.0941,1.4619,-0.0941,-0.0941,no_side
+val-new_source-0012_s1000,"a photo of a horse in a grassy field, a lantern shining from the right",1000,right,light,val,horse,?,0,0,False,,,,-1.0,no_shadow
+val-new_source-0013_s1000,"a suitcase on a tiled floor, with a lantern on the right",1000,right,light,val,suitcase,?,1,1,True,0.2187,,-0.2187,-0.2187,wrong
+val-new_source-0014_s1000,"a sheep in a paved plaza, lit by a flashlight from the right",1000,right,light,val,sheep,?,1,1,True,-0.5222,0.4834,0.5222,0.5222,correct
+val-new_source-0015_s1000,"a bench on an office floor, lit by a lantern from the right",1000,right,light,val,bench,?,1,0,False,,,,-1.0,no_shadow
+val-new_source-0016_s1000,"a potted plant on a living room rug, with a flashlight on the right",1000,right,light,val,potted plant,?,2,1,True,-0.6254,0.7508,0.6254,0.6254,correct
+val-new_source-0017_s1000,"a photo of a bowl on a dirt road, a lantern shining from the right",1000,right,light,val,bowl,?,2,1,True,-0.1428,0.1436,0.1428,0.1428,correct
+val-new_source-0018_s1000,"a bus in a grassy field lit by a flashlight, with its shadow on the left",1000,right,shadow,val,bus,?,0,0,False,,,,-1.0,no_shadow
+val-new_source-0019_s1000,"a bus on an office floor under a lantern, the shadow points to the left",1000,right,shadow,val,bus,?,1,1,True,-0.0956,0.119,0.0956,0.0956,no_side
+val-new_source-0020_s1000,"a sheep on a dining table under a lantern, the shadow points to the left",1000,right,shadow,val,sheep,?,1,1,True,0.0561,-0.024,-0.0561,-0.0561,no_side
+val-new_source-0021_s1000,"an umbrella on a dining table under a lantern, the shadow points to the left",1000,right,shadow,val,umbrella,?,1,0,False,,,,-1.0,no_shadow
+val-new_source-0022_s1000,"a photo of a truck on a dining table lit by a lantern, casting a shadow to the left",1000,right,shadow,val,truck,?,1,1,True,-0.049,,0.049,0.049,no_side
+val-new_source-0023_s1000,"a chair on an office floor under a flashlight, the shadow points to the left",1000,right,shadow,val,chair,?,1,1,True,0.0424,0.0869,-0.0424,-0.0424,no_side
+val-new_wording-0000_s1000,"a chair on a sandy beach, the sun low on the left",1000,left,light,val,chair,?,1,1,True,0.1688,-0.2542,0.1688,0.1688,correct
+val-new_wording-0001_s1000,"a bear on a living room rug, a spotlight low on the left",1000,left,light,val,bear,?,2,1,True,0.9192,-0.9378,0.9192,0.9192,correct
+val-new_wording-0002_s1000,"a cow on a dining table, a spotlight low on the left",1000,left,light,val,cow,?,1,1,True,0.2362,-0.2528,0.2362,0.2362,correct
+val-new_wording-0003_s1000,"a bowl in an empty parking lot, a spotlight low on the left",1000,left,light,val,bowl,?,1,1,True,0.4433,-0.4237,0.4433,0.4433,correct
+val-new_wording-0004_s1000,"a potted plant in an empty parking lot, a spotlight low on the left",1000,left,light,val,potted plant,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0005_s1000,"a cup in a grassy field, a lamp low on the left",1000,left,light,val,cup,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0006_s1000,"a bicycle on a wooden deck lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,val,bicycle,?,1,0,False,,,,-1.0,no_shadow
+val-new_wording-0007_s1000,"a sports ball on a wooden desk lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,val,sports ball,?,1,1,True,1.0203,-0.888,1.0,1.0,correct
+val-new_wording-0008_s1000,"a cell phone on a wooden deck lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,val,cell phone,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0009_s1000,"a fire hydrant on a sandy beach lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,val,fire hydrant,?,1,1,True,-1.0769,1.078,-1.0,-1.0,wrong
+val-new_wording-0010_s1000,"a suitcase on a tiled floor lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,val,suitcase,?,1,1,True,-0.2906,0.2828,-0.2906,-0.2906,wrong
+val-new_wording-0011_s1000,"a book on an office floor lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,val,book,?,3,2,True,0.185,-0.1282,0.185,0.185,correct
+val-new_wording-0012_s1000,"a giraffe on an office floor, a spotlight low on the right",1000,right,light,val,giraffe,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0013_s1000,"a fire hydrant on a wooden desk, the sun low on the right",1000,right,light,val,fire hydrant,?,1,1,True,-0.183,,0.183,0.183,correct
+val-new_wording-0014_s1000,"a bus on an office floor, the sun low on the right",1000,right,light,val,bus,?,1,0,False,,,,-1.0,no_shadow
+val-new_wording-0015_s1000,"a bowl on a living room rug, a lamp low on the right",1000,right,light,val,bowl,?,3,2,True,-0.053,0.0402,0.053,0.053,no_side
+val-new_wording-0016_s1000,"a bear on a dirt road, a lamp low on the right",1000,right,light,val,bear,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0017_s1000,"a car on a wooden desk, the sun low on the right",1000,right,light,val,car,?,1,1,True,-0.023,0.0844,0.023,0.023,no_side
+val-new_wording-0018_s1000,"a bear on a city sidewalk lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,val,bear,?,1,1,True,0.0899,-0.1054,-0.0899,-0.0899,no_side
+val-new_wording-0019_s1000,"a skateboard on a wooden deck lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,val,skateboard,?,1,0,False,,,,-1.0,no_shadow
+val-new_wording-0020_s1000,"a skateboard on a wooden deck lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,val,skateboard,?,1,1,True,0.198,-0.1165,-0.198,-0.198,wrong
+val-new_wording-0021_s1000,"a surfboard in an empty parking lot lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,val,surfboard,?,1,0,False,,,,-1.0,no_shadow
+val-new_wording-0022_s1000,"a cell phone on a wooden desk lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,val,cell phone,?,0,0,False,,,,-1.0,no_shadow
+val-new_wording-0023_s1000,"a car on a wooden desk lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,val,car,?,1,1,True,0.1667,-0.1328,-0.1667,-0.1667,wrong
+val-all_new-0000_s1000,"a laptop on a kitchen counter, a lantern low on the left",1000,left,light,val,laptop,?,1,1,True,0.1466,-0.0876,0.1466,0.1466,correct
+val-all_new-0001_s1000,"a laptop on a snowy field, a flashlight low on the left",1000,left,light,val,laptop,?,2,0,False,,,,-1.0,no_shadow
+val-all_new-0002_s1000,"a zebra on a snowy field, a flashlight low on the left",1000,left,light,val,zebra,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0003_s1000,"a motorcycle on a kitchen counter, a flashlight low on the left",1000,left,light,val,motorcycle,?,1,1,True,0.0505,,0.0505,0.0505,no_side
+val-all_new-0004_s1000,"a laptop on a kitchen counter, a flashlight low on the left",1000,left,light,val,laptop,?,1,0,False,,,,-1.0,no_shadow
+val-all_new-0005_s1000,"a dog on a snowy field, a flashlight low on the left",1000,left,light,val,dog,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0006_s1000,"a vase on a kitchen counter lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,val,vase,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0007_s1000,"a motorcycle on a kitchen counter lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,val,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0008_s1000,"a pair of scissors on a snowy field lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,val,scissors,?,1,0,False,,-0.0587,,-1.0,no_shadow
+val-all_new-0009_s1000,"a dog on a snowy field lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,val,dog,?,2,2,True,-0.6283,0.6135,-0.6283,-0.6283,wrong
+val-all_new-0010_s1000,"a toilet on a snowy field lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,val,toilet,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0011_s1000,"a motorcycle on a snowy field lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,val,motorcycle,?,1,1,True,0.162,0.5217,0.162,0.162,correct
+val-all_new-0012_s1000,"a toilet in a desert, a flashlight low on the right",1000,right,light,val,toilet,?,2,1,True,0.3548,-0.3091,-0.3548,-0.3548,wrong
+val-all_new-0013_s1000,"a motorcycle in a desert, a lantern low on the right",1000,right,light,val,motorcycle,?,1,0,False,,,,-1.0,no_shadow
+val-all_new-0014_s1000,"a laptop in a desert, a lantern low on the right",1000,right,light,val,laptop,?,2,1,True,0.4486,-0.4958,-0.4486,-0.4486,wrong
+val-all_new-0015_s1000,"a clock on a kitchen counter, a lantern low on the right",1000,right,light,val,clock,?,0,0,False,,-0.1361,,-1.0,no_shadow
+val-all_new-0016_s1000,"a dog on a bedroom carpet, a lantern low on the right",1000,right,light,val,dog,?,1,1,True,-0.2911,0.3121,0.2911,0.2911,correct
+val-all_new-0017_s1000,"a traffic light on a kitchen counter, a flashlight low on the right",1000,right,light,val,traffic light,?,1,1,True,-0.6754,0.6953,0.6754,0.6754,correct
+val-all_new-0018_s1000,"a traffic light on a kitchen counter lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,val,traffic light,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0019_s1000,"a toilet on a kitchen counter lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,val,toilet,?,0,0,False,,,,-1.0,no_shadow
+val-all_new-0020_s1000,"a handbag on a bedroom carpet lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,val,handbag,?,1,1,True,-0.6562,,0.6562,0.6562,correct
+val-all_new-0021_s1000,"a dog in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,val,dog,?,1,1,True,-0.4429,0.2056,0.4429,0.4429,correct
+val-all_new-0022_s1000,"a dog on a bedroom carpet lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,val,dog,?,1,1,True,1.2717,-1.2631,-1.0,-1.0,wrong
+val-all_new-0023_s1000,"a vase on a kitchen counter lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,val,vase,?,0,0,False,,,,-1.0,no_shadow
+val-ood_pairs-0000_s1000,"a toilet and a zebra on a sandy beach, lit by a lamp from the left",1000,left,light,val,toilet,?,1,1,True,0.5788,-0.5758,0.5788,0.5788,correct
+val-ood_pairs-0001_s1000,"a zebra and a toilet on an office floor, light from the sun coming from the left",1000,left,light,val,zebra,?,1,1,True,0.2573,-0.3367,0.2573,0.2573,correct
+val-ood_pairs-0002_s1000,"a photo of a vase and a zebra on a dirt road, a lamp shining from the left",1000,left,light,val,vase,?,2,2,True,0.5225,-0.376,0.5225,0.5225,correct
+val-ood_pairs-0003_s1000,"a photo of a zebra and a traffic light on a dining table, a spotlight shining from the left",1000,left,light,val,zebra,?,1,1,True,0.0158,0.0169,0.0158,0.0158,no_side
+val-ood_pairs-0004_s1000,"a zebra and a dog on a dirt road, with the sun on the left",1000,left,light,val,zebra,?,0,0,False,,,,-1.0,no_shadow
+val-ood_pairs-0005_s1000,"a photo of a traffic light and a toilet on a living room rug, a spotlight shining from the left",1000,left,light,val,traffic light,?,1,1,True,0.2514,-0.2528,0.2514,0.2514,correct
+val-ood_pairs-0006_s1000,"a laptop and a traffic light on a wooden desk under the sun, their shadows fall to the right",1000,left,shadow,val,laptop,?,1,1,True,-0.5155,-0.5492,-0.5155,-0.5155,wrong
+val-ood_pairs-0007_s1000,"a photo of a toilet and a laptop in an empty parking lot lit by a lamp, casting shadows to the right",1000,left,shadow,val,toilet,?,1,1,True,-0.1203,0.1067,-0.1203,-0.1203,wrong
+val-ood_pairs-0008_s1000,"a toilet and a clock on a wooden deck under a spotlight, their shadows fall to the right",1000,left,shadow,val,toilet,?,3,1,True,-0.6594,0.4465,-0.6594,-0.6594,wrong
+val-ood_pairs-0009_s1000,"a photo of a dog and a zebra on a city sidewalk lit by a lamp, casting shadows to the right",1000,left,shadow,val,dog,?,2,2,True,0.14,-0.1375,0.14,0.14,correct
+val-ood_pairs-0010_s1000,"a photo of a motorcycle and a clock on an office floor lit by a spotlight, casting shadows to the right",1000,left,shadow,val,motorcycle,?,2,2,True,0.147,0.0144,0.147,0.147,correct
+val-ood_pairs-0011_s1000,"a motorcycle and a vase on a wooden deck under the sun, the shadows point to the right",1000,left,shadow,val,motorcycle,?,2,2,True,-0.9631,0.9506,-0.9631,-0.9631,wrong
+val-ood_pairs-0012_s1000,"a photo of a dog and a traffic light on a dirt road, the sun shining from the right",1000,right,light,val,dog,?,1,0,False,,-0.0923,,-1.0,no_shadow
+val-ood_pairs-0013_s1000,"a motorcycle and a clock in an empty parking lot, with a spotlight on the right",1000,right,light,val,motorcycle,?,1,1,True,-0.2803,0.2879,0.2803,0.2803,correct
+val-ood_pairs-0014_s1000,"a photo of a zebra and a handbag on a wooden desk, the sun shining from the right",1000,right,light,val,zebra,?,2,2,True,0.103,-0.1203,-0.103,-0.103,wrong
+val-ood_pairs-0015_s1000,"a laptop and a dog in a grassy field, with a lamp on the right",1000,right,light,val,laptop,?,0,0,False,,,,-1.0,no_shadow
+val-ood_pairs-0016_s1000,"a laptop and a vase on a tiled floor, lit by the sun from the right",1000,right,light,val,laptop,?,2,1,True,0.4636,-0.4488,-0.4636,-0.4636,wrong
+val-ood_pairs-0017_s1000,"a zebra and a pair of scissors in a grassy field, with the sun on the right",1000,right,light,val,zebra,?,0,0,False,,,,-1.0,no_shadow
+val-ood_pairs-0018_s1000,"a zebra and a vase in an empty parking lot under a lamp, the shadows point to the left",1000,right,shadow,val,zebra,?,2,2,True,0.5792,-0.6016,-0.5792,-0.5792,wrong
+val-ood_pairs-0019_s1000,"a photo of a dog and a zebra on an office floor lit by a spotlight, casting shadows to the left",1000,right,shadow,val,dog,?,1,1,True,-0.1553,0.1496,0.1553,0.1553,correct
+val-ood_pairs-0020_s1000,"a clock and a zebra in a paved plaza under a lamp, the shadows point to the left",1000,right,shadow,val,clock,?,1,1,True,0.3923,-0.399,-0.3923,-0.3923,wrong
+val-ood_pairs-0021_s1000,"a laptop and a dog in a grassy field lit by the sun, with their shadows on the left",1000,right,shadow,val,laptop,?,1,1,True,-0.0698,0.0911,0.0698,0.0698,no_side
+val-ood_pairs-0022_s1000,"a traffic light and a handbag on a wooden desk lit by a lamp, with their shadows on the left",1000,right,shadow,val,traffic light,?,1,0,False,,-0.5494,,-1.0,no_shadow
+val-ood_pairs-0023_s1000,"a photo of a zebra and a motorcycle on a sandy beach lit by the sun, casting shadows to the left",1000,right,shadow,val,zebra,?,2,2,True,0.282,-0.2709,-0.282,-0.282,wrong
+val-ood_nodir-0000_s1000,a motorcycle on a sandy beach,1000,,none,val,motorcycle,?,1,1,True,-0.0937,0.087,,0.0,no_side
+val-ood_nodir-0001_s1000,a photo of a zebra on a wooden deck,1000,,none,val,zebra,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0002_s1000,a picture of a motorcycle in an empty parking lot,1000,,none,val,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0003_s1000,a laptop in an empty parking lot,1000,,none,val,laptop,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0004_s1000,a clock on a wooden desk,1000,,none,val,clock,?,1,1,True,0.0425,0.0902,,0.0,no_side
+val-ood_nodir-0005_s1000,a laptop on a dirt road,1000,,none,val,laptop,?,1,1,True,-0.1162,0.1702,,0.0,no_side
+val-ood_nodir-0006_s1000,a picture of a traffic light in a paved plaza,1000,,none,val,traffic light,?,1,1,True,-0.0756,,,0.0,no_side
+val-ood_nodir-0007_s1000,a vase on a tiled floor,1000,,none,val,vase,?,1,0,False,,-0.9174,,-1.0,no_shadow
+val-ood_nodir-0008_s1000,a picture of a potted plant on a snowy field,1000,,none,val,potted plant,?,1,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0009_s1000,a picture of a book on a snowy field,1000,,none,val,book,?,1,1,True,0.0923,-0.0728,,0.0,no_side
+val-ood_nodir-0010_s1000,a picture of a chair in a desert,1000,,none,val,chair,?,1,1,True,-0.5509,0.5683,,0.0,no_side
+val-ood_nodir-0011_s1000,a sports ball in a desert,1000,,none,val,sports ball,?,1,1,True,0.0928,-0.0928,,0.0,no_side
+val-ood_nodir-0012_s1000,a photo of a bowl on a bedroom carpet,1000,,none,val,bowl,?,1,1,True,0.1736,-0.0827,,0.0,no_side
+val-ood_nodir-0013_s1000,a picture of an apple on a snowy field,1000,,none,val,apple,?,1,1,True,-0.5052,0.5257,,0.0,no_side
+val-ood_nodir-0014_s1000,a photo of a bench in a desert,1000,,none,val,bench,?,1,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0015_s1000,a picture of a truck on a bedroom carpet,1000,,none,val,truck,?,1,1,True,-0.0697,0.1625,,0.0,no_side
+val-ood_nodir-0016_s1000,an image showing a cat on a dirt road,1000,,none,val,cat,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0017_s1000,an image showing a bench on a dining table,1000,,none,val,bench,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0018_s1000,an image showing a cup in a paved plaza,1000,,none,val,cup,?,0,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0019_s1000,an image showing a cow in an empty parking lot,1000,,none,val,cow,?,1,1,True,0.1989,-0.2007,,0.0,no_side
+val-ood_nodir-0020_s1000,an image showing a sports ball on a living room rug,1000,,none,val,sports ball,?,1,1,True,0.1912,-0.1664,,0.0,no_side
+val-ood_nodir-0021_s1000,an image showing a backpack on a dining table,1000,,none,val,backpack,?,2,1,True,0.1635,-0.1559,,0.0,no_side
+val-ood_nodir-0022_s1000,an image showing a bicycle on a tiled floor,1000,,none,val,bicycle,?,2,0,False,,,,-1.0,no_shadow
+val-ood_nodir-0023_s1000,an image showing a teddy bear on a dirt road,1000,,none,val,teddy bear,?,0,0,False,,,,-1.0,no_shadow

@@ -2,7 +2,7 @@
 Pillow, no torch, no GPU, no network. They run the same in either conda environment.
 
 `rows`       the full prompt set
-`selection`  the 212 prompts chosen for labelling (200 main + 12 practice)
+`selection`  the 132 prompts chosen for labelling (120 main + 12 practice)
 `demo_run`   drawn stand-in images for those prompts; the manifest records what was drawn,
              which gives every image a known correct label
 `label_set`  a fresh blind label set built from demo_run in a temp folder: (set_dir, labels_dir)
@@ -19,7 +19,7 @@ import pytest
 from sundial.labeling.demo import make_demo_run
 from sundial.labeling.labelset import build_label_set, load_key, select_label_prompts
 from sundial.labeling.store import LabelLog
-from sundial.prompts import build_all
+from sundial.data.prompts import build_all
 
 SWAP = {"left": "right", "right": "left"}
 

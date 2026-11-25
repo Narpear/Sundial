@@ -1,10 +1,9 @@
 """What we label, and how the blind label set is built. Standard library only.
 
 WHAT GETS LABELLED
-200 untuned SD3.5-Medium images, one per prompt (LABEL_SET_SPEC below). Most come from training
-prompts, 16 from each kind of test (including indoor scenes with one lamp), 16 with two objects,
-20 with no direction asked, and 20 overcast images where we expect no clear shadow.
-Within each split, left and right (and each wording) are equally represented.
+val_sd35: one untuned SD3.5-Medium image per validation prompt, 240 in all (done).
+LABEL_SET_SPEC below is a smaller default draw from the validation prompts for a new set. Within each
+block, left and right (and each wording) are equally represented. Test prompts are never labelled.
 A separate PRACTICE set of 12 (never overlapping the main set) is for a calibration round:
 label it together, discuss, agree on the rules. Its labels are not used.
 
@@ -13,12 +12,12 @@ Every image gets a new random-looking id, so file names reveal nothing. key.json
 its prompt and requested direction; the labeling app never sends key.json to the browser.
 
 HIDDEN REPEATS (quality control)
-10 of the 200 images appear a second time under a different id, far away in the order. If someone
+10 of the images appear a second time under a different id, far away in the order. If someone
 labels an image and its repeat differently, their labels are less consistent. Repeats are left out
 of the agreement numbers and the final labels.
 
 key.json also stores each image's SHA-256 fingerprint, so the labeling app can confirm that all
-three of us are labelling exactly the same image files (they are shared as a zip, not via git).
+labellers see exactly the same image files (they are shared as a zip, not via git).
 """
 from __future__ import annotations
 
@@ -29,11 +28,11 @@ import random
 import shutil
 from pathlib import Path
 
-from sundial.prompts import BLOCKS, TEST_BLOCKS, balanced_sample
+from sundial.data.prompts import BLOCKS, TEST_BLOCKS, balanced_sample
 
-# Default label set for checking the reward on the v2 prompts: 12 validation prompts from every
+# Default label set for checking the reward: 12 validation prompts from every
 # test block (never test prompts, which stay untouched), plus a 12-image practice round from training.
-# Keys are "<split>/<block>". (base200, labelled earlier, came from the v1 prompt pool and keeps its own key.json.)
+# Keys are "<split>/<block>".
 LABEL_SET_SPEC = {f"val/{b}": 12 for b in TEST_BLOCKS}
 PRACTICE_SPEC = {"train/train_single": 12}
 
@@ -42,7 +41,7 @@ KEY_FIELDS = ("prompt_id", "prompt", "direction", "split", "block", "template", 
 
 
 def group_of(r: dict) -> str:
-    """'<split>/<block>' for v2 prompts; just the split name for v1 prompts (base200)."""
+    """'<split>/<block>', e.g. val/id_single (just the split if the row has no block)."""
     return f"{r['split']}/{r['block']}" if r.get("block") else r["split"]
 
 

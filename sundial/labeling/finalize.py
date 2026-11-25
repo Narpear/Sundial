@@ -1,11 +1,11 @@
 """Turn everyone's labels into final labels, and report how much we can trust them.
 
-HOW A FINAL LABEL IS CHOSEN (for each of the 200 images; hidden repeats are only used for checks)
+HOW A FINAL LABEL IS CHOSEN (for each image; hidden repeats are only used for checks)
 1. If the team decided the image together (adjudication), that decision is final.
 2. If at least 2 of the 3 people gave the same label, that label is final.
 3. Otherwise, if at least 2 of 3 agree there is no clear left or right (they said none, unclear
    or conflict, in any mix), the final label is "other".
-4. Otherwise (e.g. left, right, none) the team looks at the image together (`make adjudicate`).
+4. Otherwise (e.g. left, right, none) the team looks at the image together (`label.py --adjudicate`).
 
 "Simple" labels: for agreement and accuracy we only ask: left, right, or other (no clear side)?
 That is the distinction training needs; none / unclear / conflict are details within "other".
@@ -31,7 +31,7 @@ from sundial.labeling.agreement import cohen_kappa, counts_table, fleiss_kappa, 
 from sundial.labeling.labelset import load_key
 from sundial.labeling.store import load_adjudication, load_all
 from sundial.labeling.labelset import group_of
-from sundial.prompts import BLOCKS
+from sundial.data.prompts import BLOCKS
 
 SIMPLE = ("left", "right", "other")
 KAPPA_GOOD, KAPPA_MIN = 0.6, 0.4
@@ -146,7 +146,7 @@ def finalize(set_dir: Path, labels_dir: Path, out_dir: Path, people: list[str] |
         final.append({"label_id": i, "final_label": label, "decided_by": how, "labels": given,
                       **{f: v[f] for f in ("source_image_id", "prompt_id", "prompt", "direction", "split",
                                            "template", "phrasing", "objects", "scene", "expects_shadow", "seed")},
-                      **{f: v.get(f) for f in ("block", "setting", "source")},  # v2 prompts only
+                      **{f: v.get(f) for f in ("block", "setting", "source")},
                       "follows_prompt": (label == v["direction"]) if (label and v["direction"]) else None})
         if how == "needs_team_decision":
             to_team.append({"image_id": i, "labels": given})
@@ -157,14 +157,11 @@ def finalize(set_dir: Path, labels_dir: Path, out_dir: Path, people: list[str] |
     by_split = {s: _rate([r for r in directed if group_of(r) == s]) for s in sorted({group_of(r) for r in directed})}
     by_kind = {k: _rate([r for r in directed if r["phrasing"] == k]) for k in ("light", "shadow")
                if any(r["phrasing"] == k for r in directed)}
-    no_dir = [r for r in done if r["direction"] is None and r["expects_shadow"] is not False]
-    overcast = [r for r in done if r["expects_shadow"] is False]  # v1 prompts only
+    no_dir = [r for r in done if r["direction"] is None]
     sd = {"directed": _rate(directed), "by_split": by_split, "by_kind": by_kind,
           "directed_labels": dict(collections.Counter(simple(r["final_label"]) for r in directed)),
           "no_direction_clear_side": _share(simple(r["final_label"]) != "other" for r in no_dir),
-          "n_no_direction": len(no_dir),
-          "overcast_no_clear_side": _share(simple(r["final_label"]) == "other" for r in overcast),
-          "n_overcast": len(overcast)}
+          "n_no_direction": len(no_dir)}
 
     checks = [{"check": "We agree enough (Fleiss' kappa on left/right/other)",
                "value": None if kappa is None else round(kappa, 2), "is_kappa": True,
@@ -181,7 +178,7 @@ def finalize(set_dir: Path, labels_dir: Path, out_dir: Path, people: list[str] |
                        "fix": "Labels drift for the same image: slow down and re-read the rules."})
     n_open = sum(r["decided_by"] in ("needs_team_decision", "unlabelled") for r in final)
     checks.append({"check": "Every image has a final label", "value": n_open, "rule": "PASS at 0 left",
-                   "status": "PASS" if n_open == 0 else "FAIL", "fix": "Run `make adjudicate`, then `make finalize` again."})
+                   "status": "PASS" if n_open == 0 else "FAIL", "fix": "Run `label.py --adjudicate`, then `finalize_labels.py` again."})
 
     model = json.loads((set_dir / "set.json").read_text()).get("model", "the model") if (set_dir / "set.json").exists() else "the model"
     result = {"set": set_dir.name, "model": model, "people": people, "n_images": len(originals), "n_labelled_by_all": len(by_all),
@@ -260,7 +257,7 @@ def render(R: dict) -> str:
     if R["n_needs_team_decision"]:
         n = R["n_needs_team_decision"]
         L += ["", f"**{n} image{'s' if n != 1 else ''} had no majority.** Review {'them' if n != 1 else 'it'} together with "
-              "`make adjudicate`, then run `make finalize` again."]
+              "`label.py --adjudicate`, then run `finalize_labels.py` again."]
     L += ["", f"## 5. What this says about the images ({R['model']})", "",
           f"Images whose prompt asked for a direction: the light came from the requested side in "
           f"**{pct(d['share'])}** ({d['follows']} of {d['n']}). Final labels on these images: "
@@ -272,11 +269,9 @@ def render(R: dict) -> str:
     L += _table(["The prompt names where...", "Images", "Follows the prompt", "Likely between"],
                 [[{"light": "the light is", "shadow": "the shadow falls"}[k], b["n"], pct(b["share"]),
                   f"{pct(b['range'][0])} - {pct(b['range'][1])}"] for k, b in sd["by_kind"].items()])
-    L += ["", f"- Sunny prompts that asked for **no** direction: {pct(sd['no_direction_clear_side'])} of "
+    L += ["", f"- Prompts that asked for **no** direction: {pct(sd['no_direction_clear_side'])} of "
           f"{sd['n_no_direction']} images still have a clear light side.",
-          f"- Overcast prompts: {pct(sd['overcast_no_clear_side'])} of {sd['n_overcast']} images have no clear "
-          "light side, as expected. If this is low, either SD3.5 ignores \"overcast\" or we read sides into soft shadows.",
-          "", "Small groups (16 images) have wide ranges: treat per-split differences as hints, not results."]
+          "", "Small groups have wide ranges: treat per-split differences as hints, not results."]
     return "\n".join(L) + "\n"
 
 

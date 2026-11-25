@@ -1,17 +1,18 @@
-"""LGTM baseline: the light mask, channel ranking, and the run scripts' settings (no GPU or torch needed)."""
+"""LGTM helpers, sweep and diagnosis; and that they match the Modal LGTM runs. No GPU; torch optional."""
 import importlib.util
+import sys
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 
-from sundial.generate import generate, named_jobs
-from sundial.lgtm import channel_scores, light_mask
+from sundial.baselines.lgtm import channel_scores, light_mask
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_script(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts/baselines" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)  # importing a script must not need torch
     return mod
@@ -49,31 +50,6 @@ def test_channel_scores_rank_the_light_channel_first():
     assert ranked[0]["prompts_agreeing"] == 1.0 and ranked[1]["channel"] == 1
 
 
-def test_named_jobs():
-    rows = [{"id": "t-1", "prompt": "a", "direction": "left"}, {"id": "t-2", "prompt": "b", "direction": None}]
-    jobs = named_jobs(rows, seeds=2, base_seed=1000)
-    assert [j["image_id"] for j in jobs] == ["t-1_s1000", "t-1_s1001", "t-2_s1000", "t-2_s1001"]
-    assert jobs[0]["direction"] == "left" and jobs[2]["direction"] is None
-
-
-def test_run_baseline_defaults_follow_each_model():
-    rb = load_script("run_baseline")
-    x = rb.parse(["--model", "sdxl", "--lgtm"])
-    assert (x.size, x.steps, x.guidance, x.channel) == (1024, 50, 7.5, 0)
-    assert x.out == Path("runs/test96_sdxl_lgtm")
-    y = rb.parse(["--model", "sd35"])
-    assert (y.size, y.steps, y.guidance, y.out) == (512, 40, 4.5, Path("runs/test96_sd35"))
-    z = rb.parse(["--model", "sd35", "--lgtm", "--channel", "3", "--size", "768", "--strength", "0.3", "--limit", "4"])
-    assert z.channel == 3 and z.size == 768 and z.strength == 0.3 and z.limit == 4
-    assert x.strength == 1.0 and x.limit is None
-
-
-def test_sd35_lgtm_requires_a_channel():
-    rb = load_script("run_baseline")
-    with pytest.raises(SystemExit):
-        rb.parse(["--model", "sd35", "--lgtm"])
-
-
 def test_sweep_covers_every_channel_and_side():
     sw = load_script("lgtm_channel_sweep")
     jobs = sw.sweep_jobs([{"id": "p1", "prompt": "a"}, {"id": "p2", "prompt": "b"}], n_channels=16, seed=7)
@@ -81,29 +57,9 @@ def test_sweep_covers_every_channel_and_side():
     assert {(j["channel"], j["direction"]) for j in jobs} == {(c, d) for c in range(16) for d in ("left", "right")}
 
 
-def test_generate_passes_custom_starting_noise(tmp_path):
-    calls = []
-
-    class Img:
-        def save(self, p):
-            p.write_text("x")
-
-    def pipe(**kw):
-        calls.append(kw)
-
-        class Out:
-            images = [Img()]
-        return Out()
-
-    jobs = [{"prompt": "a", "image_id": "a_s1", "seed": 1, "direction": "left"}]
-    generate(pipe, jobs, {"a": {"prompt": "a"}}, tmp_path, device="cpu", make_generator=str,
-             make_latents=lambda j: f"noise-{j['seed']}-{j['direction']}")
-    assert calls[0]["latents"] == "noise-1-left" and calls[0]["prompt"] == "a"
-
-
 def test_brightness_asymmetry():
     Image = pytest.importorskip("PIL.Image")  # only where Pillow is installed (train env)
-    from sundial.lgtm import brightness_asymmetry
+    from sundial.baselines.lgtm import brightness_asymmetry
     img = Image.new("L", (4, 2))
     img.putdata([255, 255, 0, 0] * 2)
     assert brightness_asymmetry(img) == pytest.approx(255)
@@ -112,7 +68,7 @@ def test_brightness_asymmetry():
 def test_strip_direction_clause_on_every_prompt():
     import json
     import re
-    from sundial.lgtm import strip_direction_clause
+    from sundial.baselines.lgtm import strip_direction_clause
     rows = [json.loads(l) for l in (ROOT / "data/prompts/prompts.jsonl").read_text().splitlines()]
     for r in rows:
         out = strip_direction_clause(r["prompt"])
@@ -139,12 +95,25 @@ def test_diagnose_makes_four_matched_variants():
 
 def test_saturated_fraction():
     Image = pytest.importorskip("PIL.Image")
-    from sundial.lgtm import saturated_fraction
+    from sundial.baselines.lgtm import saturated_fraction
     img = Image.new("L", (4, 1))
     img.putdata([0, 255, 128, 128])  # left half all saturated, right half none
     assert saturated_fraction(img, "left") == 1.0 and saturated_fraction(img, "right") == 0.0
 
 
-def test_run_baseline_no_direction_text_flag():
-    rb = load_script("run_baseline")
-    assert rb.parse(["--model", "sdxl", "--lgtm", "--no-direction-text"]).no_direction_text
+@pytest.mark.parametrize("name", ["modal_lgtm", "modal_lgtm_sdxl"])
+@pytest.mark.parametrize("direction", ["left", "right"])
+@pytest.mark.parametrize("radius,strength", [(0.25, 1.0), (1.0, 0.2)])
+def test_helpers_match_the_modal_runs(monkeypatch, name, direction, radius, strength):
+    torch = pytest.importorskip("torch")
+    from sundial.baselines.lgtm import apply_lgtm
+    monkeypatch.setitem(sys.modules, "modal", MagicMock())
+    spec = importlib.util.spec_from_file_location(name, ROOT / "sundial/baselines" / f"{name}.py")
+    run = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run)
+    z = torch.randn(1, 4, 64, 64, generator=torch.Generator().manual_seed(0))
+    if name == "modal_lgtm":
+        theirs = run.lgtm_noise(z, [2], run.light_mask(direction, radius, 0.5), strength)
+    else:
+        theirs = run.lgtm_noise(z, 2, run.light_mask(direction, 512, radius), strength)
+    assert torch.allclose(apply_lgtm(z, direction, 2, radius, "point", strength), theirs, atol=1e-5)

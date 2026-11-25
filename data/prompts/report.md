@@ -1,4 +1,4 @@
-# Prompt set (v2)
+# Prompt set
 
 **4200 prompts**: 3000 train, 240 validation, 960 test. Prompts are 5-23 words long (mean 14.4). DATA.md explains the design.
 

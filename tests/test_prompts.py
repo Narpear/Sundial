@@ -1,9 +1,9 @@
-"""The v2 prompt set: factors, held-out values, blocks, sizes and the train/val/test split."""
+"""The prompt set: factors, held-out values, blocks, sizes and the train/val/test split."""
 import collections
 
 import pytest
 
-from sundial import prompts as P
+from sundial.data import prompts as P
 
 BY = collections.defaultdict(list)
 

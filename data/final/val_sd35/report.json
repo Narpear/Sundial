@@ -9,7 +9,7 @@
   "n_images": 240,
   "n_labelled_by_all": 240,
   "unfinished": {},
-  "kappa": 0.5972046047435559,
+  "kappa": 0.5972046047435567,
   "kappa_reading": "moderate",
   "all_same_simple": 0.6291666666666667,
   "all_same_exact": 0.5166666666666667,
@@ -201,9 +201,7 @@
       "other": 74
     },
     "no_direction_clear_side": 0.2916666666666667,
-    "n_no_direction": 48,
-    "overcast_no_clear_side": null,
-    "n_overcast": 0
+    "n_no_direction": 48
   },
   "checks": [
     {
@@ -261,7 +259,7 @@
       "value": 0,
       "rule": "PASS at 0 left",
       "status": "PASS",
-      "fix": "Run `make adjudicate`, then `make finalize` again."
+      "fix": "Run `label.py --adjudicate`, then `finalize_labels.py` again."
     }
   ],
   "n_needs_team_decision": 0

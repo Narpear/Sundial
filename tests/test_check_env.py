@@ -1,8 +1,8 @@
-"""scripts/check_env.py: reports installed and missing packages without crashing."""
+"""setup/check_env.py: reports installed and missing packages without crashing."""
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "setup"))
 import check_env  # noqa: E402
 
 

@@ -1,7 +1,9 @@
 # Data
 
+[← Main page](README.md) · commands: [scripts/data/](scripts/data/README.md), [scripts/labeling/](scripts/labeling/README.md)
+
 What the data is, where it comes from, and how it is split. The numbers below are produced by
-`make prompts`, which also writes a full report with balance tables and checks:
+`python scripts/data/build_prompts.py`, which also writes a full report with balance tables and checks:
 `data/prompts/report.md`.
 
 ## What counts as data in this project
@@ -134,11 +136,6 @@ same things and that each check really catches a broken file.
 
 ## Human-labelled images
 
-**base200** (done): 200 untuned SD3.5-Medium images from the **v1** prompt pool (an earlier version
-of the prompt set, before this redesign), each labelled by all three of us. Fleiss' κ = 0.76. It was
-used to validate the reward and keeps its own prompts in `data/labelsets/base200/key.json`; none of the
-v2 test prompts are affected by it.
-
-**Next label set** (planned): `LABEL_SET_SPEC` in `sundial/labeling/labelset.py` draws 12 **validation**
-prompts from each test block (120 images) to check the reward on the new prompt distribution,
-including unusual combinations. Test prompts are never labelled before the final evaluation.
+**val_sd35** (done): 240 untuned SD3.5-Medium images, one per **validation** prompt, labelled by three
+people and adjudicated. Agreement and final labels: `data/final/val_sd35/report.md`. SSIS vs our labels:
+`results/val_sd35/kappa.md`. Test prompts are never labelled before the final evaluation.

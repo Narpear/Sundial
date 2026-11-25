@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from sundial.data_report import build_report, checks, render, write_report
-from sundial.prompts import build_all
+from sundial.data.report import build_report, checks, render, write_report
+from sundial.data.prompts import build_all
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +39,7 @@ def test_held_out_value_in_training_is_caught(good):
 
 
 def test_held_out_pair_in_training_is_caught(good):
-    from sundial.prompts import HELD_PAIRS
+    from sundial.data.prompts import HELD_PAIRS
     rows = copy.deepcopy(good)
     o, s = sorted(HELD_PAIRS)[0]
     r = next(r for r in rows if r["split"] == "train" and r["n_objects"] == 1)
@@ -70,7 +70,7 @@ def test_report_renders(good, tmp_path):
 
 
 def test_build_script_writes_all_files_and_resets_the_folder(tmp_path):
-    spec = importlib.util.spec_from_file_location("bp", ROOT / "scripts/build_prompts.py")
+    spec = importlib.util.spec_from_file_location("bp", ROOT / "scripts/data/build_prompts.py")
     bp = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bp)
     out = tmp_path / "prompts"

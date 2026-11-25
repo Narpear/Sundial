@@ -48,7 +48,6 @@ def test_three_perfect_labellers(label_set, truth, tmp_path):
     directed = [i for i, v in key.items() if v["kind"] == "original" and v["direction"]]
     expected = sum(truth[i] == key[i]["direction"] for i in directed) / len(directed)
     assert r["sd35"]["directed"]["share"] == pytest.approx(expected)
-    assert r["sd35"]["n_overcast"] == 0  # v2 prompts have no overcast group
     rows = [json.loads(l) for l in (out / "final_labels.jsonl").read_text().splitlines()]
     assert len(rows) == 120 and all(x["final_label"] == truth[x["label_id"]] for x in rows)
 

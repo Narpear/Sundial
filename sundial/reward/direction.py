@@ -18,7 +18,7 @@ prompt asked for.
 
 WHY A NUMBER AND NOT LEFT / RIGHT / OTHER
 How clearly an image shows a side is a spectrum. Cutting it into categories needs thresholds, and on
-our labels (base200) every threshold traded false sides for missed sides (see data/verifier/). The
+our labels every threshold traded false sides for missed sides. The
 number needs no threshold except SSIS's own confidence cutoff (0.5).
 
 THE GATE: if SSIS finds no pair it trusts, there is no shadow to measure and the reward is NO_SHADOW

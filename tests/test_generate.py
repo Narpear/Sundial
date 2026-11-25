@@ -1,6 +1,6 @@
 """generate.py, without a GPU: a fake pipeline stands in for SD3.5. This tests the bookkeeping
 (ids, seeds, embeddings reaching the model, manifest, resuming). The real model is exercised by
-running scripts/generate_label_images.py."""
+running scripts/labeling/generate_label_images.py."""
 import json
 
 from sundial.generate import EMBEDDING_KEYS, build_jobs, generate, image_id
@@ -68,14 +68,3 @@ def test_generate_resumes(tmp_path):
     generate(pipe, jobs[:2], fake_embeddings(ROWS), tmp_path, make_generator=str, device="cpu")
     assert generate(pipe, jobs, fake_embeddings(ROWS), tmp_path, make_generator=str, device="cpu") == 1
     assert len(pipe.calls) == 3
-
-
-def test_generate_images_script_jobs_are_named_by_prompt_and_seed():
-    import importlib.util
-    from pathlib import Path
-    spec = importlib.util.spec_from_file_location("gi", Path(__file__).resolve().parents[1] / "scripts/generate_images.py")
-    gi = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gi)  # importing must not need torch
-    jobs = gi.make_jobs(ROWS[:2], seeds=2, base_seed=1000)
-    assert [j["image_id"] for j in jobs] == ["p0_s1000", "p0_s1001", "p1_s1000", "p1_s1001"]
-    assert jobs[0]["direction"] == "left" and jobs[0]["prompt"] == "prompt 0"

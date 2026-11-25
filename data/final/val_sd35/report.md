@@ -81,7 +81,6 @@ By kind of sentence:
 | the light is | 96 | 50% | 40% - 60% |
 | the shadow falls | 96 | 23% | 16% - 32% |
 
-- Sunny prompts that asked for **no** direction: 29% of 48 images still have a clear light side.
-- Overcast prompts: - of 0 images have no clear light side, as expected. If this is low, either SD3.5 ignores "overcast" or we read sides into soft shadows.
+- Prompts that asked for **no** direction: 29% of 48 images still have a clear light side.
 
-Small groups (16 images) have wide ranges: treat per-split differences as hints, not results.
+Small groups have wide ranges: treat per-split differences as hints, not results.

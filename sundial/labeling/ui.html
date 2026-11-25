@@ -143,7 +143,7 @@
     $("work").hidden = finished; $("done").hidden = !finished;
     if (finished) {
       $("donemsg").innerHTML = s.mode === "adjudicate"
-        ? "All disputed images have a team decision. Run <code>make finalize</code> again."
+        ? "All disputed images have a team decision. Run <code>python scripts/labeling/finalize_labels.py</code> again."
         : "Your labels are in <code>data/labels/" + s.set + "/" + s.labeler + ".jsonl</code>. Commit and push that file. " +
           "You can still press Z to undo the last label.";
       return;
