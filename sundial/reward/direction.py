@@ -25,32 +25,15 @@ THE GATE: if SSIS finds no pair it trusts, there is no shadow to measure and the
 (-1). Prompts with no direction get 0 when a shadow is found (nothing to compare against) and -1 when
 none is.
 
-Not included yet (from the proposal's R = gate * (alpha R_dir + beta R_cons) + gamma R_pref):
-R_cons (do several shadows agree?) and R_pref (image quality). This module is the gate and R_dir.
-
-Pair format (one dict per object-shadow pair, as saved from SSIS; coordinates in pixels, x to the right):
-    obj_score, sh_score : SSIS confidence for the object and for its shadow
-    obj_bbox            : [x0, y0, x1, y1] of the object
-    obj_centre, sh_centre : [x, y] mean position of the object's / shadow's pixels
-    sh_area             : shadow size (any unit, only used as a weight)
+This module is the gate and R_dir. The other terms: consistency.py (R_cons), preference.py (R_pref);
+combine.py weights them into the one number training uses. Pair format and shared helpers: pairs.py.
 """
 from __future__ import annotations
 
-MIN_SCORE = 0.5   # SSIS's default confidence cutoff; a pair counts only if object AND shadow pass it
+from sundial.reward.pairs import MIN_SCORE, pair_offset, trusted  # noqa: F401  (re-exported: other code imports them from here)
+
 NO_SHADOW = -1.0  # reward when SSIS finds no pair it trusts
 _SIGN = {"left": 1.0, "right": -1.0}  # light from the left -> shadow expected on the right (+x)
-
-
-def trusted(pairs: list[dict], min_score: float = MIN_SCORE) -> list[dict]:
-    """The pairs where SSIS is confident about both the object and its shadow."""
-    return [p for p in pairs if min(p["obj_score"], p["sh_score"]) >= min_score]
-
-
-def pair_offset(pair: dict) -> float:
-    """How far the shadow sits to the side of its object, in object widths (+ = to the right)."""
-    x0, _, x1, _ = pair["obj_bbox"]
-    width = max(x1 - x0 + 1, 1)
-    return (pair["sh_centre"][0] - pair["obj_centre"][0]) / width
 
 
 def shadow_offset(pairs: list[dict], min_score: float = MIN_SCORE) -> float | None:

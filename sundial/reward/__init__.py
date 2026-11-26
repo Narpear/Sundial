@@ -1,8 +1,13 @@
-"""The lighting reward: SSIS's object-shadow pairs -> one number per image.
+"""The lighting reward: SSIS's object-shadow pairs (and PickScore) -> one number per image.
 
-Proposal: R = gate * (alpha * R_dir + beta * R_cons) + gamma * R_pref.
-Built so far (direction.py): the gate (-1 when SSIS finds no shadow it trusts) and R_dir, the
-continuous direction score. sundial/evaluation/reward_vs_labels.py checks R_dir against our labels.
-Not built yet: R_cons (do several shadows agree?) and R_pref (image quality).
-Assumes a single dominant light (see sundial/data/prompts.py). Standard library only.
+    R = alpha * R_dir + beta * R_cons + gamma * R_pref;   no trusted pair (gate): R = -1 + gamma * R_pref
+
+    pairs.py        shared helpers for SSIS's pairs (trusted pairs, offsets, the gate)
+    direction.py    the gate and R_dir: do the shadows fall on the requested side?
+    consistency.py  R_cons: do several shadows lean the same way?
+    preference.py   R_pref: standardized PickScore (the model needs torch; the scaling does not)
+    config.py       every setting (weights, R_cons mode, R_pref clip); RewardConfig.legacy() = earlier version
+    combine.py      the gate and the weights
+
+Assumes a single dominant light (see sundial/data/prompts.py). Standard library only, except PickScorer.
 """

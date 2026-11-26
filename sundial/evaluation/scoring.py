@@ -16,6 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from sundial.labeling.agreement import wilson_ci as wilson
+from sundial.reward.consistency import r_cons
 from sundial.reward.direction import MIN_SCORE, NO_SHADOW, direction_reward
 
 RUNS, RESULTS = Path("runs"), Path("results")
@@ -92,6 +93,7 @@ def score_rows(rows, dead_zone):
         res = direction_reward(r["pairs"], r["target"])
         r.update(reward=res["reward"], r_dir=res["r_dir"], offset=res["offset"],
                  has_shadow=res["shadow_found"], n_pairs=res["n_pairs"], n_used=res["n_used"])
+        r["r_cons"] = r_cons(r["pairs"])  # logged; not yet in "reward"
         r["outcome"] = outcome(res, dead_zone)
         r["correct"] = r["outcome"] == "correct"
         if r["pairs_flipped"] is not None:
@@ -247,8 +249,9 @@ def write_scores(rows: list[dict], path: Path) -> None:
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["image_id", "prompt", "seed", "target", "phrasing", "split", "object", "category", "n_pairs",
-                    "n_used", "has_shadow", "offset", "offset_mirrored", "r_dir", "reward", "outcome"])
+                    "n_used", "has_shadow", "offset", "offset_mirrored", "r_dir", "r_cons", "reward", "outcome"])
         for r in rows:
             w.writerow([r["image_id"], r["prompt"], r["seed"], r["target"], r["phrasing"], r["split"], r["object"],
                         r["category"], r["n_pairs"], r["n_used"], r["has_shadow"], r4(r["offset"]),
-                        r4(r.get("offset_flipped")), r4(r["r_dir"]), round(r["reward"], 4), r["outcome"]])
+                        r4(r.get("offset_flipped")), r4(r["r_dir"]), r4(r.get("r_cons")), round(r["reward"], 4),
+                        r["outcome"]])
