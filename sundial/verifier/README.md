@@ -43,7 +43,8 @@ Two lines per image: the original and its left-right mirror (`"flipped": true`).
 | Setting | Value | Where |
 | --- | --- | --- |
 | Detection threshold (kept in `pairs.jsonl`) | 0.1 | `ssis_detect.py --score-th` |
-| Confidence used by the reward (object **and** shadow) | 0.5 | `MIN_SCORE` in `sundial/reward/direction.py` |
+| Confidence used by the reward (object **and** shadow) | 0.3 (was 0.5) | `MIN_SCORE` in `sundial/reward/direction.py` |
+| Mirror retry (mirrored image's pairs used when the image has none) | on | `measured_offset` in `sundial/reward/direction.py` |
 | SSIS / detectron2 commit, checkpoint SHA-256 | `9a1cac2`, `247691a`, `1fed82fb…` | `modal_ssis.py` |
 
 Because pairs down to 0.1 are saved, other cutoffs can be tried without running SSIS again.

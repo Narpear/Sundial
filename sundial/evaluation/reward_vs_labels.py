@@ -22,7 +22,7 @@ import json
 import math
 from pathlib import Path
 
-from sundial.reward.direction import MIN_SCORE, light_score, r_dir, shadow_offset
+from sundial.reward.direction import MIN_SCORE, light_score, measured_offset, r_dir, shadow_offset
 
 SIGN_BAR, SPEARMAN_BAR = 0.9, 0.6
 OUTPUT_FILES = ("direction_reward_report.md", "direction_reward_report.json", "direction_reward_per_image.jsonl")
@@ -73,13 +73,26 @@ def load_pairs(path: Path) -> dict[tuple[str, bool], list[dict]]:
     return out
 
 
+def load_widths(path: Path) -> dict[str, int]:
+    """{image_id: width in pixels} of the mirrored images (needed to map mirrored pairs back)."""
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            if r.get("flipped") and r.get("hw"):
+                out[r["image_id"]] = r["hw"][1]
+    return out
+
+
 def _mean(xs):
     xs = list(xs)
     return sum(xs) / len(xs) if xs else None
 
 
-def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_SCORE) -> dict:
+def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_SCORE,
+             mirror_retry: bool = True) -> dict:
     pairs = load_pairs(pairs_path)
+    widths = load_widths(pairs_path)
     finals = [json.loads(l) for l in Path(final_labels_path).read_text().splitlines() if l.strip()]
     missing = [r["label_id"] for r in finals if (r["source_image_id"], False) not in pairs]
     if missing:
@@ -88,12 +101,17 @@ def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_S
     rows = []
     for r in finals:
         votes = list(r["labels"].values())
-        off = shadow_offset(pairs[(r["source_image_id"], False)], min_score)
+        original = pairs[(r["source_image_id"], False)]
         flipped = pairs.get((r["source_image_id"], True))
+        width = widths.get(r["source_image_id"])
+        use_mirror = mirror_retry and flipped is not None and width is not None
+        off = measured_offset(original, flipped if use_mirror else None, width, min_score)
+        from_mirror = off is not None and shadow_offset(original, min_score) is None
         rows.append({"id": r["label_id"], "split": r["split"], "direction": r["direction"],
                      "expects_shadow": r["expects_shadow"], "final": r["final_label"],
                      "n_saw_side": sum(v in _VOTE for v in votes), "n_voters": len(votes),
                      "vote": vote_score(votes), "offset": off, "light": light_score(off),
+                     "from_mirror": from_mirror, "offset_original": shadow_offset(original, min_score),
                      "offset_mirror": None if flipped is None else shadow_offset(flipped, min_score)})
 
     # 1. clear images
@@ -125,9 +143,10 @@ def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_S
     detection = {"we_saw_side": len(saw), "shadow_found_when_we_saw_side": sum(r["offset"] is not None for r in saw),
                  "we_saw_no_side": len(no_side),
                  "no_shadow_found_when_we_saw_none": sum(r["offset"] is None for r in no_side)}
-    mirrored = [r for r in rows if r["offset"] is not None and r["offset_mirror"] is not None]
-    mirror = {"n": len(mirrored), "flips": sum(r["offset"] * r["offset_mirror"] < 0 for r in mirrored),
-              "correlation": pearson([r["offset"] for r in mirrored], [-r["offset_mirror"] for r in mirrored])}
+    # two independent passes: the original image's own offset, not the one the retry may have filled in
+    mirrored = [r for r in rows if r["offset_original"] is not None and r["offset_mirror"] is not None]
+    mirror = {"n": len(mirrored), "flips": sum(r["offset_original"] * r["offset_mirror"] < 0 for r in mirrored),
+              "correlation": pearson([r["offset_original"] for r in mirrored], [-r["offset_mirror"] for r in mirrored])}
     directed = [r for r in rows if r["direction"] in _VOTE and r["offset"] is not None]
     by_final = {}
     for name, test in (("follows the prompt", lambda r: r["final"] == r["direction"]),
@@ -136,7 +155,8 @@ def evaluate(pairs_path: Path, final_labels_path: Path, min_score: float = MIN_S
         g = [r_dir(r["offset"], r["direction"]) for r in directed if test(r)]
         by_final[name] = {"n": len(g), "mean_r_dir": _mean(g)}
 
-    return {"n_images": len(rows), "n_directed": sum(r["direction"] in _VOTE for r in rows), "min_score": min_score, "checks": checks,
+    return {"n_images": len(rows), "n_directed": sum(r["direction"] in _VOTE for r in rows), "min_score": min_score,
+            "mirror_retry": mirror_retry, "from_mirror": sum(r["from_mirror"] for r in rows), "checks": checks,
             "passed": all(passes), "size_by_n_saw_side": by_n, "detection": detection,
             "mirror": mirror, "r_dir_by_final_label": by_final, "rows": rows}
 
@@ -154,8 +174,9 @@ def render(R: dict) -> str:
          "## Summary", "",
          f"- **Decision: {'PASSES' if R['passed'] else 'DOES NOT PASS'}** both checks "
          f"({sum(c['status'] == 'PASS' for c in R['checks'])} of 2 pass).",
-         f"- {R['n_images']} labelled images ({R['n_directed']} prompts ask for a direction, {R['n_images'] - R['n_directed']} do not). Nothing was tuned on them, so all count as test images. "
-         f"SSIS confidence cutoff: {R['min_score']}.", "",
+         f"- {R['n_images']} labelled images ({R['n_directed']} prompts ask for a direction, {R['n_images'] - R['n_directed']} do not). The cutoff 0.3 was chosen on these labels, so this is a validation result, not a test result. "
+         f"SSIS confidence cutoff: {R['min_score']}. Mirror retry: "
+         + (f"on (used for {R['from_mirror']} images)." if R["mirror_retry"] else "off."), "",
          "## How to read this", "",
          "- **Measured score**: where the shadows say the light comes from, from -1 (clearly left) through 0 "
          "(no side) to +1 (clearly right). See `sundial/reward/direction.py`.",

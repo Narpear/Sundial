@@ -66,7 +66,7 @@ git add results/my_run results/comparisons/my_comparison
 | --- | --- |
 | `evaluate_run.py` | `--run a b …` (default: every run), `--results --dead-zone 0.1` |
 | `compare_runs.py` | `--runs a b …` (default: the stored comparison), `--out --seeds --labels a="Name" … --plot-pairs --title --results --dead-zone 0.1` |
-| `reward_vs_labels.py` | `--run val_sd35 --min-score 0.5 --out` |
+| `reward_vs_labels.py` | `--run val_sd35 --min-score 0.3 --no-mirror-retry --out` |
 | `verifier_kappa.py` | `--run val_sd35` |
 
 The dead zone (0.1) only sorts images into outcomes for the report; it is not part of the reward.

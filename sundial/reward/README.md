@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Gate | did SSIS find a shadow it trusts? | built | `pairs.py`, applied in `combine.py` |
 | R_dir | do the shadows fall on the requested side? | built; **does not pass its checks yet** | `direction.py` |
-| R_cons | do several shadows lean the same way? | built; logged in `scores.csv`, not yet in `reward` | `consistency.py` |
+| R_cons | do several shadows lean the same way? | built; in the training reward (`combine.py`); evaluation scripts log it in `scores.csv` | `consistency.py` |
 | R_pref | has quality dropped? (PickScore) | built; needs its norm (below) | `preference.py` |
 | Settings | weights (alpha 1.0, beta 0.5, gamma 0.1: not tuned), R_cons mode, R_pref clip | | `config.py` |
 | Total | the gate and the weights | built | `combine.py` |
@@ -23,7 +23,7 @@ reward(pairs, "left", pickscore=21.3, norm=norm, cfg=cfg)
 ```
 
 `RewardConfig` warns when `alpha >= 1`: a single shadow on the wrong side (-alpha) would then score no better than
-no shadow (-1). The evaluation scripts still report the gate + R_dir as `reward`; `scores.csv` also has `r_cons`.
+no shadow (-1). With R_dir's TAU this matters more: a clearly wrong shadow is exactly -1, the same as no shadow. The evaluation scripts still report the gate + R_dir as `reward`; `scores.csv` also has `r_cons`.
 
 ## R_cons
 
@@ -56,14 +56,19 @@ python scripts/evaluation/reward_spread.py --run test_sd35 --pickscore runs/pick
 
 ```
 offset = (shadow centre x - object centre x) / object width    over trusted pairs, weighted by shadow area
-R_dir  = clip(sign * offset, -1, 1)                            sign = +1 for light from the left, -1 from the right
+R_dir  = clip(sign * offset / TAU, -1, 1)    TAU = 0.15       sign = +1 for light from the left, -1 from the right
+                                                               (side only: flat beyond TAU, so length earns nothing)
 ```
 
 | Case | Reward |
 | --- | --- |
-| no trusted pair (object and shadow confidence >= 0.5) | -1 |
+| no trusted pair (object and shadow confidence >= 0.3) in the image or, as a retry, in its mirror | -1 |
 | prompt asks for a side | R_dir, in [-1, 1] |
 | prompt asks for no side | 0 |
+
+Mirror retry: if the image has no trusted pair, the pairs SSIS found on the left-right mirrored image are used,
+with the offset's sign flipped back. Pass them as `direction_reward(...)` or `combine.reward(..., mirror_pairs=..., width=...)`; without
+them the reward scores the image alone. The evaluation scripts always pass them (`pairs.jsonl` has both).
 
 ## Test it (`sundial-data`, no GPU, no images)
 
@@ -85,7 +90,9 @@ git diff --stat results/                                           #    what cha
 | What did each image get? | `results/<run>/scores.csv` |
 | Does it flip on mirrored images? | "Mirror flips" in `results/<run>/report.md` |
 
-Current result on `val_sd35`: 74% and 0.57, so both checks fail, mainly from missed shadows (18 of 92 clear images).
+Current result on `val_sd35` (cutoff 0.3 + mirror retry): 88% (81 of 92) and 0.62, so the Spearman check passes
+and the clear-image check still fails, mainly from missed shadows (5 of 92) and 6 wrong sides. Before (cutoff 0.5, no
+retry): 74% and 0.57. The cutoff and the retry were chosen on these labels, so this is no longer a held-out result.
 
 Use `val_sd35` to design the reward. Look at the `test_*` runs only to report.
 
@@ -96,10 +103,11 @@ python - <<'PY'
 import json
 from sundial.reward.direction import direction_reward
 row = next(r for r in map(json.loads, open("results/val_sd35/pairs.jsonl")) if not r["flipped"])
-for cutoff in (0.5, 0.3):
+for cutoff in (0.3, 0.5):
     print(row["image_id"], cutoff, direction_reward(row["pairs"], "left", min_score=cutoff))
 PY
-python scripts/evaluation/reward_vs_labels.py --run val_sd35 --min-score 0.3 --out runs/try_cutoff    # the checks, other cutoff
+python scripts/evaluation/reward_vs_labels.py --run val_sd35 --min-score 0.5 --out runs/try_cutoff    # the checks, other cutoff
+python scripts/evaluation/reward_vs_labels.py --run val_sd35 --no-mirror-retry --out runs/try_noretry  # without the retry
 ```
 
 ## Adding a component

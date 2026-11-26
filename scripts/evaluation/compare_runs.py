@@ -230,7 +230,7 @@ def main():
     report = {"title": args.title or args.out.name, "dead_zone": args.dead_zone, "min_score": MIN_SCORE,
               **({"seeds": args.seeds} if args.seeds else {}),
               "reference": names[0], "methods": {n: describe(rows_by[n]) for n in names}, "paired": {}}
-    print(f"SSIS conf >= {MIN_SCORE}; side counted when |R_dir| > {args.dead_zone}; no shadow -> reward {NO_SHADOW}\n")
+    print(f"SSIS conf >= {MIN_SCORE} (+ mirror retry); side counted when the shadow leans > {args.dead_zone} object widths; no shadow -> reward {NO_SHADOW}\n")
     for n in names:
         s = report["methods"][n]["overall"]
         print(f"{n:15s} reward {s['mean_reward']:+.3f} [{s['mean_reward_ci'][0]:+.3f}, {s['mean_reward_ci'][1]:+.3f}]  "

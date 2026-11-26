@@ -17,13 +17,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from sundial.labeling import simple  # noqa: E402
 from sundial.labeling.agreement import cohen_kappa  # noqa: E402
-from sundial.reward.direction import shadow_offset  # noqa: E402
+from sundial.reward.direction import measured_offset  # noqa: E402
 
 DEAD_ZONE = 0.1
 
 
-def ssis_label(pairs: list[dict]) -> str:
-    offset = shadow_offset(pairs)
+def ssis_label(pairs: tuple[list[dict], list[dict] | None, int | None]) -> str:
+    """pairs = (image's pairs, mirrored image's pairs or None, image width or None), scored like the reward."""
+    own, mirror, width = pairs
+    offset = measured_offset(own, mirror if width is not None else None, width)
     if offset is None or abs(offset) <= DEAD_ZONE:
         return "other"
     return "left" if offset > 0 else "right"  # shadow to the right -> light from the left
@@ -73,7 +75,9 @@ def main():
     ap.add_argument("--run", default="val_sd35")
     a = ap.parse_args()
     out = Path("results") / a.run
-    pairs = {r["image_id"]: r["pairs"] for r in map(json.loads, (out / "pairs.jsonl").open()) if not r["flipped"]}
+    rows = [json.loads(l) for l in (out / "pairs.jsonl").open()]
+    flipped = {r["image_id"]: (r["pairs"], r["hw"][1]) for r in rows if r["flipped"]}
+    pairs = {r["image_id"]: (r["pairs"], *flipped.get(r["image_id"], (None, None))) for r in rows if not r["flipped"]}
     finals = [json.loads(l) for l in (Path("data/final") / a.run / "final_labels.jsonl").open()]
     text = report(a.run, finals, pairs)
     (out / "kappa.md").write_text(text)

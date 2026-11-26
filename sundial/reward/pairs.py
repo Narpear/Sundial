@@ -8,7 +8,8 @@ Pair format (one dict per object-shadow pair, as saved from SSIS; coordinates in
 """
 from __future__ import annotations
 
-MIN_SCORE = 0.5  # SSIS's default confidence cutoff; a pair counts only if object AND shadow pass it
+MIN_SCORE = 0.3  # a pair counts only if SSIS's object AND shadow confidence pass it (was 0.5, SSIS's
+                 # default; 0.3 chosen on the val_sd35 labels, see direction.py DETECTION SETTINGS)
 
 
 def trusted(pairs: list[dict], min_score: float = MIN_SCORE) -> list[dict]:

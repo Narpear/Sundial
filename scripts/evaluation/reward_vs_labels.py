@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--run", default="val_sd35")
     ap.add_argument("--min-score", type=float, default=MIN_SCORE)
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--no-mirror-retry", action="store_true", help="score the original image only")
     args = ap.parse_args()
     finals = Path("data/final") / args.run / "final_labels.jsonl"
     if not finals.exists():
@@ -31,7 +32,7 @@ def main():
     if not pairs.exists():
         sys.exit(f"{pairs} not found: run `modal run sundial/verifier/modal_ssis.py --run {args.run}` first")
     out = args.out or Path("results") / args.run
-    R = evaluate(pairs, finals, args.min_score)
+    R = evaluate(pairs, finals, args.min_score, mirror_retry=not args.no_mirror_retry)
     written = write(R, out)
     for c in R["checks"]:
         print(f"{c['status']:4s}  {c['check']}: {c['detail']}")

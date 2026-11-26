@@ -17,7 +17,7 @@ from pathlib import Path
 
 from sundial.labeling.agreement import wilson_ci as wilson
 from sundial.reward.consistency import r_cons
-from sundial.reward.direction import MIN_SCORE, NO_SHADOW, direction_reward
+from sundial.reward.direction import MIN_SCORE, NO_SHADOW, direction_reward, shadow_offset
 
 RUNS, RESULTS = Path("runs"), Path("results")
 OUTCOMES = ("correct", "no_side", "wrong", "no_shadow")
@@ -59,9 +59,11 @@ def load_run(run: str, results: Path = RESULTS) -> list[dict]:
         if not (d / name).exists():
             raise SystemExit(f"{d / name} not found: run `modal run sundial/verifier/modal_ssis.py --run {run}` first")
     manifest = read_jsonl(d / "manifest.jsonl")
-    ssis, flipped = {}, {}
+    ssis, flipped, width = {}, {}, {}
     for r in read_jsonl(d / "pairs.jsonl"):
         (flipped if r.get("flipped") else ssis)[r["image_id"]] = r["pairs"]
+        if r.get("flipped") and r.get("hw"):
+            width[r["image_id"]] = r["hw"][1]
     missing = [m["image_id"] for m in manifest if m["image_id"] not in ssis]
     if missing:
         raise SystemExit(f"{run}: {len(missing)} images have no SSIS output, e.g. {missing[:3]}")
@@ -72,30 +74,42 @@ def load_run(run: str, results: Path = RESULTS) -> list[dict]:
                          direction=m.get("direction"), phrasing=m.get("phrasing"), split=m.get("split"),
                          block=m.get("block"), setting=m.get("setting"),
                          object=(m.get("objects") or ["?"])[0], category=(m.get("categories") or ["?"])[0],
-                         pairs=ssis[m["image_id"]], pairs_flipped=flipped.get(m["image_id"])))
+                         pairs=ssis[m["image_id"]], pairs_flipped=flipped.get(m["image_id"]),
+                         width=width.get(m["image_id"])))
     return rows
 
 
-def outcome(res, dead_zone):
+_SIDE_SIGN = {"left": 1.0, "right": -1.0}  # light from the left -> shadow expected to the right (+x)
+
+
+def outcome(res, dead_zone, target=None):
+    """Sort an image for the accuracy metric. Uses the measured offset in object widths (the side of the
+    shadow), not R_dir, so the metric stays the same whatever shape the reward has: a side counts when
+    the shadow leans more than `dead_zone` object widths (0.1, as in the midway report)."""
     if not res["shadow_found"]:
         return "no_shadow"
-    if res["r_dir"] is None:
+    if res["r_dir"] is None or target not in _SIDE_SIGN:
         return "no_side"
-    if res["r_dir"] > dead_zone:
+    lean = _SIDE_SIGN[target] * res["offset"]
+    if lean > dead_zone:
         return "correct"
-    if res["r_dir"] < -dead_zone:
+    if lean < -dead_zone:
         return "wrong"
     return "no_side"
 
 
 def score_rows(rows, dead_zone):
     for r in rows:
-        res = direction_reward(r["pairs"], r["target"])
-        r.update(reward=res["reward"], r_dir=res["r_dir"], offset=res["offset"],
+        mirror = r["pairs_flipped"] if r.get("width") is not None else None
+        res = direction_reward(r["pairs"], r["target"], mirror_pairs=mirror, width=r.get("width"))
+        from_mirror = res["offset"] is not None and shadow_offset(r["pairs"]) is None
+        r.update(reward=res["reward"], r_dir=res["r_dir"], offset=res["offset"], from_mirror=from_mirror,
                  has_shadow=res["shadow_found"], n_pairs=res["n_pairs"], n_used=res["n_used"])
         r["r_cons"] = r_cons(r["pairs"])  # logged; not yet in "reward"
-        r["outcome"] = outcome(res, dead_zone)
+        r["outcome"] = outcome(res, dead_zone, r["target"])
         r["correct"] = r["outcome"] == "correct"
+        # the mirror check compares two independent passes, so it uses the original image's own offset
+        r["offset_original"] = direction_reward(r["pairs"], None)["offset"]
         if r["pairs_flipped"] is not None:
             r["offset_flipped"] = direction_reward(r["pairs_flipped"], None)["offset"]
     return rows
@@ -158,8 +172,8 @@ def paired(a_rows, b_rows, iters=10000, seed=0):
 
 
 def mirror(rows):
-    both = [r for r in rows if r["offset"] is not None and r.get("offset_flipped") is not None]
-    flips = sum((r["offset"] > 0) != (r["offset_flipped"] > 0) for r in both)
+    both = [r for r in rows if r["offset_original"] is not None and r.get("offset_flipped") is not None]
+    flips = sum((r["offset_original"] > 0) != (r["offset_flipped"] > 0) for r in both)
     return {"n": len(both), "sign_flips": flips, "rate": flips / len(both) if both else float("nan")}
 
 
@@ -177,8 +191,8 @@ def render(report, names):
     lines = [
         f"# Direction reward on {report.get('title', 'the test sets')}",
         "",
-        f"SSIS confidence >= {MIN_SCORE}. Reward = `sundial/reward/direction.py` (no shadow = {NO_SHADOW}). "
-        f"A side counts when |R_dir| > {report['dead_zone']}. {M[names[0]]['overall']['n']} images "
+        f"SSIS confidence >= {MIN_SCORE}, mirror retry when the image has no trusted pair. Reward = `sundial/reward/direction.py` (no shadow = {NO_SHADOW}). "
+        f"A side counts when the shadow leans more than {report['dead_zone']} object widths. {M[names[0]]['overall']['n']} images "
         f"({M[names[0]]['overall']['n_directed']} ask for a side)" + (" in the reference run; paired on (prompt, seed). " if report["paired"] else ". ")
         + "Accuracy and reward are over the prompts that ask for a side.",
         "",
