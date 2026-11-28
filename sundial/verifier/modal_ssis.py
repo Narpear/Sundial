@@ -112,6 +112,40 @@ def detect_folder(images_tar: bytes) -> bytes:
     return run_detect(str(work / "in"), str(work / "out"))
 
 
+@app.cls(image=ssis_image, gpu="A10G", volumes={VOL: vol, SMOKE_VOL: smoke_vol}, timeout=600,
+         scaledown_window=120)
+class SSISService:
+    """SSIS for online RL: the model loads once per container; training calls `detect` with each batch.
+
+    Deploy once: `modal deploy sundial/verifier/modal_ssis.py`. Billed only while a container is up:
+    it starts on the first call and shuts down 120 s after the last one, so nothing runs when training
+    is not. Called from sundial/train/reward_fn.py via modal.Cls.from_name("sundial-verifier", "SSISService").
+    """
+
+    @modal.enter()
+    def load(self):
+        import sys
+        ensure_checkpoint()
+        sys.path.insert(0, "/root")
+        import ssis_detect
+        self.ssis = ssis_detect
+        self.pred, _ = ssis_detect.build_predictor(Path("/opt/SSIS"), 0.1)  # same threshold as pairs.jsonl
+
+    @modal.method()
+    def detect(self, pngs: list[bytes]) -> list[dict]:
+        """PNG bytes -> one dict per image: {"hw", "pairs", "mirror_pairs"} (mirror = left-right flip,
+        in the mirrored image's own coordinates, as in pairs.jsonl rows with "flipped": true)."""
+        import cv2
+        import numpy as np
+        out = []
+        for b in pngs:
+            im = cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR)  # BGR, as the official demo
+            rec, _ = self.ssis.detect(self.pred, im)
+            mir, _ = self.ssis.detect(self.pred, im[:, ::-1].copy())
+            out.append({"hw": rec["hw"], "pairs": rec["pairs"], "mirror_pairs": mir["pairs"]})
+        return out
+
+
 CHUNK = 200  # images per call: keeps each upload well under Modal's input size limit; chunks run in parallel
 
 
