@@ -1,15 +1,18 @@
 """The VLM-judge reward in the form Flow-GRPO calls (the RQ2 baseline; replaces sundial/train/reward_fn.py).
 
-Same interface, logging and output layout as reward_fn.py; only the direction term changes:
+Same structure as the SSIS reward (sundial/reward/combine.py), with the VLM as the judge:
 
-    prompt asks for a side:  R = alpha * r_vlm + gamma * R_pref
-    prompt asks for none:    R =                 gamma * R_pref
+    VLM sees no shadow (P(none) > P(left) and P(right)):   R = NO_SHADOW (-1) + gamma * R_pref   (the gate)
+    otherwise, prompt asks for a side:                       R = alpha * r_vlm  + gamma * R_pref
+    otherwise, prompt asks for none:                         R =                  gamma * R_pref
 
 r_vlm (sundial/reward/vlm.py) is the VLM's light side, + when it is on the requested side, in [-1, 1]. alpha,
-gamma and R_pref (PickScore standardized against the untuned model, clipped) are exactly those of the SSIS run
-(RewardConfig defaults, so --weights overrides work the same). There is no gate and no R_cons: the VLM almost
-never answers "no shadow" and gives one side per image, not one per shadow. SSIS is not used during this run;
-the checkpoints are scored with SSIS afterwards, like every other model.
+gamma, the gate value and R_pref (PickScore standardized against the untuned model, clipped) are exactly those
+of the SSIS run (RewardConfig defaults, so --weights overrides work the same). The only term left out is R_cons:
+the VLM gives one answer per image, not one per shadow. The VLM rarely answers "none" (on val_sd35 it saw a
+shadow on 89% of the images where people saw none), so its gate fires far less often than SSIS's; that is a
+property of the judge, kept on purpose. SSIS is not used during this run; the checkpoints are scored with SSIS
+afterwards, like every other model.
 
 The VLM runs as a local server (sundial/reward/vlm_server.py) at SUNDIAL_VLM_URL.
 """
@@ -22,6 +25,7 @@ import urllib.request
 from pathlib import Path
 
 from sundial.reward.config import RewardConfig
+from sundial.reward.direction import NO_SHADOW
 from sundial.reward.preference import PickScorer, load_norm, r_pref as standardize, scoring_text
 from sundial.reward.vlm import r_vlm
 from sundial.train.reward_fn import NA, _png, _to_pil
@@ -45,12 +49,17 @@ class VLMClient:
 
 
 def vlm_reward(light_score: float, direction: str | None, pickscore: float | None, norm: dict | None,
-               cfg: RewardConfig) -> dict:
-    """The number training uses for one image (standard library; tested in tests/test_vlm_reward.py)."""
-    d = r_vlm(light_score, direction)
+               cfg: RewardConfig, shadow_found: bool = True) -> dict:
+    """The number training uses for one image (standard library; tested in tests/test_vlm_reward.py).
+    shadow_found: the VLM's own call (vlm.combine: max(P left, P right) > P none); False -> the gate."""
+    d = r_vlm(light_score, direction) if shadow_found else None
     p = None if pickscore is None else standardize(pickscore, norm, cfg.pref_clip_low, cfg.pref_clip_high)
-    terms = {"dir": 0.0 if d is None else cfg.alpha * d, "pref": 0.0 if p is None else cfg.gamma * p}
-    return {"reward": sum(terms.values()), "terms": terms, "r_vlm": d, "r_pref": p}
+    pref = 0.0 if p is None else cfg.gamma * p
+    if not shadow_found:
+        terms = {"dir": NO_SHADOW, "pref": pref}
+    else:
+        terms = {"dir": 0.0 if d is None else cfg.alpha * d, "pref": pref}
+    return {"reward": sum(terms.values()), "terms": terms, "r_vlm": d, "r_pref": p, "shadow_found": shadow_found}
 
 
 def make_vlm_reward_fn(device, weights: dict | None = None):
@@ -67,7 +76,7 @@ def make_vlm_reward_fn(device, weights: dict | None = None):
         pils = _to_pil(images)
         judged = vlm.score([_png(im) for im in pils])
         picks = pick(pils, [scoring_text(md["objects"], md.get("scene")) for md in metadata])
-        rows = [vlm_reward(j["light_score"], md.get("direction"), ps, norm, cfg)
+        rows = [vlm_reward(j["light_score"], md.get("direction"), ps, norm, cfg, j["shadow_found"])
                 for j, ps, md in zip(judged, picks, metadata)]
         out = {
             "avg": [r["reward"] for r in rows],
