@@ -71,7 +71,7 @@ def apply_lgtm(noise, direction: str | None, channel: int, radius: float = 0.5, 
     _, c, h, w = noise.shape
     if not 0 <= channel < c:
         raise ValueError(f"channel must be in 0..{c - 1}, got {channel}")
-    m = torch.tensor(light_mask(h, w, direction, radius, shape), dtype=torch.float32)
+    m = torch.tensor(light_mask(h, w, direction, radius, shape), dtype=torch.float32, device=noise.device)
     out = noise.clone()
     out[:, channel] = (noise[:, channel].float() * (1 + strength * m)).to(noise.dtype)
     return out
