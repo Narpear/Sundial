@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copy the repo to Delta, or a finished run back to the laptop. Run on the laptop.
+# Copy the repo to a training machine (Delta, AWS), or a finished run back. Run on your own computer.
 #   DELTA=<user>@login.delta.ncsa.illinois.edu bash cluster/delta/sync.sh up
 #   DELTA=... SUNDIAL_WORK_REMOTE=/work/hdd/<allocation>/<user> bash cluster/delta/sync.sh down <run name>
 set -euo pipefail

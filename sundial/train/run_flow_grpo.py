@@ -78,7 +78,7 @@ def main():
     train = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(train)
 
-    # Start from an SFT model (SUNDIAL_INIT_LORA = a LoRA folder saved by sundial/train/modal_sft.py): merge it into
+    # Start from an SFT model (SUNDIAL_INIT_LORA = a PEFT LoRA folder with Flow-GRPO's LoRA layout): merge it into
     # the transformer as soon as the pipeline loads, before Flow-GRPO adds its own fresh LoRA. Flow-GRPO's KL
     # reference is "the transformer with the LoRA disabled", which is then the SFT model, not the untrained one.
     # Also: decode latents to images one at a time (VAE slicing). Same images, much lower peak memory; on a 48 GB

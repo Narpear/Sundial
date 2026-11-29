@@ -1,6 +1,6 @@
 """The validation evaluation, runnable on any GPU machine (AWS, Delta, a Modal container).
 
-Identical to sundial/train/modal_sft.py val() / val_nodir() / val_rl(), so results from any machine go in the
+The same protocol on every machine (and as the earlier Modal evaluations), so results from any machine go in the
 same comparison table:
   prompts  the validation prompts (data/prompts/flow_grpo/test_metadata.jsonl): 192 with a direction, 48 without
   seeds    one image per prompt; seed 1000 + i for the i-th prompt with a direction, 2000 + i without
@@ -26,7 +26,7 @@ PROMPTS = Path(__file__).resolve().parents[2] / "data/prompts/flow_grpo/test_met
 
 
 def val_rows(prompts_file: Path = PROMPTS, nodir: bool = False) -> list[dict]:
-    """The evaluation rows; id ...-n<seed>, the same ids and seeds as modal_sft.py."""
+    """The evaluation rows; id ...-n<seed> (one fixed seed per prompt)."""
     rows = [json.loads(l) for l in Path(prompts_file).open()]
     if nodir:
         rows = [r for r in rows if not r.get("direction")]
@@ -76,7 +76,7 @@ def _embed(pipe, prompts):
 
 
 def generate(pipe, prompts, seeds, batch=16):
-    """One generator per image, so results don't depend on batching (same as modal_sft.py)."""
+    """One generator per image, so results don't depend on batching."""
     import torch
     from PIL import Image
     from flow_grpo.diffusers_patch.sd3_pipeline_with_logprob import pipeline_with_logprob

@@ -52,7 +52,7 @@ def sundial_sd3_overfit():
 def sundial_sd3_rlsft():
     """RL on top of an SFT model (SUNDIAL_INIT_LORA, see run_flow_grpo.py). Flow-GRPO's standard single-GPU
     settings; no EMA, so a saved checkpoint is the current weights. Evaluates at the start and the end only
-    (the real comparison is on the validation prompts, sundial/train/modal_sft.py --step val_rl); checkpoint
+    (the real comparison is on the validation prompts, cluster/delta/eval.sh / scripts/train/eval_val.py); checkpoint
     every SUNDIAL_SAVE_FREQ epochs. Defaults: 40 epochs = 80 optimizer steps, a checkpoint at 20."""
     config = sundial_sd3_1gpu()
     config.train.ema = False

@@ -51,5 +51,5 @@ echo "evaluating: ${ARGS[*]}"
 # expandable segments: less fragmentation; only for this process (the SSIS server's torch 2.0.1 rejects it)
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True "$TRAIN_ENV/bin/python" scripts/train/eval_val.py --out "$RUN/val" \
   --skip-existing "${ARGS[@]}"
-echo "done: $RUN/val (on the laptop: sync.sh down $NAME, then"
+echo "done: $RUN/val (on your own computer: sync.sh down $NAME, then"
 echo "  python scripts/train/compare_models.py --name $NAME/val --models base sft rl_...)"

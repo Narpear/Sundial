@@ -8,7 +8,7 @@ Use **Delta, not DeltaAI**. DeltaAI's GH200s are ARM machines, and SSIS's old st
 
 ## One-time setup
 
-0. **Copy the repo to Delta, from the laptop.** This includes uncommitted work and `third_party/flow_grpo`.
+0. **Copy the repo to Delta, from your own computer.** This includes uncommitted work and `third_party/flow_grpo`.
    ```
    DELTA=<user>@login.delta.ncsa.illinois.edu bash cluster/delta/sync.sh up
    ```
@@ -17,7 +17,7 @@ Use **Delta, not DeltaAI**. DeltaAI's GH200s are ARM machines, and SSIS's old st
    export SUNDIAL_WORK=/work/hdd/<allocation>/$USER
    bash ~/sundial/cluster/delta/setup_login.sh
    ```
-2. **Get the SSIS checkpoint if the Google Drive download failed.** Fetch it on the laptop, then copy it over:
+2. **Get the SSIS checkpoint if the Google Drive download failed.** Fetch it on your computer (here from a Modal volume that has it), then copy it over:
    ```
    modal volume get sundial-verifier ssis_ckpt/model_ssisv2_final.pth ./model_ssisv2_final.pth
    scp model_ssisv2_final.pth <user>@login.delta.ncsa.illinois.edu:$SUNDIAL_WORK/ssis_ckpt/
@@ -40,14 +40,15 @@ Submit runs from `~/sundial`, with `SUNDIAL_WORK` exported.
 |---|---|
 | Memory and speed test (~30 min) | `NAME=memtest EPOCHS=2 EVAL_FREQ=1 sbatch -A <account> --time=00:50:00 cluster/delta/train.sbatch` |
 | Matched-pair test (200 steps) | `NAME=pairs_v1 KIND=pairs sbatch -A <account> cluster/delta/train.sbatch` |
-| Main run | `NAME=main_v1 KIND=full CONFIG=sundial_sd3_1gpu EPOCHS=200 EVAL_FREQ=8 sbatch -A <account> --time=24:00:00 cluster/delta/train.sbatch` |
+| RL from an SFT LoRA | see `cluster/RL_RUNBOOK.md` (same variables, plus `INIT_LORA`) |
+| RL from the base model | `NAME=main_v1 KIND=full CONFIG=sundial_sd3_1gpu EPOCHS=200 EVAL_FREQ=8 sbatch -A <account> --time=24:00:00 cluster/delta/train.sbatch` |
 
 **Following a run:**
 - Job status: `squeue -u $USER`
 - Job log: `tail -f sundial-*.out`
 - Progress: `$SUNDIAL_WORK/envs/train/bin/python scripts/train/progress.py` (after copying the logs back)
 
-**Copying a run back to the laptop** (all of it except checkpoints), then making the plots:
+**Copying a run back to your computer** (all of it except checkpoints), then making the plots:
 ```
 DELTA=<user>@login.delta.ncsa.illinois.edu bash cluster/delta/sync.sh down <name>
 python scripts/train/plot_run.py --name <name>

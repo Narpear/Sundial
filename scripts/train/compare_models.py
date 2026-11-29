@@ -1,4 +1,4 @@
-"""Compare models on the same validation prompts and seeds (runs/<name>/<model>/, from sundial/train/modal_sft.py).
+"""Compare models on the same validation prompts and seeds (runs/<name>/<model>/, from scripts/train/eval_val.py).
 
     python scripts/train/compare_models.py --name sft_v1_val
 

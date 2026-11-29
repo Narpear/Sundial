@@ -2,7 +2,7 @@
 
     python scripts/train/sft_val.py --name sft_v1_val
 
-Reads runs/<name>/{base,sft}/ (sundial/train/modal_sft.py --step val). Prints, for each model: how often a shadow
+Reads runs/<name>/<before>/ and <after>/ (written by scripts/train/eval_val.py). Prints, for each model: how often a shadow
 is found, how often it falls clearly sideways (>= 0.3 object widths), and among those how often it is on the
 correct side; the left-right gap (mean offset of "light from the left" prompts minus "from the right", object
 widths); and paired tests over prompts (same seed, only the LoRA differs).

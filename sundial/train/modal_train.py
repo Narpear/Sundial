@@ -80,7 +80,7 @@ def train(name: str, config: str, epochs: int, eval_freq: int, save_freq: int, w
            "SUNDIAL_PICKSCORE_NORM": f"{REMOTE}/data/reward/pickscore_norm.json",
            "SUNDIAL_WEIGHTS": weights, "SUNDIAL_EPOCHS": str(epochs), "SUNDIAL_EVAL_FREQ": str(eval_freq),
            "SUNDIAL_SAVE_FREQ": str(save_freq), "PYTHONPATH": REMOTE}
-    if init_lora:   # start from an SFT run's LoRA on this volume (sundial/train/modal_sft.py)
+    if init_lora:   # start from an SFT LoRA on this volume, at <init_lora>/lora/ (PEFT adapter files)
         env["SUNDIAL_INIT_LORA"] = f"{OUT}/{init_lora}/lora"
         if not Path(env["SUNDIAL_INIT_LORA"], "adapter_model.safetensors").exists():
             raise FileNotFoundError(env["SUNDIAL_INIT_LORA"])

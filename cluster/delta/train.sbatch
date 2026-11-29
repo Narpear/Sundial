@@ -10,7 +10,7 @@
 # KIND = prompt set (sundial/train/datasets.py: full, smoke, check, overfit); CONFIG = sundial/train/config.py.
 # INIT_LORA = an SFT LoRA folder (adapter_model.safetensors + adapter_config.json) to start RL from; it is merged
 # into the model and becomes the KL anchor (sundial/train/run_flow_grpo.py).
-# Output: $SUNDIAL_WORK/runs/$NAME/ in the same layout as runs/<name>/ on the laptop (training logs,
+# Output: $SUNDIAL_WORK/runs/$NAME/ in the same layout as runs/<name>/ locally (training logs,
 # eval/step_*/ with images and scores, checkpoints/), plus job logs: ssis_server.log, gpu.csv.
 # The run stops itself after its last evaluation; --time is the hard cap.
 #SBATCH --job-name=sundial

@@ -104,7 +104,7 @@ def demo() -> bytes:
 
 @app.function(image=ssis_image, gpu="A10G", volumes={VOL: vol, SMOKE_VOL: smoke_vol}, timeout=3600)
 def detect_folder(images_tar: bytes) -> bytes:
-    """Images sent from the laptop as a tar."""
+    """Images sent from the local machine as a tar."""
     import tempfile
     work = Path(tempfile.mkdtemp())  # a fresh folder per call: Modal reuses containers across chunks
     with tarfile.open(fileobj=io.BytesIO(images_tar), mode="r:*") as t:
