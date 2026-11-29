@@ -13,16 +13,17 @@ from dataclasses import dataclass
 
 from sundial.reward.pairs import MIN_SCORE
 
-CONS_MODES = ("legacy", "v2")
+CONS_MODES = ("legacy", "v2", "v3")
 
 
 @dataclass(frozen=True)
 class RewardConfig:
-    alpha: float = 1.0            # R_dir weight
+    alpha: float = 0.8            # R_dir weight; < 1 so a wrong-side shadow (-alpha) beats no shadow (-1)
     beta: float = 0.5             # R_cons weight
     gamma: float = 0.1            # R_pref weight
     min_score: float = MIN_SCORE  # SSIS confidence a pair needs (object and shadow)
-    cons_mode: str = "v2"         # "legacy": |sum a d| / sum a|d|;  "v2": needs 2+ pairs, tolerant of tiny offsets
+    cons_mode: str = "v3"         # "v3": v2 on 2-object prompts with 2+ pairs, else 1, added as a penalty
+                                  # "v2": 0 with < 2 pairs, tolerant of tiny offsets; "legacy": |sum a d| / sum a|d|
     cons_eps_frac: float = 0.05   # v2: eps = cons_eps_frac * total shadow area
     pref_clip_low: float = -3.0   # R_pref = clip(z, low, high): a large penalty for a much worse image ...
     pref_clip_high: float = 0.5   # ... and only a small gain for a better one
@@ -45,10 +46,11 @@ class RewardConfig:
 
 
 def expected_ordering(cfg: RewardConfig) -> dict[str, float]:
-    """Reward of a single-object prompt with a side, at R_pref = 0 (one pair, so R_cons = 0 in v2).
+    """Reward of a single-object prompt with a side, at R_pref = 0 (one pair: R_cons = 0 in v2, 1 in legacy;
+    v3 adds no R_cons term here).
 
     Must be strictly decreasing: correct > soft (no clear side) > wrong > none."""
-    cons1 = 1.0 if cfg.cons_mode == "legacy" else 0.0   # what R_cons gives one pair
+    cons1 = {"legacy": 1.0, "v2": 0.0, "v3": 0.0}[cfg.cons_mode]   # what the R_cons term adds for one pair
     order = {"correct": cfg.alpha * 1 + cfg.beta * cons1, "soft": cfg.alpha * 0 + cfg.beta * cons1,
              "wrong": cfg.alpha * -1 + cfg.beta * cons1, "none": -1.0}
     return order

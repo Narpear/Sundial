@@ -75,7 +75,8 @@ def load_run(run: str, results: Path = RESULTS) -> list[dict]:
                          block=m.get("block"), setting=m.get("setting"),
                          object=(m.get("objects") or ["?"])[0], category=(m.get("categories") or ["?"])[0],
                          pairs=ssis[m["image_id"]], pairs_flipped=flipped.get(m["image_id"]),
-                         width=width.get(m["image_id"])))
+                         width=width.get(m["image_id"]),
+                         n_objects=m.get("n_objects", len(m.get("objects") or []) or None)))
     return rows
 
 
@@ -105,7 +106,7 @@ def score_rows(rows, dead_zone):
         from_mirror = res["offset"] is not None and shadow_offset(r["pairs"]) is None
         r.update(reward=res["reward"], r_dir=res["r_dir"], offset=res["offset"], from_mirror=from_mirror,
                  has_shadow=res["shadow_found"], n_pairs=res["n_pairs"], n_used=res["n_used"])
-        r["r_cons"] = r_cons(r["pairs"])  # logged; not yet in "reward"
+        r["r_cons"] = r_cons(r["pairs"], n_objects=r.get("n_objects"))  # logged; not yet in "reward"
         r["outcome"] = outcome(res, dead_zone, r["target"])
         r["correct"] = r["outcome"] == "correct"
         # the mirror check compares two independent passes, so it uses the original image's own offset

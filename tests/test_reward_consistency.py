@@ -74,3 +74,12 @@ def test_unknown_mode_raises_and_default_eps():
     with pytest.raises(ValueError):
         r_cons(pairs((1, 1), (1, 1)), mode="new")
     assert CONS_EPS_FRAC == 0.05
+
+
+def test_v3_neutral_when_nothing_to_compare():
+    from sundial.reward.consistency import r_cons_v3
+    assert r_cons_v3(pairs((100, 0.8)), n_objects=2) == 1.0
+    assert r_cons_v3([], n_objects=2) == 1.0
+    assert r_cons_v3(pairs((100, 0.8), (100, -0.8)), n_objects=1) == 1.0
+    assert r_cons_v3(pairs((100, 0.8), (100, -0.8)), n_objects=2) == r_cons_v2(pairs((100, 0.8), (100, -0.8)))
+    assert r_cons_v3(pairs((100, 0.8), (100, -0.8))) == r_cons_v2(pairs((100, 0.8), (100, -0.8)))  # unknown count

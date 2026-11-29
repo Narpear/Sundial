@@ -97,6 +97,29 @@ def extract_pairs(cls, score, assoc, offset, masks):
     return out
 
 
+def detect(pred, im):
+    """SSIS on one BGR image -> (record, raw): record = {"hw", "n_instances", "pairs"} (as in pairs.jsonl),
+    raw = (cls, score, assoc, masks) for the overlay files. Used by main() and by the training service."""
+    with torch.no_grad():
+        inst = pred(im)[0]["instances"]  # SSIS returns None when it finds nothing
+    inst = inst.to("cpu") if inst is not None else None
+    n = len(inst) if inst is not None else 0
+    H, W = im.shape[:2]
+    if n:
+        cls = _np(inst.pred_classes).astype(int)
+        score = _np(inst.scores).astype(float)
+        assoc = np.asarray(inst.pred_associations, dtype=int)
+        offset = _np(inst.offset).astype(float)
+        masks = _np(inst.pred_masks).astype(bool)
+    else:
+        cls = assoc = np.zeros(0, int)
+        score = np.zeros(0)
+        offset = np.zeros((0, 2))
+        masks = np.zeros((0, H, W), bool)
+    record = dict(hw=[H, W], n_instances=n, pairs=extract_pairs(cls, score, assoc, offset, masks))
+    return record, (cls, score, assoc, masks)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ssis-root", required=True, type=Path)
@@ -122,27 +145,11 @@ def main():
             for flipped, im in variants:
                 torch.cuda.synchronize()
                 t = time.time()
-                with torch.no_grad():
-                    inst = pred(im)[0]["instances"]  # SSIS returns None when it finds nothing
+                record, (cls, score, assoc, masks) = detect(pred, im)
                 torch.cuda.synchronize()
                 times.append(time.time() - t)
-                inst = inst.to("cpu") if inst is not None else None
-                n = len(inst) if inst is not None else 0
-                H, W = im.shape[:2]
-                if n:
-                    cls = _np(inst.pred_classes).astype(int)
-                    score = _np(inst.scores).astype(float)
-                    assoc = np.asarray(inst.pred_associations, dtype=int)
-                    offset = _np(inst.offset).astype(float)
-                    masks = _np(inst.pred_masks).astype(bool)
-                else:
-                    cls = assoc = np.zeros(0, int)
-                    score = np.zeros(0)
-                    offset = np.zeros((0, 2))
-                    masks = np.zeros((0, H, W), bool)
-                pairs = extract_pairs(cls, score, assoc, offset, masks)
-                f.write(json.dumps(dict(image_id=p.stem, flipped=flipped, hw=[H, W], n_instances=n,
-                                        pairs=pairs)) + "\n")
+                H, W = record["hw"]
+                f.write(json.dumps(dict(image_id=p.stem, flipped=flipped, **record)) + "\n")
                 np.savez_compressed(args.out / "raw" / f"{p.stem}{'__flip' if flipped else ''}.npz",
                                     cls=cls, score=score, pair=assoc, hw=np.array([H, W]),
                                     masks=np.packbits(masks.ravel()))

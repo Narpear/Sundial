@@ -7,7 +7,7 @@ from sundial.reward.combine import combine, reward
 from sundial.reward.config import RewardConfig, check_ordering, expected_ordering
 from sundial.reward.direction import NO_SHADOW
 
-CFG = RewardConfig(alpha=0.8, beta=0.5, gamma=0.1)
+CFG = RewardConfig(alpha=0.8, beta=0.5, gamma=0.1, cons_mode="v2")   # v2 tests; v3 below
 
 
 def pairs(*ad):
@@ -65,6 +65,42 @@ def test_alpha_of_one_or_more_warns_and_breaks_the_ordering():
 
 def test_bad_config_raises():
     with pytest.raises(ValueError):
-        RewardConfig(cons_mode="v3", warn=False)
+        RewardConfig(cons_mode="v9", warn=False)
     with pytest.raises(ValueError):
         RewardConfig(pref_clip_low=0.5, pref_clip_high=1.0, warn=False)
+
+
+# ------------------------------------------------------------------ R_cons v3 (the default)
+V3 = RewardConfig(alpha=0.8, beta=0.5, gamma=0.1)
+
+
+def test_v3_is_the_default():
+    assert RewardConfig(warn=False).cons_mode == "v3"
+
+
+def test_v3_one_object_prompt_has_no_cons_term():
+    r = reward(pairs((100, 0.8), (100, -0.8)), "left", cfg=V3, n_objects=1)   # clash, but one object asked
+    assert r["r_cons"] == 1.0 and r["terms"]["cons"] == 0.0
+
+
+def test_v3_two_objects_one_shadow_is_not_penalized():
+    r = reward(pairs((100, 0.8)), "left", cfg=V3, n_objects=2)
+    assert r["r_cons"] == 1.0 and r["terms"]["cons"] == 0.0
+    assert r["reward"] == pytest.approx(0.8)
+
+
+def test_v3_penalizes_only_conflicts():
+    agree = reward(pairs((100, 0.8), (100, 0.6)), "left", cfg=V3, n_objects=2)
+    clash = reward(pairs((100, 0.8), (100, -0.8)), "left", cfg=V3, n_objects=2)
+    assert agree["terms"]["cons"] == pytest.approx(0.0, abs=0.03)
+    assert clash["terms"]["cons"] == pytest.approx(0.5 * (clash["r_cons"] - 1))
+    assert clash["terms"]["cons"] < -0.4
+
+
+def test_v3_no_side_prompt_with_consistent_shadow_scores_zero():
+    assert combine(True, r_dir=None, r_cons=1.0, r_pref=None, cfg=V3)["reward"] == pytest.approx(0.0)
+    assert combine(False, r_dir=None, r_cons=1.0, r_pref=None, cfg=V3)["reward"] == pytest.approx(NO_SHADOW)
+
+
+def test_v3_ordering():
+    assert check_ordering(V3)[0]

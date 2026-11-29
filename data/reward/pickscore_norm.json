@@ -1,0 +1,13 @@
+{
+ "mean": 22.074742399156094,
+ "sd": 0.7114164105083527,
+ "kind": "within_prompt",
+ "n_images": 256,
+ "n_prompts": 21,
+ "model": "yuvalkirstain/PickScore_v1",
+ "source": {
+  "run": "smoke_v5",
+  "images": "epoch 0 training samples (untuned SD3.5-M, 10-step SDE sampler, noise 0.7, guidance 4.5, 512px)",
+  "why": "training rewards are computed on these samples; the earlier norm (pickscore_norm_40step_val.json) came from 40-step images, which score higher and vary less"
+ }
+}
