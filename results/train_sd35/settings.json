@@ -1,0 +1,18 @@
+{
+ "model": "stabilityai/stable-diffusion-3.5-medium",
+ "method": "untuned",
+ "size": 512,
+ "steps": 40,
+ "guidance": 4.5,
+ "dtype": "bf16",
+ "noise": "CPU generator per image, torch.Generator('cpu').manual_seed(seed)",
+ "text_encoding": "one prompt at a time (batch 1), so an image depends only on (prompt, seed)",
+ "seed": 1000,
+ "seeds_per_prompt": 1,
+ "mirrored": false,
+ "format": "jpg",
+ "jpg_quality": 90,
+ "pickscore": "yuvalkirstain/PickScore_v1 on the saved JPG vs scoring_text(objects, scene)",
+ "prompts_file": "data/prompts/train.jsonl",
+ "prompts": "all"
+}

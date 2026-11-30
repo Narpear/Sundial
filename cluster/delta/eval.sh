@@ -7,7 +7,9 @@
 # Evaluates: the untrained model ("base"), the SFT model ("sft", if INIT_LORA is set) and every checkpoint in
 # $SUNDIAL_WORK/runs/$NAME/checkpoints/ ("rl_<step>"), on the 192 + 48 validation prompts, with PickScore.
 # Output: $SUNDIAL_WORK/runs/$NAME/val/. Re-running skips models already done. ~10 min per model on one GPU.
-# MODELS="base sft" limits which of base / sft / rl_* to run (default: all).
+# MODELS="base sft" limits which of base / sft / rl_* to run (default: all; "rl" = all checkpoints).
+# EVAL_EVERY=60 evaluates only checkpoints whose step is a multiple of 60, plus the last one (default: all).
+# SPLIT=test evaluates the 960 test prompts x seeds 1000, 1001 instead (output $RUN/test/; ~1.5 h per model).
 #SBATCH --job-name=sundial-eval
 #SBATCH --partition=gpuA40x4,gpuA100x4
 #SBATCH --nodes=1
@@ -41,15 +43,19 @@ want base && ARGS+=(--model base)
 if [ -n "${INIT_LORA:-}" ]; then
   want sft && ARGS+=(--model "sft=$INIT_LORA")
 fi
-for ck in $(ls -d "$RUN"/checkpoints/checkpoint-* 2>/dev/null | sort -V); do
+CKS=$(ls -d "$RUN"/checkpoints/checkpoint-* 2>/dev/null | sort -V || true)
+LAST="$(echo "$CKS" | tail -1)"; LAST="${LAST##*-}"
+for ck in $CKS; do
   step="${ck##*-}"
+  if [ -n "${EVAL_EVERY:-}" ] && [ $((step % EVAL_EVERY)) -ne 0 ] && [ "$step" != "$LAST" ]; then continue; fi
   if want "rl_$step"; then
     if [ -n "${INIT_LORA:-}" ]; then ARGS+=(--model "rl_$step=$INIT_LORA+$ck/lora"); else ARGS+=(--model "rl_$step=+$ck/lora"); fi
   fi
 done
 echo "evaluating: ${ARGS[*]}"
 # expandable segments: less fragmentation; only for this process (the SSIS server's torch 2.0.1 rejects it)
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True "$TRAIN_ENV/bin/python" scripts/train/eval_val.py --out "$RUN/val" \
-  --skip-existing "${ARGS[@]}"
-echo "done: $RUN/val (on your own computer: sync.sh down $NAME, then"
-echo "  python scripts/train/compare_models.py --name $NAME/val --models base sft rl_...)"
+SPLIT="${SPLIT:-val}"
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True "$TRAIN_ENV/bin/python" scripts/train/eval_val.py --out "$RUN/$SPLIT" \
+  --split "$SPLIT" --skip-existing "${ARGS[@]}"
+echo "done: $RUN/$SPLIT (on your own computer: sync.sh down $NAME, then"
+echo "  python scripts/train/compare_models.py --name $NAME/$SPLIT --models base sft rl_...)"

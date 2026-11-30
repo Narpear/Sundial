@@ -35,6 +35,18 @@ def val_rows(prompts_file: Path = PROMPTS, nodir: bool = False) -> list[dict]:
     return [{**r, "id": f"{r['id']}-n{1000 + i}"} for i, r in enumerate(rows)]
 
 
+TEST_PROMPTS = Path(__file__).resolve().parents[2] / "data/prompts/test.jsonl"
+TEST_SEEDS = (1000, 1001)
+
+
+def test_rows(prompts_file: Path = TEST_PROMPTS, nodir: bool = False, seeds=TEST_SEEDS) -> list[dict]:
+    """The test set as in the earlier baselines (runs/test_sd35): every prompt with seeds 1000 and 1001.
+    id ...-n<seed>. 768 prompts with a direction (1,536 images), 192 without (384 images)."""
+    rows = [json.loads(l) for l in Path(prompts_file).open()]
+    rows = [r for r in rows if bool(r.get("direction")) != nodir]
+    return [{**r, "id": f"{r['id']}-n{s}"} for r in rows for s in seeds]
+
+
 def seed_of(row: dict) -> int:
     return int(row["id"].rsplit("-n", 1)[1])
 

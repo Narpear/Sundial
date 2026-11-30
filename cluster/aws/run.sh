@@ -11,9 +11,10 @@
 #   NAME=... KIND=full CONFIG=sundial_sd3_rlsft INIT_LORA=... EPOCHS=... bash .../run.sh rl   # train, then eval
 #
 # Log: ~/sundial-<step>-<time>.log (follow with: tail -f ~/sundial-*.log).
-# MAX_HOURS (default 10) is a hard cap. KEEP_ON=1 leaves the machine running afterwards.
+# MAX_HOURS (default 10) is a hard cap. KEEP_ON=1 leaves the machine running afterwards; otherwise it stops
+# STOP_DELAY_MIN (default 2) minutes after the step (time to copy results first; `sudo shutdown -c` cancels).
 set -euo pipefail
-STEP="${1:?usage: run.sh setup | build | train | eval | rl}"
+STEP="${1:?usage: run.sh setup | build | train | eval | rl | chain}"
 export SUNDIAL_WORK="${SUNDIAL_WORK:-$HOME/work}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 D="$REPO/cluster/delta"
@@ -24,7 +25,8 @@ case "$STEP" in
   train) : "${NAME:?set NAME=<run name>}"; BODY="cd '$REPO' && bash '$D/train.sbatch'" ;;
   eval)  : "${NAME:?set NAME=<run name>}"; BODY="cd '$REPO' && bash '$D/eval.sh'" ;;
   rl)    : "${NAME:?set NAME=<run name>}"; BODY="cd '$REPO' && bash '$D/train.sbatch' && bash '$D/eval.sh'" ;;
-  *) echo "usage: run.sh setup | build | train | eval | rl"; exit 1 ;;
+  chain) BODY="cd '$REPO' && bash '$REPO/cluster/aws/final_chain.sh'"; MAX_HOURS="${MAX_HOURS:-40}" ;;
+  *) echo "usage: run.sh setup | build | train | eval | rl | chain"; exit 1 ;;
 esac
 mkdir -p "$SUNDIAL_WORK"
 LOG="$HOME/sundial-$STEP-$(date +%m%d-%H%M).log"
@@ -32,11 +34,11 @@ JOB="$SUNDIAL_WORK/job-$STEP.sh"
 { echo "set -o pipefail"
   echo "export SUNDIAL_WORK='$SUNDIAL_WORK' NAME='${NAME:-}' KIND='${KIND:-}' CONFIG='${CONFIG:-}'"
   echo "export WEIGHTS='${WEIGHTS:-}' EPOCHS='${EPOCHS:-}' EVAL_FREQ='${EVAL_FREQ:-}' SAVE_FREQ='${SAVE_FREQ:-}'"
-  echo "export INIT_LORA='${INIT_LORA:-}' MODELS='${MODELS:-}'"
-  echo "for v in NAME KIND CONFIG WEIGHTS EPOCHS EVAL_FREQ SAVE_FREQ INIT_LORA MODELS; do [ -z \"\${!v}\" ] && unset \$v; done"
+  echo "export INIT_LORA='${INIT_LORA:-}' MODELS='${MODELS:-}' EVAL_EVERY='${EVAL_EVERY:-}' SPLIT='${SPLIT:-}' STEPS='${STEPS:-}'"
+  echo "for v in NAME KIND CONFIG WEIGHTS EPOCHS EVAL_FREQ SAVE_FREQ INIT_LORA MODELS EVAL_EVERY SPLIT STEPS; do [ -z \"\${!v}\" ] && unset \$v; done"
   echo "timeout ${MAX_HOURS:-10}h bash -c \"$BODY\"; echo \"=== finished: exit code \$?, \$(date)\""
   if [ "$KEEP" = 1 ]; then echo "echo 'machine left running'"
-  else echo "sudo shutdown -h +2 'SUNDIAL step finished: stopping'"; fi
+  else echo "sudo shutdown -h +${STOP_DELAY_MIN:-2} 'SUNDIAL step finished: stopping'"; fi
 } > "$JOB"
 nohup bash "$JOB" > "$LOG" 2>&1 &
 echo "started in the background. Log: $LOG"

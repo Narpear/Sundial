@@ -1,0 +1,13 @@
+{
+  "resumed_from": "step_00600",
+  "first_step": 601,
+  "steps": 1200,
+  "batch": 8,
+  "lr": 0.0001,
+  "torch_seed": 601,
+  "optimizer": "fresh AdamW (no saved state from the first run)",
+  "new_checkpoints": [
+    "step_00900",
+    "step_01200"
+  ]
+}

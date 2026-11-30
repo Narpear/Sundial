@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--model", action="append", required=True, help="TAG[=SFT[+LORA]], repeatable")
     ap.add_argument("--sets", nargs="+", default=["dir", "nodir"], choices=["dir", "nodir"])
+    ap.add_argument("--split", default="val", choices=["val", "test"],
+                    help="val: 240 validation prompts, one seed each; test: 960 test prompts x seeds 1000, 1001")
     ap.add_argument("--no-pickscore", action="store_true")
     ap.add_argument("--skip-existing", action="store_true", help="skip a model whose scores.csv already exists")
     a = ap.parse_args()
@@ -47,7 +49,8 @@ def main():
     if not a.no_pickscore:
         from sundial.reward.preference import PickScorer
         pick = PickScorer(device="cuda")
-    sets = {"dir": (a.out, val_eval.val_rows()), "nodir": (a.out / "nodir", val_eval.val_rows(nodir=True))}
+    rows_of = val_eval.test_rows if a.split == "test" else val_eval.val_rows
+    sets = {"dir": (a.out, rows_of()), "nodir": (a.out / "nodir", rows_of(nodir=True))}
     for s in a.sets:
         folder, rows = sets[s]
         folder.mkdir(parents=True, exist_ok=True)
