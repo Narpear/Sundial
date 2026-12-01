@@ -48,3 +48,6 @@ wandb/
 #   data/labels/<set>/*.jsonl                       everyone's labels: commit after every session
 #   data/final/<set>/                               final labels and the report
 #   results/                                SSIS pairs and the evaluation reports
+
+# evaluation bundle shared via Google Drive (cluster: scripts/evaluation/final_report.py)
+sundial_eval/

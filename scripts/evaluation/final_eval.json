@@ -1,0 +1,146 @@
+{
+  "_help": "Config for scripts/evaluation/eval_tables.py, eval_curves.py and eval_visuals.py. root = the extracted evaluation bundle (sundial_eval/). Each model id is a folder in <root>/test/ (and <root>/val/); to add a model, put its folders in the bundle and add a line to models (missing models are skipped). comparisons = [A, B] pairs tested as B minus A. curves = validation checkpoints per training run; training = training logs per run.",
+  "root": "sundial_eval",
+  "out": "results/final_report",
+  "split": "test",
+  "prompts": {
+    "test": "data/prompts/test.jsonl",
+    "val": "data/prompts/flow_grpo/test_metadata.jsonl"
+  },
+  "models": [
+    {
+      "id": "untrained",
+      "label": "Untrained SD3.5-M"
+    },
+    {
+      "id": "lgtm",
+      "label": "LGTM (training-free)"
+    },
+    {
+      "id": "rl_only_s60",
+      "label": "RL only (step 60, best on val)"
+    },
+    {
+      "id": "rl_only_s300",
+      "label": "RL only (step 300)"
+    },
+    {
+      "id": "sft_v2",
+      "label": "SFT"
+    },
+    {
+      "id": "sftrl_ssis_s300",
+      "label": "SFT + RL, SSIS reward"
+    },
+    {
+      "id": "sftrl_vlm",
+      "label": "SFT + RL, VLM reward"
+    }
+  ],
+  "comparisons": [
+    [
+      "untrained",
+      "lgtm"
+    ],
+    [
+      "untrained",
+      "rl_only_s60"
+    ],
+    [
+      "untrained",
+      "rl_only_s300"
+    ],
+    [
+      "untrained",
+      "sft_v2"
+    ],
+    [
+      "untrained",
+      "sftrl_ssis_s300"
+    ],
+    [
+      "untrained",
+      "sftrl_vlm"
+    ],
+    [
+      "sft_v2",
+      "sftrl_ssis_s300"
+    ],
+    [
+      "sft_v2",
+      "sftrl_vlm"
+    ],
+    [
+      "rl_only_s60",
+      "sftrl_ssis_s300"
+    ],
+    [
+      "sftrl_ssis_s300",
+      "sftrl_vlm"
+    ]
+  ],
+  "curves": [
+    {
+      "label": "SFT + RL (SSIS)",
+      "start": "sft_v2",
+      "steps": {
+        "50": "sftrl_ssis_s50",
+        "100": "sftrl_ssis_s100",
+        "150": "sftrl_ssis_s150",
+        "200": "sftrl_ssis_s200",
+        "250": "sftrl_ssis_s250",
+        "300": "sftrl_ssis_s300"
+      },
+      "color": "#257de0"
+    },
+    {
+      "label": "RL only",
+      "start": "untrained",
+      "steps": {
+        "60": "rl_only_s60",
+        "120": "rl_only_s120",
+        "180": "rl_only_s180",
+        "240": "rl_only_s240",
+        "300": "rl_only_s300"
+      },
+      "color": "#f47230"
+    }
+  ],
+  "curve_references": [
+    {
+      "id": "untrained",
+      "style": ":",
+      "label": "dotted: untrained model"
+    }
+  ],
+  "examples": {
+    "models": [
+      "untrained",
+      "rl_only_s60",
+      "sft_v2",
+      "sftrl_ssis_s300",
+      "sftrl_vlm"
+    ],
+    "random_pages": 2,
+    "per_page": 6,
+    "teaser": 4,
+    "seed": 0
+  },
+  "training": [
+    {
+      "label": "SFT + RL (SSIS)",
+      "dir": "training/rlsft_v3",
+      "color": "#257de0"
+    },
+    {
+      "label": "RL only",
+      "dir": "training/rl_only_v1",
+      "color": "#f47230"
+    },
+    {
+      "label": "SFT + RL (VLM)",
+      "dir": "training/sftrl_vlm",
+      "color": "#00b894"
+    }
+  ]
+}
