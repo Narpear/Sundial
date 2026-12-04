@@ -79,7 +79,7 @@ def _prune_states(run: Path, keep: int = 2):
               timeout=20 * 3600)
 def train(name: str, config: str, epochs: int, eval_freq: int, save_freq: int, weights: str = "{}",
           max_minutes: int = 0, data: str = "full", init_lora: str = "", resume: bool = False,
-          vlm_model: str = "qwen2.5"):
+          vlm_model: str = "qwen2.5", reward: str = "vlm"):
     import sys
     sys.path.insert(0, REMOTE)
     out_vol.reload()
@@ -90,7 +90,7 @@ def train(name: str, config: str, epochs: int, eval_freq: int, save_freq: int, w
     if not resume and (run / "metrics.jsonl").exists():
         raise FileExistsError(f"{run} already has a run in it: use --step resume, or another --name")
     env = {**os.environ,
-           "SUNDIAL_REWARD": "vlm", "SUNDIAL_OUT": str(run), "SUNDIAL_EVAL_DIR": str(run / "eval"),
+           "SUNDIAL_REWARD": reward, "SUNDIAL_OUT": str(run), "SUNDIAL_EVAL_DIR": str(run / "eval"),
            "SUNDIAL_METRICS": str(run / "metrics.jsonl"), "SUNDIAL_TRAIN_LOG": str(run / "train_rewards.jsonl"),
            "SUNDIAL_PICKSCORE_NORM": f"{REMOTE}/data/reward/pickscore_norm.json",
            "SUNDIAL_WEIGHTS": weights, "SUNDIAL_EPOCHS": str(epochs), "SUNDIAL_EVAL_FREQ": str(eval_freq),
@@ -105,27 +105,30 @@ def train(name: str, config: str, epochs: int, eval_freq: int, save_freq: int, w
     env["SUNDIAL_DATASET"] = str(d)
     for split in ("train", "test"):
         (run / f"{split}_prompts.jsonl").write_text((d / f"{split}_metadata.jsonl").read_text())
-    settings = {"reward": "vlm", "vlm_model": vlm_model, "config": config, "epochs": epochs, "eval_freq": eval_freq,
+    settings = {"reward": reward, "vlm_model": vlm_model, "config": config, "epochs": epochs, "eval_freq": eval_freq,
                 "save_freq": save_freq, "weights": json.loads(weights), "data": data, "init_lora": init_lora,
                 "max_minutes": max_minutes}
     with (run / "settings.json").open("a") as f:   # one line per launch (first run, then each resume)
         f.write(json.dumps({**settings, "resume": resume, "started": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
 
-    # the VLM server on this GPU
-    vlm_log = open(run / "vlm_server.log", "a")
-    vlm = subprocess.Popen([VLM_PY, f"{REMOTE}/sundial/reward/vlm_server.py", "--model", vlm_model, "--port", "8766"],
-                           cwd=REMOTE, env={**env, "PYTHONPATH": REMOTE}, stdout=vlm_log, stderr=subprocess.STDOUT)
     smi = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,memory.used,utilization.gpu", "--format=csv",
                             "-l", "60"], stdout=open(run / "gpu.csv", "a"))
-    for _ in range(180):
+    vlm = None
+    if reward == "vlm":   # the VLM server on this GPU (not needed for the SSIS reward, which calls sundial-verifier)
+        vlm_log = open(run / "vlm_server.log", "a")
+        vlm = subprocess.Popen([VLM_PY, f"{REMOTE}/sundial/reward/vlm_server.py", "--model", vlm_model, "--port",
+                                "8766"], cwd=REMOTE, env={**env, "PYTHONPATH": REMOTE}, stdout=vlm_log,
+                               stderr=subprocess.STDOUT)
+    for _ in range(180 if vlm else 0):
         if vlm.poll() is not None:
             raise RuntimeError("VLM server died:\n" + (run / "vlm_server.log").read_text()[-3000:])
         if subprocess.run(["curl", "-sf", "http://127.0.0.1:8766/health"], capture_output=True).returncode == 0:
             break
         time.sleep(5)
     else:
-        raise RuntimeError("VLM server not ready after 15 min")
-    print("[sundial] VLM server ready", flush=True)
+        if vlm:
+            raise RuntimeError("VLM server not ready after 15 min")
+    print(f"[sundial] reward: {reward}" + (" (VLM server ready)" if vlm else ""), flush=True)
 
     stop = threading.Event()
 
@@ -159,7 +162,8 @@ def train(name: str, config: str, epochs: int, eval_freq: int, save_freq: int, w
             p.wait()
     finally:
         stop.set()
-        vlm.kill()
+        if vlm:
+            vlm.kill()
         smi.kill()
         _prune_states(run)
         out_vol.commit()
@@ -190,18 +194,21 @@ def status_remote(name: str) -> dict:
 
 @app.local_entrypoint()
 def main(step: str = "smoke", name: str = "vlm_smoke", init_lora: str = "", epochs: int = 0, eval_freq: int = 0,
-         save_freq: int = 0, max_minutes: int = 0, weights: str = "{}", data: str = "", vlm_model: str = "qwen2.5"):
+         save_freq: int = 0, max_minutes: int = 0, weights: str = "{}", data: str = "", vlm_model: str = "qwen2.5",
+         reward: str = "vlm"):
+    # --reward sundial: the SSIS reward (needs sundial-verifier deployed on this account), e.g. for ablations:
+    #   modal run --detach sundial/train/modal_train_vlm.py --step train --reward sundial --weights '{"beta": 0.0}' ...
     if step in ("smoke", "train", "resume") and not init_lora:
         raise SystemExit("--init-lora <sft name> is required (the SFT LoRA folder on the sundial-train volume)")
     if step == "smoke":     # 2 epochs on the small 'check' prompt set; full state saved at epoch 1
         train.remote(name, "sundial_sd3_rlsft", epochs or 2, eval_freq or 2, save_freq or 1, weights,
-                     max_minutes or 60, data or "check", init_lora, False, vlm_model)
+                     max_minutes or 60, data or "check", init_lora, False, vlm_model, reward)
     elif step == "train":   # the real run: Adithya's settings, state every 10 epochs
         train.remote(name, "sundial_sd3_rlsft", epochs or 150, eval_freq or epochs or 150, save_freq or 10, weights,
-                     max_minutes, data or "full", init_lora, False, vlm_model)
+                     max_minutes, data or "full", init_lora, False, vlm_model, reward)
     elif step == "resume":  # same settings as the run being continued
         train.remote(name, "sundial_sd3_rlsft", epochs or 150, eval_freq or epochs or 150, save_freq or 10, weights,
-                     max_minutes, data or ("check" if "smoke" in name else "full"), init_lora, True, vlm_model)
+                     max_minutes, data or ("check" if "smoke" in name else "full"), init_lora, True, vlm_model, reward)
     elif step == "status":
         s = status_remote.remote(name)
         print(json.dumps({k: v for k, v in s.items() if k != "tail"}, indent=1))
