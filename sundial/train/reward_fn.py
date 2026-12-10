@@ -139,5 +139,10 @@ def make_reward_fn(device, weights: dict | None = None):
         """Folder for the next evaluation's outputs (the training wrapper sets it to the global step)."""
         state["eval_name"] = name
 
+    def set_batch(n: int):
+        """After a resume: continue the batch numbering of train_rewards.jsonl."""
+        state["batch"] = n
+
     _fn.set_eval_name = set_eval_name
+    _fn.set_batch = set_batch
     return _fn
