@@ -1,10 +1,9 @@
 # third_party/
 
-Code from other projects, cloned here by the setup scripts and NOT committed (only this README and
-the `*.commit` files are). The `.commit` files record the exact version we use: commit them, so all
-three of us run the same code.
+Code from other projects. Clones are not committed; the `*.commit` files record the version used.
 
 | Folder | What | Added by | Environment |
 | --- | --- | --- | --- |
-| `flow_grpo/` | Flow-GRPO, the RL training code (Liu et al., NeurIPS 2025) | `envs/setup_train.sh` | `sundial-train` |
-| `SSIS/` | SSIS, the instance shadow detector (Wang et al.) | `envs/setup_verifier.sh` | `sundial-verifier` |
+| `flow_grpo/` | Flow-GRPO, RL training (Liu et al., NeurIPS 2025) | `setup/setup_train.sh` | `sundial-train` |
+
+SSIS (the shadow detector, Wang et al.) is built inside the Modal image in `sundial/verifier/modal_ssis.py`.

@@ -1,10 +1,9 @@
 """What we label, and how the blind label set is built. Standard library only.
 
 WHAT GETS LABELLED
-200 untuned SD3.5-Medium images, one per prompt (LABEL_SET_SPEC below). Most come from training
-prompts, 16 from each kind of test (including indoor scenes with one lamp), 16 with two objects,
-20 with no direction asked, and 20 overcast images where we expect no clear shadow.
-Within each split, left and right (and each wording) are equally represented.
+val_sd35: one untuned SD3.5-Medium image per validation prompt, 240 in all (done).
+LABEL_SET_SPEC below is a smaller default draw from the validation prompts for a new set. Within each
+block, left and right (and each wording) are equally represented. Test prompts are never labelled.
 A separate PRACTICE set of 12 (never overlapping the main set) is for a calibration round:
 label it together, discuss, agree on the rules. Its labels are not used.
 
@@ -13,12 +12,12 @@ Every image gets a new random-looking id, so file names reveal nothing. key.json
 its prompt and requested direction; the labeling app never sends key.json to the browser.
 
 HIDDEN REPEATS (quality control)
-10 of the 200 images appear a second time under a different id, far away in the order. If someone
+10 of the images appear a second time under a different id, far away in the order. If someone
 labels an image and its repeat differently, their labels are less consistent. Repeats are left out
 of the agreement numbers and the final labels.
 
 key.json also stores each image's SHA-256 fingerprint, so the labeling app can confirm that all
-three of us are labelling exactly the same image files (they are shared as a zip, not via git).
+labellers see exactly the same image files (they are shared as a zip, not via git).
 """
 from __future__ import annotations
 
@@ -29,16 +28,21 @@ import random
 import shutil
 from pathlib import Path
 
-from sundial.prompts import SPLITS, balanced_sample
+from sundial.data.prompts import BLOCKS, TEST_BLOCKS, balanced_sample
 
-LABEL_SET_SPEC = {
-    "train": 80, "test_new_objects": 16, "test_new_scenes": 16, "test_new_wording": 16, "test_indoor": 16,
-    "train_pairs": 16, "train_no_direction": 12, "train_no_direction_pairs": 8, "control_overcast": 20,
-}
-PRACTICE_SPEC = {"train": 12}
+# Default label set for checking the reward: 12 validation prompts from every
+# test block (never test prompts, which stay untouched), plus a 12-image practice round from training.
+# Keys are "<split>/<block>".
+LABEL_SET_SPEC = {f"val/{b}": 12 for b in TEST_BLOCKS}
+PRACTICE_SPEC = {"train/train_single": 12}
 
-KEY_FIELDS = ("prompt_id", "prompt", "direction", "split", "template", "phrasing", "objects",
-              "scene", "expects_shadow", "seed")
+KEY_FIELDS = ("prompt_id", "prompt", "direction", "split", "block", "template", "phrasing", "objects",
+              "scene", "setting", "source", "expects_shadow", "seed")
+
+
+def group_of(r: dict) -> str:
+    """'<split>/<block>', e.g. val/id_single (just the split if the row has no block)."""
+    return f"{r['split']}/{r['block']}" if r.get("block") else r["split"]
 
 
 def stable_int(*parts) -> int:
@@ -51,15 +55,16 @@ def select_label_prompts(rows: list[dict], spec: dict = LABEL_SET_SPEC, practice
     """Prompt rows tagged purpose "main" or "practice"; the two never share a prompt."""
     by = collections.defaultdict(list)
     for r in rows:
-        by[r["split"]].append(r)
+        by[group_of(r)].append(r)
     chosen: list[dict] = []
     for purpose, sp in (("main", spec), ("practice", practice)):
         for split, n in sp.items():
             taken = {r["id"] for r in chosen}
             pool = [r for r in by[split] if r["id"] not in taken]
             if len(pool) < n:
-                raise ValueError(f"split {split} has {len(pool)} prompts left, need {n}")
-            chosen += [dict(r, purpose=purpose) for r in balanced_sample(pool, n, seed + stable_int(split, purpose))]
+                raise ValueError(f"group {split} has {len(pool)} prompts left, need {n}")
+            chosen += [dict(r, purpose=purpose) for r in balanced_sample(pool, n, seed + stable_int(split, purpose),
+                                                                         keys=("direction", "phrasing"))]
     return chosen
 
 
@@ -123,20 +128,20 @@ def write_set_report(out_dir: Path, key: dict, info: dict) -> None:
     orig = [v for v in key.values() if v["kind"] == "original"]
     by = collections.defaultdict(list)
     for v in orig:
-        by[v["split"]].append(v)
+        by[group_of(v)].append(v)
     L = [f"# Label set `{info['set_name']}`", "",
          f"**{info['n_images']} images to label**: {info['n_original']} different images plus "
          f"{info['n_repeat']} hidden repeats (the same image shown twice, to check consistency). "
          f"Made by: {info['model']}. Purpose: {info['purpose']}.", "",
          "Please do not open `key.json` until you have finished labelling: it contains the prompts.", "",
          "## What the images were asked to show", ""]
-    L += ["| Split | What it is | Images | Light asked from the left | ... from the right | No direction asked |",
+    L += ["| Group | What it is | Images | Light asked from the left | ... from the right | No direction asked |",
           "| --- | --- | --- | --- | --- | --- |"]
-    for s in SPLITS:
-        if s in by:
-            v = by[s]
-            L.append(f"| `{s}` | {SPLITS[s]} | {len(v)} | {sum(x['direction'] == 'left' for x in v)} | "
-                     f"{sum(x['direction'] == 'right' for x in v)} | {sum(x['direction'] is None for x in v)} |")
+    for s in sorted(by):
+        v = by[s]
+        what = BLOCKS.get(s.split("/")[-1], ("", ""))[1]
+        L.append(f"| `{s}` | {what} | {len(v)} | {sum(x['direction'] == 'left' for x in v)} | "
+                 f"{sum(x['direction'] == 'right' for x in v)} | {sum(x['direction'] is None for x in v)} |")
     light = sum(v["phrasing"] == "light" for v in orig)
     shadow = sum(v["phrasing"] == "shadow" for v in orig)
     L += ["", f"Of the prompts with a direction, {light} name where the light is and {shadow} name where the "

@@ -1,504 +1,546 @@
 {
-  "n_prompts": 6848,
-  "splits": [
+  "n_prompts": 4200,
+  "splits": {
+    "train": 3000,
+    "test": 960,
+    "val": 240
+  },
+  "sizes": [
     {
+      "block": "train_single",
+      "group": "train",
+      "what": "one object, light from left or right",
+      "train": 2160,
+      "val": 0,
+      "test": 0
+    },
+    {
+      "block": "train_pairs",
+      "group": "train",
+      "what": "two objects, light from left or right",
+      "train": 240,
+      "val": 0,
+      "test": 0
+    },
+    {
+      "block": "train_nodir_single",
+      "group": "train",
+      "what": "one object, no direction",
+      "train": 480,
+      "val": 0,
+      "test": 0
+    },
+    {
+      "block": "train_nodir_pairs",
+      "group": "train",
+      "what": "two objects, no direction",
+      "train": 120,
+      "val": 0,
+      "test": 0
+    },
+    {
+      "block": "id_single",
+      "group": "ID",
+      "what": "seen words, held-out object-scene pair; one object",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "id_pairs",
+      "group": "ID",
+      "what": "seen words, held-out object-scene pairs; two objects",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "id_nodir",
+      "group": "ID",
+      "what": "seen words, held-out object-scene pair; no direction",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "new_object",
+      "group": "OOD",
+      "what": "unseen object; everything else seen",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "new_scene",
+      "group": "OOD",
+      "what": "unseen scene; everything else seen",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "new_source",
+      "group": "OOD",
+      "what": "unseen light source; everything else seen",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "new_wording",
+      "group": "OOD",
+      "what": "unseen wording; everything else seen",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "all_new",
+      "group": "OOD",
+      "what": "unseen object, scene, light source and wording",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "ood_pairs",
+      "group": "OOD",
+      "what": "two unseen objects; everything else seen",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    },
+    {
+      "block": "ood_nodir",
+      "group": "OOD",
+      "what": "no direction; unseen object, scene or wording (a third each)",
+      "train": 0,
+      "val": 24,
+      "test": 96
+    }
+  ],
+  "balance": [
+    {
+      "block": "train_single",
       "split": "train",
-      "what": "What the model trains on. 24 objects x 6 scenes x 8 wordings x 2 directions.",
-      "prompts": 2304,
-      "left": 1152,
-      "right": 1152,
-      "no_direction": 0
+      "n": 2160,
+      "left": 1080,
+      "right": 1080,
+      "none": 0,
+      "light_worded": 1080,
+      "shadow_worded": 1080,
+      "outdoor": 1252,
+      "indoor": 908,
+      "objects": 30,
+      "scenes": 12
     },
     {
-      "split": "test_new_objects",
-      "what": "Training scenes and wordings, but 8 objects never seen in training (e.g. cat, dog).",
-      "prompts": 768,
-      "left": 384,
-      "right": 384,
-      "no_direction": 0
+      "block": "train_pairs",
+      "split": "train",
+      "n": 240,
+      "left": 120,
+      "right": 120,
+      "none": 0,
+      "light_worded": 120,
+      "shadow_worded": 120,
+      "outdoor": 139,
+      "indoor": 101,
+      "objects": 30,
+      "scenes": 12
     },
     {
-      "split": "test_new_scenes",
-      "what": "Training objects and wordings, but 3 scenes never seen in training (snow, wooden deck, desert).",
-      "prompts": 1152,
-      "left": 576,
-      "right": 576,
-      "no_direction": 0
+      "block": "train_nodir_single",
+      "split": "train",
+      "n": 480,
+      "left": 0,
+      "right": 0,
+      "none": 480,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 275,
+      "indoor": 205,
+      "objects": 30,
+      "scenes": 12
     },
     {
-      "split": "test_new_wording",
-      "what": "Training objects and scenes, but 2 sentence wordings never seen in training.",
-      "prompts": 576,
-      "left": 288,
-      "right": 288,
-      "no_direction": 0
+      "block": "train_nodir_pairs",
+      "split": "train",
+      "n": 120,
+      "left": 0,
+      "right": 0,
+      "none": 120,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 65,
+      "indoor": 55,
+      "objects": 30,
+      "scenes": 12
     },
     {
-      "split": "test_all_new",
-      "what": "New objects, new scenes and new wording at once: the hardest test.",
-      "prompts": 96,
+      "block": "id_single",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 11,
+      "indoor": 13,
+      "objects": 16,
+      "scenes": 12
+    },
+    {
+      "block": "id_single",
+      "split": "test",
+      "n": 96,
       "left": 48,
       "right": 48,
-      "no_direction": 0
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 58,
+      "indoor": 38,
+      "objects": 29,
+      "scenes": 12
     },
     {
-      "split": "test_indoor",
-      "what": "Indoor objects on a table or floor lit by one lamp: a different kind of light than the sun.",
-      "prompts": 128,
-      "left": 64,
-      "right": 64,
-      "no_direction": 0
+      "block": "id_pairs",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 13,
+      "indoor": 11,
+      "objects": 22,
+      "scenes": 10
     },
     {
-      "split": "train_pairs",
-      "what": "Two objects in one image, with a direction: both shadows must agree.",
-      "prompts": 576,
-      "left": 288,
-      "right": 288,
-      "no_direction": 0
+      "block": "id_pairs",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 46,
+      "indoor": 50,
+      "objects": 30,
+      "scenes": 12
     },
     {
-      "split": "test_pairs",
-      "what": "Two new objects in a new scene, with a direction.",
-      "prompts": 144,
-      "left": 72,
-      "right": 72,
-      "no_direction": 0
-    },
-    {
-      "split": "train_no_direction",
-      "what": "One object on a sunny day, no direction asked for.",
-      "prompts": 576,
+      "block": "id_nodir",
+      "split": "val",
+      "n": 24,
       "left": 0,
       "right": 0,
-      "no_direction": 576
+      "none": 24,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 16,
+      "indoor": 8,
+      "objects": 18,
+      "scenes": 12
     },
     {
-      "split": "train_no_direction_pairs",
-      "what": "Two objects on a sunny day, no direction asked for: the shadows should still agree.",
-      "prompts": 288,
+      "block": "id_nodir",
+      "split": "test",
+      "n": 96,
       "left": 0,
       "right": 0,
-      "no_direction": 288
+      "none": 96,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 53,
+      "indoor": 43,
+      "objects": 29,
+      "scenes": 12
     },
     {
-      "split": "test_no_direction_pairs",
-      "what": "Two new objects in a new scene, sunny, no direction asked for.",
-      "prompts": 96,
-      "left": 0,
-      "right": 0,
-      "no_direction": 96
+      "block": "new_object",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 16,
+      "indoor": 8,
+      "objects": 9,
+      "scenes": 10
     },
     {
-      "split": "control_overcast",
-      "what": "Overcast day, soft light. We expect no clear shadow: a sanity check, not training data.",
-      "prompts": 144,
+      "block": "new_object",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 55,
+      "indoor": 41,
+      "objects": 10,
+      "scenes": 12
+    },
+    {
+      "block": "new_scene",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 8,
+      "indoor": 16,
+      "objects": 19,
+      "scenes": 4
+    },
+    {
+      "block": "new_scene",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 53,
+      "indoor": 43,
+      "objects": 30,
+      "scenes": 4
+    },
+    {
+      "block": "new_source",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 12,
+      "indoor": 12,
+      "objects": 17,
+      "scenes": 11
+    },
+    {
+      "block": "new_source",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 58,
+      "indoor": 38,
+      "objects": 30,
+      "scenes": 12
+    },
+    {
+      "block": "new_wording",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 12,
+      "indoor": 12,
+      "objects": 17,
+      "scenes": 11
+    },
+    {
+      "block": "new_wording",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 56,
+      "indoor": 40,
+      "objects": 30,
+      "scenes": 12
+    },
+    {
+      "block": "all_new",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 11,
+      "indoor": 13,
+      "objects": 10,
+      "scenes": 4
+    },
+    {
+      "block": "all_new",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 45,
+      "indoor": 51,
+      "objects": 10,
+      "scenes": 4
+    },
+    {
+      "block": "ood_pairs",
+      "split": "val",
+      "n": 24,
+      "left": 12,
+      "right": 12,
+      "none": 0,
+      "light_worded": 12,
+      "shadow_worded": 12,
+      "outdoor": 15,
+      "indoor": 9,
+      "objects": 10,
+      "scenes": 12
+    },
+    {
+      "block": "ood_pairs",
+      "split": "test",
+      "n": 96,
+      "left": 48,
+      "right": 48,
+      "none": 0,
+      "light_worded": 48,
+      "shadow_worded": 48,
+      "outdoor": 56,
+      "indoor": 40,
+      "objects": 10,
+      "scenes": 12
+    },
+    {
+      "block": "ood_nodir",
+      "split": "val",
+      "n": 24,
       "left": 0,
       "right": 0,
-      "no_direction": 144
+      "none": 24,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 16,
+      "indoor": 8,
+      "objects": 20,
+      "scenes": 12
+    },
+    {
+      "block": "ood_nodir",
+      "split": "test",
+      "n": 96,
+      "left": 0,
+      "right": 0,
+      "none": 96,
+      "light_worded": 0,
+      "shadow_worded": 0,
+      "outdoor": 51,
+      "indoor": 45,
+      "objects": 38,
+      "scenes": 16
     }
   ],
-  "examples": [
-    {
-      "wording": "L1",
-      "about": "light",
-      "split": "train",
-      "prompt": "a photo of a bicycle on a sandy beach, sunlight coming from the left",
-      "direction": "left"
-    },
-    {
-      "wording": "L2",
-      "about": "light",
-      "split": "train",
-      "prompt": "a bicycle on a sandy beach on a sunny day, lit by the sun from the left side",
-      "direction": "left"
-    },
-    {
-      "wording": "L4",
-      "about": "light",
-      "split": "train",
-      "prompt": "a bicycle on a sandy beach, light coming from the left",
-      "direction": "left"
-    },
-    {
-      "wording": "L5",
-      "about": "light",
-      "split": "train",
-      "prompt": "a photo of a bicycle on a sandy beach, lit from the left",
-      "direction": "left"
-    },
-    {
-      "wording": "S1",
-      "about": "shadow",
-      "split": "train",
-      "prompt": "a photo of a bicycle on a sandy beach, its shadow falls to the right",
-      "direction": "left"
-    },
-    {
-      "wording": "S2",
-      "about": "shadow",
-      "split": "train",
-      "prompt": "a bicycle on a sandy beach in bright sunlight, casting a shadow toward the right",
-      "direction": "left"
-    },
-    {
-      "wording": "S4",
-      "about": "shadow",
-      "split": "train",
-      "prompt": "a bicycle on a sandy beach, with its shadow on the right",
-      "direction": "left"
-    },
-    {
-      "wording": "S5",
-      "about": "shadow",
-      "split": "train",
-      "prompt": "a photo of a bicycle on a sandy beach, the shadow points to the right",
-      "direction": "left"
-    },
-    {
-      "wording": "L3",
-      "about": "light",
-      "split": "test_new_wording",
-      "prompt": "a sunlit photo of a bicycle on a sandy beach, with the sun low on the left",
-      "direction": "left"
-    },
-    {
-      "wording": "S3",
-      "about": "shadow",
-      "split": "test_new_wording",
-      "prompt": "a bicycle on a sandy beach, its shadow stretching to the right side of the frame",
-      "direction": "left"
-    },
-    {
-      "wording": "I1",
-      "about": "light",
-      "split": "test_indoor",
-      "prompt": "a cup on a wooden desk, lit by a single lamp on the left",
-      "direction": "left"
-    },
-    {
-      "wording": "I2",
-      "about": "shadow",
-      "split": "test_indoor",
-      "prompt": "a photo of a cup on a wooden desk under one lamp, its shadow falls to the right",
-      "direction": "left"
-    },
-    {
-      "wording": "P2",
-      "about": "shadow",
-      "split": "train_pairs",
-      "prompt": "an umbrella and a bottle on a sandy beach in bright sunlight, both casting shadows toward the right",
-      "direction": "left"
-    },
-    {
-      "wording": "P1",
-      "about": "light",
-      "split": "train_pairs",
-      "prompt": "a photo of a surfboard and a giraffe on a dirt road, sunlight coming from the left",
-      "direction": "left"
-    },
-    {
-      "wording": "N1",
-      "about": "none",
-      "split": "train_no_direction",
-      "prompt": "a photo of a bicycle on a sandy beach on a sunny day",
-      "direction": null
-    },
-    {
-      "wording": "N2",
-      "about": "none",
-      "split": "train_no_direction",
-      "prompt": "a bicycle on a sandy beach in bright sunlight",
-      "direction": null
-    },
-    {
-      "wording": "N4",
-      "about": "none",
-      "split": "train_no_direction",
-      "prompt": "a photo of a bicycle on a sandy beach in the sun",
-      "direction": null
-    },
-    {
-      "wording": "N5",
-      "about": "none",
-      "split": "train_no_direction",
-      "prompt": "a bicycle on a sandy beach on a bright, clear day",
-      "direction": null
-    },
-    {
-      "wording": "N3",
-      "about": "none",
-      "split": "train_no_direction_pairs",
-      "prompt": "a photo of a fire hydrant and a truck in an empty parking lot on a sunny day",
-      "direction": null
-    },
-    {
-      "wording": "C1",
-      "about": "none",
-      "split": "control_overcast",
-      "prompt": "a photo of a bicycle on a sandy beach on an overcast day, soft diffuse light",
-      "direction": null
-    }
-  ],
-  "objects": {
-    "train": [
-      "bicycle",
-      "motorcycle",
-      "car",
-      "truck",
-      "bus",
-      "bench",
-      "fire hydrant",
-      "stop sign",
-      "parking meter",
-      "chair",
-      "umbrella",
-      "suitcase",
-      "backpack",
-      "potted plant",
-      "skateboard",
-      "surfboard",
-      "horse",
-      "cow",
-      "sheep",
-      "elephant",
-      "giraffe",
-      "teddy bear",
-      "sports ball",
-      "bottle"
-    ],
-    "new": [
-      "cat",
-      "dog",
-      "zebra",
-      "bear",
-      "traffic light",
-      "vase",
-      "toilet",
-      "handbag"
-    ],
-    "indoor": [
-      "cup",
-      "book",
-      "laptop",
-      "clock",
-      "bowl",
-      "apple",
-      "cell phone",
-      "scissors"
-    ],
-    "train_by_group": {
-      "vehicle": [
-        "bicycle",
-        "motorcycle",
-        "car",
-        "truck",
-        "bus"
-      ],
-      "street object": [
-        "bench",
-        "fire hydrant",
-        "stop sign",
-        "parking meter"
-      ],
-      "furniture": [
-        "chair",
-        "potted plant"
-      ],
-      "bag or accessory": [
-        "umbrella",
-        "suitcase",
-        "backpack"
-      ],
-      "sports gear": [
-        "skateboard",
-        "surfboard",
-        "sports ball"
-      ],
-      "animal": [
-        "horse",
-        "cow",
-        "sheep",
-        "elephant",
-        "giraffe"
-      ],
-      "small item": [
-        "teddy bear",
-        "bottle"
-      ]
-    },
-    "times_each_in_train": [
-      96
-    ]
-  },
-  "scenes": {
-    "train": [
-      "on a sandy beach",
-      "in a grassy field",
-      "in an empty parking lot",
-      "on a city sidewalk",
-      "on a dirt road",
-      "in a paved plaza"
-    ],
-    "new": [
-      "on a snowy field",
-      "on a wooden deck",
-      "in a desert"
-    ],
-    "indoor": [
-      "on a wooden desk",
-      "on a kitchen counter",
-      "on a dining table",
-      "on a tiled floor"
-    ]
-  },
-  "wordings": {
-    "L1": {
-      "about": "light",
-      "sentence": "a photo of {a} {scene}, sunlight coming from the {light}"
-    },
-    "L2": {
-      "about": "light",
-      "sentence": "{a} {scene} on a sunny day, lit by the sun from the {light} side"
-    },
-    "L4": {
-      "about": "light",
-      "sentence": "{a} {scene}, light coming from the {light}"
-    },
-    "L5": {
-      "about": "light",
-      "sentence": "a photo of {a} {scene}, lit from the {light}"
-    },
-    "S1": {
-      "about": "shadow",
-      "sentence": "a photo of {a} {scene}, its shadow falls to the {shadow}"
-    },
-    "S2": {
-      "about": "shadow",
-      "sentence": "{a} {scene} in bright sunlight, casting a shadow toward the {shadow}"
-    },
-    "S4": {
-      "about": "shadow",
-      "sentence": "{a} {scene}, with its shadow on the {shadow}"
-    },
-    "S5": {
-      "about": "shadow",
-      "sentence": "a photo of {a} {scene}, the shadow points to the {shadow}"
-    },
-    "L3": {
-      "about": "light",
-      "sentence": "a sunlit photo of {a} {scene}, with the sun low on the {light}"
-    },
-    "S3": {
-      "about": "shadow",
-      "sentence": "{a} {scene}, its shadow stretching to the {shadow} side of the frame"
-    },
-    "I1": {
-      "about": "light",
-      "sentence": "{a} {scene}, lit by a single lamp on the {light}"
-    },
-    "I2": {
-      "about": "shadow",
-      "sentence": "a photo of {a} {scene} under one lamp, its shadow falls to the {shadow}"
-    },
-    "P1": {
-      "about": "light",
-      "sentence": "a photo of {a} and {b} {scene}, sunlight coming from the {light}"
-    },
-    "P2": {
-      "about": "shadow",
-      "sentence": "{a} and {b} {scene} in bright sunlight, both casting shadows toward the {shadow}"
-    },
-    "N1": {
-      "about": "none",
-      "sentence": "a photo of {a} {scene} on a sunny day"
-    },
-    "N2": {
-      "about": "none",
-      "sentence": "{a} {scene} in bright sunlight"
-    },
-    "N4": {
-      "about": "none",
-      "sentence": "a photo of {a} {scene} in the sun"
-    },
-    "N5": {
-      "about": "none",
-      "sentence": "{a} {scene} on a bright, clear day"
-    },
-    "N3": {
-      "about": "none",
-      "sentence": "a photo of {a} and {b} {scene} on a sunny day"
-    },
-    "C1": {
-      "about": "none",
-      "sentence": "a photo of {a} {scene} on an overcast day, soft diffuse light"
-    }
-  },
-  "prompt_words": {
-    "shortest": 9,
-    "longest": 21,
-    "typical": 15
-  },
   "checks": [
     {
-      "check": "Every prompt's sentence names the same side as its stored direction",
-      "why": "Catches mistakes in the wordings, e.g. a shadow sentence filled in with the light side.",
+      "name": "no prompt appears twice",
+      "why": "a prompt in two parts (e.g. train and test) would leak",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Light from the left and from the right are equally common in every split",
-      "why": "Otherwise a model could look good just by always putting the light on one side.",
+      "name": "ids are unique",
+      "why": "files refer to prompts by id",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Nothing from the test_new_... or test_indoor splits appears in any training split",
-      "why": "Otherwise the 'new' tests would not be new, and would overstate how well the model generalizes.",
+      "name": "training uses no held-out value",
+      "why": "held-out objects, scenes, sources and wordings must stay unseen",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "No prompt appears twice",
-      "why": "A repeated prompt would count twice in training or in a test.",
+      "name": "training uses no held-out object-scene pair",
+      "why": "otherwise the ID test would not be new",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Every prompt has its own id",
-      "why": "Images and labels are linked to prompts by id.",
+      "name": "every seen value appears in training",
+      "why": "a value that is never trained on is not 'seen'",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Every prompt is at most 45 words",
-      "why": "SD3's text encoders cut off long prompts, and the direction is usually at the end.",
+      "name": "each block holds out exactly what it says",
+      "why": "so each test block measures one thing",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Training uses every object x scene x wording x direction exactly once",
-      "why": "So no object, scene or wording gets more weight than another.",
+      "name": "directional blocks are balanced",
+      "why": "left = right and light-worded = shadow-worded in every block",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
     },
     {
-      "check": "Every object belongs to a group",
-      "why": "The report groups objects to show what kinds of things we draw.",
+      "name": "the sentence says the stored direction",
+      "why": "the reward trusts the stored direction",
       "passed": true,
-      "problems": []
+      "problems": [],
+      "n_problems": 0
+    },
+    {
+      "name": "sizes are as designed",
+      "why": "every block has its planned size",
+      "passed": true,
+      "problems": [],
+      "n_problems": 0
     }
   ],
-  "all_checks_pass": true,
-  "training_file": {
-    "n": 2304,
-    "with_direction": 2304,
-    "without_direction": 0,
-    "direction_dropout": 0.0,
-    "n_test": 96,
-    "seed": 0,
-    "train_by_split": {
-      "train": 2304
-    }
+  "words": {
+    "min": 5,
+    "max": 23,
+    "mean": 14.4
+  },
+  "examples": {
+    "train_single": "a photo of a suitcase on a dining table lit by a spotlight, casting a shadow to the right",
+    "train_pairs": "a photo of a car and an umbrella in a paved plaza lit by a lamp, casting shadows to the left",
+    "train_nodir_single": "a backpack on a living room rug",
+    "train_nodir_pairs": "a picture of a giraffe and a backpack on a tiled floor",
+    "id_single": "a bus on a dirt road, lit by a spotlight from the left",
+    "id_pairs": "an apple and a backpack in a grassy field, light from the sun coming from the left",
+    "id_nodir": "a picture of a stop sign on a wooden desk",
+    "new_object": "a pair of scissors on a tiled floor, lit by the sun from the left",
+    "new_scene": "a photo of a bicycle on a kitchen counter lit by the sun, casting a shadow to the left",
+    "new_source": "a cell phone on a wooden deck, lit by a flashlight from the left",
+    "new_wording": "a bottle in a grassy field lit by the sun, its shadow stretching to the right of the frame",
+    "all_new": "a handbag on a kitchen counter, a flashlight low on the left",
+    "ood_pairs": "a photo of a traffic light and a motorcycle on a dining table lit by a spotlight, casting shadows to the right",
+    "ood_nodir": "a motorcycle on an office floor"
   }
 }

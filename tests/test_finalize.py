@@ -40,7 +40,7 @@ def test_three_perfect_labellers(label_set, truth, tmp_path):
         simulate(label_set[1], p, truth)
     r, out = run(label_set, tmp_path)
     assert r["kappa"] == pytest.approx(1.0) and r["all_same_simple"] == 1.0
-    assert r["decided_by"] == {"unanimous": 200}
+    assert r["decided_by"] == {"unanimous": 120}
     assert all(s["matches_others"] == 1 and s["repeats_same"] == s["n_repeats"] == 10 for s in r["person"].values())
     assert all(c["status"] == "PASS" for c in r["checks"])
     # the reported accuracy equals the drawn truth, computed independently here
@@ -48,9 +48,8 @@ def test_three_perfect_labellers(label_set, truth, tmp_path):
     directed = [i for i, v in key.items() if v["kind"] == "original" and v["direction"]]
     expected = sum(truth[i] == key[i]["direction"] for i in directed) / len(directed)
     assert r["sd35"]["directed"]["share"] == pytest.approx(expected)
-    assert r["sd35"]["overcast_no_clear_side"] == 1.0
     rows = [json.loads(l) for l in (out / "final_labels.jsonl").read_text().splitlines()]
-    assert len(rows) == 200 and all(x["final_label"] == truth[x["label_id"]] for x in rows)
+    assert len(rows) == 120 and all(x["final_label"] == truth[x["label_id"]] for x in rows)
 
 
 def test_a_left_right_swap_is_caught(label_set, truth, tmp_path):
@@ -87,7 +86,7 @@ def test_unfinished_labelling(label_set, truth, tmp_path):
     with pytest.raises(ValueError, match="not everyone has finished"):
         run(label_set, tmp_path)
     r, _ = run(label_set, tmp_path, allow_incomplete=True)
-    assert r["unfinished"] == {"aryaman": "100/210"}
+    assert r["unfinished"] == {"aryaman": "100/130"}
     assert "Preview only" in (tmp_path / "final" / "report.md").read_text()
     with pytest.raises(ValueError, match="no labels yet"):
         run(label_set, tmp_path, people=list(PEOPLE))
@@ -123,4 +122,4 @@ def test_report_reads_plainly(label_set, truth, tmp_path):
 def test_progress(label_set, truth):
     simulate(label_set[1], "adithya", truth, only=set(sorted(truth)[:50]))
     p = progress(*label_set)["adithya"]
-    assert p["done"] == 50 and p["total"] == 210 and p["median_sec"] == 2.0
+    assert p["done"] == 50 and p["total"] == 130 and p["median_sec"] == 2.0

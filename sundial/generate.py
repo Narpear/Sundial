@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 
 MODEL_ID = "stabilityai/stable-diffusion-3.5-medium"
+SDXL_ID = "stabilityai/stable-diffusion-xl-base-1.0"
+SDXL_VAE_ID = "madebyollin/sdxl-vae-fp16-fix"  # SDXL's own decoder gives black images in float16
 EMBEDDING_KEYS = ("prompt_embeds", "negative_prompt_embeds", "pooled_prompt_embeds", "negative_pooled_prompt_embeds")
 
 
@@ -41,9 +43,20 @@ def build_jobs(rows: list[dict], seeds: int, base_seed: int, run_tag: str) -> li
         for k in range(seeds):
             seed = base_seed + k
             jobs.append({"prompt_id": r["id"], "image_id": image_id(run_tag, r["id"], seed), "seed": seed,
-                         **{x: r.get(x) for x in ("prompt", "direction", "split", "template", "phrasing",
-                                                  "objects", "scene", "expects_shadow", "purpose")}})
+                         **{x: r.get(x) for x in ("prompt", "direction", "split", "block", "template", "phrasing",
+                                                  "objects", "scene", "setting", "source", "expects_shadow",
+                                                  "purpose")}})
     return jobs
+
+
+def named_jobs(rows: list[dict], seeds: int, base_seed: int) -> list[dict]:
+    """One job per (prompt, seed) with a readable image id, <prompt id>_s<seed>, so images from different
+    methods on the same prompts and seeds can be matched by file name."""
+    keep = ("prompt", "direction", "split", "block", "template", "phrasing", "objects", "scene", "setting",
+            "source", "expects_shadow")
+    return [{"prompt_id": r["id"], "image_id": f"{r['id']}_s{base_seed + k}", "seed": base_seed + k,
+             **{x: r.get(x) for x in keep}}
+            for r in rows for k in range(seeds)]
 
 
 # ------------------------------------------------------------------ GPU code (needs torch + diffusers)
@@ -85,8 +98,9 @@ def encode_prompts(prompts: list[str], dtype: str, t5_gpu_gb: float = 4.5, batch
     file at a time, so loading never needs the whole model in RAM twice. The two small CLIP
     encoders (1.7 GB together) go on the GPU. The prompt -> embedding code is diffusers' own.
 
-    Batching does not change the result: every prompt is padded to the same fixed length (77
-    tokens for CLIP, 256 for T5). The empty "negative" prompt is encoded once and shared."""
+    Every prompt is padded to the same fixed length (77 tokens for CLIP, 256 for T5), but in bf16 the batch
+    size still changes rounding: a prompt encoded alone can give a visibly different image from the same
+    prompt in a batch of 16. To reproduce an image exactly, encode the same batches (no --limit or partly finished run). The empty "negative" prompt is encoded once and shared."""
     import torch
     from diffusers import StableDiffusion3Pipeline
     from transformers import T5EncoderModel
@@ -143,6 +157,30 @@ def load_image_model(dtype: str, offload: bool = False, model_id: str = MODEL_ID
     return pipe
 
 
+def load_sdxl(model_id: str = SDXL_ID, dtype: str = "fp16"):
+    """SDXL in half precision for an 8 GB GPU: only the part in use sits on the GPU (model CPU offload), and the
+    final image is decoded in tiles. DDIM sampler, as in the LGTM paper."""
+    import torch
+    from diffusers import AutoencoderKL, DDIMScheduler, StableDiffusionXLPipeline
+    vae = AutoencoderKL.from_pretrained(SDXL_VAE_ID, torch_dtype=_torch_dtype(dtype))
+    pipe = StableDiffusionXLPipeline.from_pretrained(model_id, vae=vae, torch_dtype=_torch_dtype(dtype),
+                                                     variant="fp16", use_safetensors=True)
+    pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
+    pipe.enable_model_cpu_offload()
+    pipe.enable_vae_tiling()
+    pipe.set_progress_bar_config(disable=True)
+    return pipe
+
+
+def initial_noise(shape: tuple, seed: int, dtype):
+    """The starting noise exactly as diffusers makes it for a CPU generator with this seed, so every
+    method starts from the same noise. The same seed gives unrelated noise in a different dtype."""
+    import torch
+    from diffusers.utils.torch_utils import randn_tensor
+    return randn_tensor(shape, generator=torch.Generator("cpu").manual_seed(int(seed)),
+                        device=torch.device("cpu"), dtype=dtype)
+
+
 def torch_generator(seed: int, device: str = "cpu"):
     import torch
     return torch.Generator(device).manual_seed(int(seed))
@@ -156,10 +194,12 @@ def _to(x, device):
 
 def generate(pipe, jobs: list[dict], embeddings: dict[str, dict], out_dir: Path, steps: int = 40,
              guidance: float = 4.5, size: int = 512, device: str = "cuda", meta: dict | None = None,
-             make_generator=torch_generator) -> int:
+             make_generator=torch_generator, make_latents=None) -> int:
     """Generates one image per job from precomputed embeddings; appends to manifest.jsonl.
     Skips images that already exist, so an interrupted run can be resumed. Returns images written.
-    `make_generator` is replaceable so tests can run without torch."""
+    `make_generator` is replaceable so tests can run without torch. `make_latents(job)`, if given,
+    supplies the starting noise. An embeddings entry may also be just
+    {"prompt": text} for pipelines that encode the prompt themselves (SDXL)."""
     img_dir = Path(out_dir) / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if not (img_dir / f"{j['image_id']}.png").exists()]
@@ -168,8 +208,9 @@ def generate(pipe, jobs: list[dict], embeddings: dict[str, dict], out_dir: Path,
     for k, j in enumerate(todo):
         emb = {name: _to(v, device) for name, v in embeddings[j["prompt"]].items()}
         t = time.time()
+        extra = {} if make_latents is None else {"latents": make_latents(j)}
         image = pipe(**emb, num_inference_steps=steps, guidance_scale=guidance, height=size, width=size,
-                     generator=make_generator(j["seed"])).images[0]
+                     generator=make_generator(j["seed"]), **extra).images[0]
         path = img_dir / f"{j['image_id']}.png"
         image.save(path)
         row = {**j, "path": f"images/{path.name}", "steps": steps, "guidance": guidance, "size": size,

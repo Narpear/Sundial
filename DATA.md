@@ -1,119 +1,141 @@
-# Data guide
+# Data
 
-What our data is, why it looks the way it does, and how to read the reports. The step-by-step
-instructions are in `README.md`.
+[← Main page](README.md) · commands: [scripts/data/](scripts/data/README.md), [scripts/labeling/](scripts/labeling/README.md)
 
-## The words we use
+What the data is, where it comes from, and how it is split. The numbers below are produced by
+`python scripts/data/build_prompts.py`, which also writes a full report with balance tables and checks:
+`data/prompts/report.md`.
 
-| Word | Meaning |
+## What counts as data in this project
+
+There is **no image dataset**. Training is reinforcement learning: the model draws its own images
+and the reward scores them. So the data is:
+
+| Kind | What | Where | Used for |
+| --- | --- | --- | --- |
+| **Prompts** | sentences with their requested lighting stored as a label | `data/prompts/` | training, validation, test |
+| **Human labels** | three people's left / right / none / unclear / conflict for generated images | `data/labelsets/`, `data/labels/`, `data/final/` | checking that the reward agrees with people (never training) |
+| **External benchmarks** | GenEval prompts, DrawBench prompts | downloaded at evaluation time | side effects: alignment, quality, diversity |
+
+## How prompts are made
+
+Every prompt is a combination of independent **factors**:
+
+> object(s) × scene × light source × wording × direction (left / right / none)
+
+Any combination is allowed. A giraffe on a kitchen counter under a lamp is fine: we test physics
+(where the shadow falls), not whether the scene is plausible. Every prompt stores its `direction` (the
+side the **light** comes from), so the reward never has to read the sentence. Prompts that name the
+shadow side ("its shadow falls to the right") still store the light side ("left").
+
+**Prompts with no direction** name no light source at all ("a photo of a bench in a grassy field"):
+a sunny or an overcast image are both valid answers. They are judged on physical consistency only
+(do all shadows agree?), not on following a requested side.
+
+**One light.** Directional prompts ask for a single light; the reward assumes one dominant light.
+
+## The factors
+
+About a quarter of every factor is **held out**: it never appears in training, only in testing.
+
+| Factor | Seen in training | Held out (test only) |
+| --- | --- | --- |
+| **Objects (40)** | cow, elephant, giraffe, horse, sheep, cat, bear, teddy bear, car, bus, truck, bicycle, bench, fire hydrant, parking meter, stop sign, chair, potted plant, backpack, suitcase, umbrella, surfboard, skateboard, sports ball, bottle, cup, bowl, book, apple, cell phone | zebra, dog, motorcycle, traffic light, toilet, handbag, vase, clock, laptop, scissors |
+| **Scenes (16)** | *outdoor:* sandy beach, city sidewalk, grassy field, dirt road, paved plaza, empty parking lot, wooden deck. *indoor:* wooden desk, dining table, tiled floor, living room rug, office floor | snowy field, desert, kitchen counter, bedroom carpet |
+| **Light sources (5)** | the sun, a lamp, a spotlight | a flashlight, a lantern |
+| **Wordings with a side (10)** | 4 name the light side, 4 name the shadow side (below) | 1 light-side, 1 shadow-side |
+| **Wordings with no side (4)** | "a photo of {obj} {scene}", "{obj} {scene}", "a picture of {obj} {scene}" | "an image showing {obj} {scene}" |
+| **Object-scene pairs** | all other seen pairs | 48 pairs made of seen values (the in-distribution test) |
+
+**Wordings with a side** (`{side}` is the light side for light wordings, the shadow side for shadow wordings):
+
+| Id | Names the | Wording | |
+| --- | --- | --- | --- |
+| L1 | light | "{obj} {scene}, lit by {source} from the {side}" | seen |
+| L2 | light | "{obj} {scene}, with {source} on the {side}" | seen |
+| L3 | light | "{obj} {scene}, light from {source} coming from the {side}" | seen |
+| L4 | light | "a photo of {obj} {scene}, {source} shining from the {side}" | seen |
+| L5 | light | "{obj} {scene}, {source} low on the {side}" | **held out** |
+| S1 | shadow | "{obj} {scene} under {source}, its shadow falls to the {side}" | seen |
+| S2 | shadow | "a photo of {obj} {scene} lit by {source}, casting a shadow to the {side}" | seen |
+| S3 | shadow | "{obj} {scene} under {source}, the shadow points to the {side}" | seen |
+| S4 | shadow | "{obj} {scene} lit by {source}, with its shadow on the {side}" | seen |
+| S5 | shadow | "{obj} {scene} lit by {source}, its shadow stretching to the {side} of the frame" | **held out** |
+
+Two-object prompts use "{a} and {b}" and plural forms ("their shadows fall to the right").
+
+## The splits
+
+All 4,200 prompts are generated at exactly these sizes, so every prompt has a role. No prompt appears
+in two places.
+
+| Part | Block | What it contains | Prompts |
+| --- | --- | --- | --- |
+| **Train** | `train_single` | one object, left or right | 2,160 |
+| | `train_pairs` | two objects, left or right | 240 |
+| | `train_nodir_single` | one object, no direction | 480 |
+| | `train_nodir_pairs` | two objects, no direction | 120 |
+| | **total** | 80% directional, 20% no direction | **3,000** |
+| **Test: ID** | `id_single` | seen values, held-out object-scene pair | 96 |
+| | `id_pairs` | seen values, two objects, held-out pairs | 96 |
+| | `id_nodir` | seen values, held-out pair, no direction | 96 |
+| **Test: OOD** | `new_object` | unseen object, everything else seen | 96 |
+| | `new_scene` | unseen scene | 96 |
+| | `new_source` | unseen light source | 96 |
+| | `new_wording` | unseen wording | 96 |
+| | `all_new` | unseen object, scene, light source and wording | 96 |
+| | `ood_pairs` | two unseen objects | 96 |
+| | `ood_nodir` | no direction; unseen object, scene or wording (a third each) | 96 |
+| | **total** | 10 blocks | **960** |
+| **Validation** | same 10 blocks | 24 each, no prompt shared with test | **240** |
+
+Every directional block is exactly balanced: half left, half right, half light-worded, half
+shadow-worded. Indoor and outdoor scenes are mixed throughout.
+
+**ID vs OOD.** "ID" (in-distribution) prompts use only training words, but in combinations never
+trained on: e.g. if "giraffe + dirt road" is held out, giraffes and dirt roads both appear in training,
+just never together. This answers *did training work?* "OOD" (out-of-distribution) blocks each change
+one factor to an unseen value, answering *does it generalize, and along which factor?*
+
+## How each part is used
+
+| Part | Used for | Never used for |
+| --- | --- | --- |
+| Train | Flow-GRPO, SFT, best-of-N candidates | any reported number |
+| Validation | watching training, choosing settings and checkpoints | final results |
+| Test | final results, once per method, at the end | any decision. It is frozen before training starts. |
+| Human labels | checking the reward against people | training or tuning on test prompts |
+
+**Reporting.** Each test block separately; then ID overall (average of the 3 ID blocks), OOD overall
+(average of the 7 OOD blocks), the overall test score (average of all 10 blocks, each weighted
+equally), and the ID-OOD gap. Each block has 96 prompts × 2 seeds, so its accuracy is known to about
+±7 points.
+
+## Files (`data/prompts/`, committed)
+
+| File | Contents |
 | --- | --- |
-| **Direction** | The side of the image the light comes from: `left`, `right`, or none if the prompt does not say. Always the side of the *light*, never the shadow. |
-| **Wording** | The sentence pattern a prompt is built from, e.g. *"a photo of {object} {scene}, lit from the {side}"*. Some wordings name where the light is, others where the shadow falls. |
-| **Split** | A group of prompts with one job (section 2). |
-| **Label** | What a person says about an image: `left`, `right`, `none` (no shadow to read), `unclear` (a shadow, but you cannot tell the side) or `conflict` (shadows disagree). |
-| **Left / right / other** | The simple version of a label used for agreement and accuracy: none, unclear and conflict all count as *other*. |
+| `prompts.jsonl` | every prompt, with `split` (train / val / test) and `block` |
+| `train.jsonl`, `val.jsonl`, `test.jsonl` | the three parts |
+| `flow_grpo/train_metadata.jsonl` | = `train.jsonl`, what Flow-GRPO trains on |
+| `flow_grpo/test_metadata.jsonl` | = `val.jsonl`, what Flow-GRPO scores during training (never the test set) |
+| `report.md`, `report.json` | factors, sizes, balance per block, checks, one example per block |
 
-## 1. What we assume: one light
+Fields of each prompt: `id`, `prompt`, `split`, `block`, `group` (train / ID / OOD), `direction`
+(left / right / null), `phrasing` (light / shadow / none), `wording`, `objects`, `n_objects`, `scene`,
+`setting` (outdoor / indoor), `source` (null for no direction), `unseen` (which factors are held out,
+or "combination" for ID blocks), `expects_shadow` (true for directional, null for no direction).
 
-Our reward will read which way the shadows point and compare that with the prompt. That only makes
-sense when the scene has **one dominant light**: the sun outdoors, or a single lamp indoors. With
-several lights an object casts several shadows, and with a nearby lamp shadows fan out in different
-directions, both correct but impossible for our reward to judge. So every prompt asks for one
-light, and the `conflict` label measures how often SD3.5 produces something else anyway.
-The same assumption underlies the work we build on (LGTM evaluates left vs right; VISTAR combines
-all shadows into one direction).
+## Checks (the build stops if any fails)
 
-## 2. The prompt set
+No prompt twice · ids unique · training uses no held-out value · training uses no held-out
+object-scene pair · every seen value appears in training · each block holds out exactly what it says ·
+directional blocks balanced · the sentence states the stored direction (read back from the text alone)
+· sizes as designed. The unit tests in `tests/test_prompts.py` and `tests/test_data_report.py` check the
+same things and that each check really catches a broken file.
 
-Every prompt is a short sentence asking for one or two everyday objects, usually with a light
-direction. We build them from patterns so we always know the intended direction, which the reward
-needs. To avoid teaching the model one phrase, training uses 8 wordings: half name the light, half
-the shadow, and only some say "sunlight".
+## Human-labelled images
 
-| Split | What it is for | Prompts |
-| --- | --- | --- |
-| `train` | What the model trains on: 24 objects x 6 scenes x 8 wordings x 2 directions | 2,304 |
-| `test_new_objects` | Same as training but 8 objects it never trained on (cat, dog, ...) | 768 |
-| `test_new_scenes` | Same as training but 3 scenes it never trained on (snow, deck, desert) | 1,152 |
-| `test_new_wording` | Same as training but 2 sentence patterns it never trained on | 576 |
-| `test_all_new` | New objects, scenes and wording at once: the hardest test | 96 |
-| `test_indoor` | Indoor objects on a table or floor with one lamp: a different kind of light | 128 |
-| `train_pairs` / `test_pairs` | Two objects with a direction: both shadows must agree | 576 / 144 |
-| `train_no_direction`, `train_no_direction_pairs`, `test_no_direction_pairs` | Sunny, no direction asked: the lighting should still be consistent | 576 / 288 / 96 |
-| `control_overcast` | Overcast, soft light: we expect no clear shadow (a sanity check) | 144 |
-
-**Why the `test_...` splits?** If the model only did well on the exact objects, scenes and sentences
-it trained on, it would have learned our prompts, not lighting. Each test split changes one thing.
-
-**Direction dropout** (an option for a later experiment): `python scripts/build_prompts.py
---direction-dropout 0.25 --out data/prompts_dropout25` makes a training file where a quarter of the
-prompts ask for no direction, so the model is also rewarded for consistent lighting when nobody
-asks for a direction.
-
-**Report: `data/prompts/report.md`.** The splits, one example per wording, what varies, and 8 checks
-that must pass, each with one sentence on why. The most important check reads the side back out of
-each sentence and compares it with the stored direction, which catches a wording that says
-"shadow to the right" but is stored as light from the right.
-
-## 3. The labelled images
-
-**What:** 200 images from untuned SD3.5-Medium, one per prompt: 80 from training prompts, 16 from
-each kind of test (new objects, new scenes, new wording, indoor), 16 with two objects, 20 with no
-direction and 20 overcast. Plus 10 hidden repeats and a separate 12-image practice set.
-
-**What they are for:**
-1. How often does the untuned model already follow the requested direction? That is how much room
-   training has, and the number for the midway report.
-2. Later, the reference we check the automatic shadow detector against (target: it agrees with our
-   labels at least 85% of the time).
-
-**Why three people:** one person's mistakes would go unnoticed. Three let us measure agreement and
-let the majority decide.
-
-**Hidden repeats:** 10 images appear twice, far apart, under different names. Labelling them
-differently shows up in the report as inconsistency. They are used for nothing else.
-
-### How a final label is decided
-
-1. At least 2 of 3 gave the same label: that is the final label.
-2. Otherwise, if at least 2 of 3 saw no clear side (none, unclear or conflict in any mix): "other".
-3. Otherwise (e.g. left, right, none): we decide together with `make adjudicate`.
-
-### How we measure agreement
-
-- **Share of images where all three gave the same answer** (left, right or other).
-- **Kappa**: the same idea, corrected for the agreement you would get by luck. 1 is perfect, 0 is no
-  better than guessing. Cohen's kappa compares two people; with three we use **Fleiss' kappa**, the
-  standard version for three or more people. Our bar is **0.6** ("substantial"). Below 0.4 the labels
-  are too noisy to use: redo the practice round and relabel.
-
-Kappa says how far we can trust the labels; the majority rule picks them.
-
-**Report: `data/final/base200/report.md`.** A five-line summary, then: do we agree, the checks (each
-with what to do if it fails), each person, the final labels, and what the labels say about SD3.5:
-how often it follows the requested direction, by split and by kind of sentence. Each rate comes with
-a "likely between" range (the 95% confidence range), which is wide for small groups of 16 images.
-
-## 4. What goes in git
-
-| Path | What | In git? |
-| --- | --- | --- |
-| `data/prompts/` | prompt set + report | yes (frozen once training starts) |
-| `data/labelsets/<set>/images/` | the images to label | no: shared as a zip, checked by fingerprint |
-| `data/labelsets/<set>/key.json`, `set.json`, `report.md` | which image is which prompt | yes (do not open key.json before you finish) |
-| `data/labels/<set>/<name>.jsonl` | each person's labels | **yes, commit after every session** |
-| `data/final/<set>/` | final labels + report | yes |
-| `data/verifier/<set>/` | SSIS pairs per image, the verifier's answers, its report | yes |
-| `runs/`, `third_party/` | raw images; cloned code | no |
-
-## 5. How the code is tested
-
-`make test` runs 147 tests in about 10 seconds with only pytest installed. Each checks something with
-a known right answer: the kappa code reproduces the standard textbook example (0.210); every prompt
-check is shown to fail on deliberately broken data; the labelling app is tested through its real
-web interface, including that it never sends prompts to the browser; and fake labellers (perfect,
-noisy, left/right swapped) confirm that each check in the final report fires when it should.
-
-Not covered automatically: generating with the real model (the tests must run without a GPU, so a
-fake model stands in) and the environment setup scripts. `scripts/check_env.py` checks an
-environment, and `make images` prints its progress so problems show up immediately.
+**val_sd35** (done): 240 untuned SD3.5-Medium images, one per **validation** prompt, labelled by three
+people and adjudicated. Agreement and final labels: `data/final/val_sd35/report.md`. SSIS vs our labels:
+`results/val_sd35/kappa.md`. Test prompts are never labelled before the final evaluation.

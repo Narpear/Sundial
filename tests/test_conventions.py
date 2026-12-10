@@ -2,7 +2,7 @@
 so a sign error here would silently flip every reward."""
 import pytest
 
-from sundial.conventions import angle_deg, angular_error_deg, light_vector, opposite
+from sundial.data.conventions import angle_deg, angular_error_deg, light_vector, opposite
 
 
 def test_light_from_left_points_left_in_image_coordinates():

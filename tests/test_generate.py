@@ -1,6 +1,6 @@
 """generate.py, without a GPU: a fake pipeline stands in for SD3.5. This tests the bookkeeping
 (ids, seeds, embeddings reaching the model, manifest, resuming). The real model is exercised by
-running scripts/generate_label_images.py."""
+running scripts/labeling/generate_label_images.py."""
 import json
 
 from sundial.generate import EMBEDDING_KEYS, build_jobs, generate, image_id

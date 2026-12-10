@@ -1,7 +1,7 @@
 """The labeling app: a local web server (Python standard library only) plus ui.html.
 
-    python scripts/label.py --set base200 --labeler adithya          # opens http://127.0.0.1:8765
-    python scripts/label.py --set base200 --adjudicate               # team review of disputed images
+    python scripts/labeling/label.py --set val_sd35 --labeler yourname          # opens http://127.0.0.1:8765
+    python scripts/labeling/label.py --set val_sd35 --adjudicate               # team review of disputed images
 
 LABEL MODE (one person, independently)
 - Images come in an order that is different for each labeler (seeded by the name), so the three of

@@ -1,0 +1,266 @@
+{
+  "set": "val_sd35",
+  "model": "SD3.5-Medium (untuned)",
+  "people": [
+    "adithya",
+    "aryaman",
+    "prerana"
+  ],
+  "n_images": 240,
+  "n_labelled_by_all": 240,
+  "unfinished": {},
+  "kappa": 0.5972046047435567,
+  "kappa_reading": "moderate",
+  "all_same_simple": 0.6291666666666667,
+  "all_same_exact": 0.5166666666666667,
+  "pairs": [
+    {
+      "pair": "adithya & aryaman",
+      "agree": 0.7291666666666666,
+      "kappa": 0.5852608071462753
+    },
+    {
+      "pair": "adithya & prerana",
+      "agree": 0.7916666666666666,
+      "kappa": 0.6714129244249725
+    },
+    {
+      "pair": "aryaman & prerana",
+      "agree": 0.7,
+      "kappa": 0.5405232929164008
+    }
+  ],
+  "person": {
+    "adithya": {
+      "labelled": 250,
+      "matches_others": 0.8988095238095238,
+      "n_compared": 168,
+      "repeats_same": 8,
+      "n_repeats": 10,
+      "median_sec": 2.935,
+      "mix": {
+        "right": 47,
+        "left": 78,
+        "unclear": 54,
+        "none": 57,
+        "conflict": 4
+      }
+    },
+    "aryaman": {
+      "labelled": 250,
+      "matches_others": 0.7947368421052632,
+      "n_compared": 190,
+      "repeats_same": 8,
+      "n_repeats": 10,
+      "median_sec": 1.33,
+      "mix": {
+        "right": 63,
+        "left": 90,
+        "none": 62,
+        "unclear": 19,
+        "conflict": 6
+      }
+    },
+    "prerana": {
+      "labelled": 250,
+      "matches_others": 0.8628571428571429,
+      "n_compared": 175,
+      "repeats_same": 9,
+      "n_repeats": 10,
+      "median_sec": 2.06,
+      "mix": {
+        "right": 48,
+        "left": 88,
+        "none": 76,
+        "unclear": 23,
+        "conflict": 5
+      }
+    }
+  },
+  "decided_by": {
+    "unanimous": 124,
+    "majority": 93,
+    "majority_other": 14,
+    "team_decision": 9
+  },
+  "final_labels": {
+    "right": 44,
+    "left": 88,
+    "none": 62,
+    "other": 14,
+    "unclear": 28,
+    "conflict": 4
+  },
+  "sd35": {
+    "directed": {
+      "n": 192,
+      "follows": 70,
+      "share": 0.3645833333333333,
+      "range": [
+        0.29977624853011825,
+        0.4347030449397062
+      ]
+    },
+    "by_split": {
+      "val/all_new": {
+        "n": 24,
+        "follows": 3,
+        "share": 0.125,
+        "range": [
+          0.04344255039315584,
+          0.3100428814785757
+        ]
+      },
+      "val/id_pairs": {
+        "n": 24,
+        "follows": 8,
+        "share": 0.3333333333333333,
+        "range": [
+          0.17971978688379642,
+          0.5329404050591954
+        ]
+      },
+      "val/id_single": {
+        "n": 24,
+        "follows": 14,
+        "share": 0.5833333333333334,
+        "range": [
+          0.3883433764938864,
+          0.7553265275346177
+        ]
+      },
+      "val/new_object": {
+        "n": 24,
+        "follows": 10,
+        "share": 0.4166666666666667,
+        "range": [
+          0.24467347246538232,
+          0.6116566235061137
+        ]
+      },
+      "val/new_scene": {
+        "n": 24,
+        "follows": 10,
+        "share": 0.4166666666666667,
+        "range": [
+          0.24467347246538232,
+          0.6116566235061137
+        ]
+      },
+      "val/new_source": {
+        "n": 24,
+        "follows": 12,
+        "share": 0.5,
+        "range": [
+          0.31427131627763083,
+          0.6857286837223692
+        ]
+      },
+      "val/new_wording": {
+        "n": 24,
+        "follows": 7,
+        "share": 0.2916666666666667,
+        "range": [
+          0.14914460334164278,
+          0.49168063658709704
+        ]
+      },
+      "val/ood_pairs": {
+        "n": 24,
+        "follows": 6,
+        "share": 0.25,
+        "range": [
+          0.1199920347934233,
+          0.4489982531210644
+        ]
+      }
+    },
+    "by_kind": {
+      "light": {
+        "n": 96,
+        "follows": 48,
+        "share": 0.5,
+        "range": [
+          0.40192229167030874,
+          0.5980777083296912
+        ]
+      },
+      "shadow": {
+        "n": 96,
+        "follows": 22,
+        "share": 0.22916666666666666,
+        "range": [
+          0.15648804837983807,
+          0.32268696484110393
+        ]
+      }
+    },
+    "directed_labels": {
+      "right": 35,
+      "left": 83,
+      "other": 74
+    },
+    "no_direction_clear_side": 0.2916666666666667,
+    "n_no_direction": 48
+  },
+  "checks": [
+    {
+      "check": "We agree enough (Fleiss' kappa on left/right/other)",
+      "value": 0.6,
+      "is_kappa": true,
+      "rule": "PASS at 0.6 or more, FAIL below 0.4",
+      "status": "WARN",
+      "fix": "Do another practice round, agree on the hard cases, and relabel."
+    },
+    {
+      "check": "adithya matches the other two (where they agree)",
+      "value": 0.8988095238095238,
+      "rule": "PASS at 85% or more",
+      "status": "PASS",
+      "fix": "Compare a few images together. Near 0% on left/right images means left and right are swapped (labelling the shadow side)."
+    },
+    {
+      "check": "adithya gives repeated images the same label",
+      "value": 0.8,
+      "rule": "PASS at 85% or more (only 10 repeats)",
+      "status": "WARN",
+      "fix": "Labels drift for the same image: slow down and re-read the rules."
+    },
+    {
+      "check": "aryaman matches the other two (where they agree)",
+      "value": 0.7947368421052632,
+      "rule": "PASS at 85% or more",
+      "status": "WARN",
+      "fix": "Compare a few images together. Near 0% on left/right images means left and right are swapped (labelling the shadow side)."
+    },
+    {
+      "check": "aryaman gives repeated images the same label",
+      "value": 0.8,
+      "rule": "PASS at 85% or more (only 10 repeats)",
+      "status": "WARN",
+      "fix": "Labels drift for the same image: slow down and re-read the rules."
+    },
+    {
+      "check": "prerana matches the other two (where they agree)",
+      "value": 0.8628571428571429,
+      "rule": "PASS at 85% or more",
+      "status": "PASS",
+      "fix": "Compare a few images together. Near 0% on left/right images means left and right are swapped (labelling the shadow side)."
+    },
+    {
+      "check": "prerana gives repeated images the same label",
+      "value": 0.9,
+      "rule": "PASS at 85% or more (only 10 repeats)",
+      "status": "PASS",
+      "fix": "Labels drift for the same image: slow down and re-read the rules."
+    },
+    {
+      "check": "Every image has a final label",
+      "value": 0,
+      "rule": "PASS at 0 left",
+      "status": "PASS",
+      "fix": "Run `label.py --adjudicate`, then `finalize_labels.py` again."
+    }
+  ],
+  "n_needs_team_decision": 0
+}

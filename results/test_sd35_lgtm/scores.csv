@@ -1,0 +1,961 @@
+image_id,prompt,seed,target,phrasing,split,object,category,n_pairs,n_used,has_shadow,offset,offset_mirrored,r_dir,reward,outcome
+test-id_single-0000_s1000,"a bus on a dirt road, lit by a spotlight from the left",1000,left,light,test,bus,?,1,1,True,-0.7325,0.8327,-0.7325,-0.7325,wrong
+test-id_single-0001_s1000,"a photo of a potted plant on a wooden deck lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,potted plant,?,1,1,True,0.0604,-0.0932,0.0604,0.0604,no_side
+test-id_single-0002_s1000,"a bowl on a dining table under a spotlight, its shadow falls to the right",1000,left,shadow,test,bowl,?,1,1,True,0.0536,,0.0536,0.0536,no_side
+test-id_single-0003_s1000,"a cup on a dirt road, light from a lamp coming from the left",1000,left,light,test,cup,?,1,1,True,-0.443,0.4398,-0.443,-0.443,wrong
+test-id_single-0004_s1000,"a surfboard on a tiled floor, light from a spotlight coming from the left",1000,left,light,test,surfboard,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0005_s1000,"a chair on a dining table under a lamp, its shadow falls to the right",1000,left,shadow,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0006_s1000,"a photo of a cat in a paved plaza, the sun shining from the right",1000,right,light,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0007_s1000,"a photo of a bottle on a city sidewalk lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,bottle,?,1,1,True,1.378,,1.0,1.0,correct
+test-id_single-0008_s1000,"a photo of a giraffe in an empty parking lot, the sun shining from the left",1000,left,light,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0009_s1000,"a potted plant on a wooden deck, with the sun on the right",1000,right,light,test,potted plant,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0010_s1000,"a photo of a bus on a dirt road, the sun shining from the right",1000,right,light,test,bus,?,1,1,True,-0.0865,0.1112,0.0865,0.0865,no_side
+test-id_single-0011_s1000,"a photo of a cow on a living room rug, a spotlight shining from the left",1000,left,light,test,cow,?,1,1,True,0.0407,,0.0407,0.0407,no_side
+test-id_single-0012_s1000,"a photo of a bear on a sandy beach lit by the sun, casting a shadow to the left",1000,right,shadow,test,bear,?,1,1,True,-0.4863,0.4749,0.4863,0.4863,correct
+test-id_single-0013_s1000,"a stop sign on an office floor lit by a spotlight, with its shadow on the left",1000,right,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0014_s1000,"a photo of an elephant in an empty parking lot lit by a lamp, casting a shadow to the right",1000,left,shadow,test,elephant,?,1,1,True,0.8757,-0.8278,0.8757,0.8757,correct
+test-id_single-0015_s1000,"a horse on a city sidewalk, light from a spotlight coming from the left",1000,left,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0016_s1000,"a cow on a wooden deck, with a spotlight on the right",1000,right,light,test,cow,?,1,1,True,-0.0248,0.0299,0.0248,0.0248,no_side
+test-id_single-0017_s1000,"a photo of a car on a sandy beach, a lamp shining from the right",1000,right,light,test,car,?,1,1,True,-0.3595,0.3596,0.3595,0.3595,correct
+test-id_single-0018_s1000,"a parking meter on an office floor lit by a lamp, with its shadow on the left",1000,right,shadow,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0019_s1000,"a photo of a sports ball on a wooden deck lit by a lamp, casting a shadow to the right",1000,left,shadow,test,sports ball,?,1,1,True,0.0634,-0.0587,0.0634,0.0634,no_side
+test-id_single-0020_s1000,"a chair on a dirt road under a spotlight, its shadow falls to the right",1000,left,shadow,test,chair,?,1,1,True,0.1535,-0.1344,0.1535,0.1535,correct
+test-id_single-0021_s1000,"a parking meter on an office floor, with a lamp on the left",1000,left,light,test,parking meter,?,2,0,False,,,,-1.0,no_shadow
+test-id_single-0022_s1000,"a horse on a city sidewalk under a spotlight, its shadow falls to the left",1000,right,shadow,test,horse,?,1,1,True,0.0308,-0.0929,-0.0308,-0.0308,no_side
+test-id_single-0023_s1000,"a chair on a dining table under a lamp, the shadow points to the left",1000,right,shadow,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0024_s1000,"a suitcase on a wooden desk, light from a lamp coming from the left",1000,left,light,test,suitcase,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0025_s1000,"a potted plant on a wooden desk, with the sun on the right",1000,right,light,test,potted plant,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0026_s1000,"a skateboard in a grassy field under the sun, its shadow falls to the left",1000,right,shadow,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0027_s1000,"a sheep on a city sidewalk under a lamp, its shadow falls to the left",1000,right,shadow,test,sheep,?,1,1,True,0.3731,-0.4363,-0.3731,-0.3731,wrong
+test-id_single-0028_s1000,"a cell phone in an empty parking lot, lit by a lamp from the right",1000,right,light,test,cell phone,?,1,1,True,-0.1811,,0.1811,0.1811,correct
+test-id_single-0029_s1000,"a suitcase on a living room rug, lit by a spotlight from the right",1000,right,light,test,suitcase,?,1,1,True,-0.2821,0.2997,0.2821,0.2821,correct
+test-id_single-0030_s1000,"a photo of a stop sign on an office floor, a lamp shining from the left",1000,left,light,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0031_s1000,"a photo of an elephant in an empty parking lot, the sun shining from the right",1000,right,light,test,elephant,?,1,1,True,0.7558,-0.7567,-0.7558,-0.7558,wrong
+test-id_single-0032_s1000,"a bus on a dirt road lit by a spotlight, with its shadow on the right",1000,left,shadow,test,bus,?,1,1,True,0.6708,-0.6413,0.6708,0.6708,correct
+test-id_single-0033_s1000,"a bear on a sandy beach lit by a spotlight, with its shadow on the right",1000,left,shadow,test,bear,?,1,1,True,-0.2428,0.2561,-0.2428,-0.2428,wrong
+test-id_single-0034_s1000,"a bottle on a tiled floor, light from a lamp coming from the right",1000,right,light,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0035_s1000,"a cup on a tiled floor, lit by a spotlight from the right",1000,right,light,test,cup,?,1,1,True,-0.2948,0.3108,0.2948,0.2948,correct
+test-id_single-0036_s1000,"a photo of a teddy bear in an empty parking lot lit by the sun, casting a shadow to the left",1000,right,shadow,test,teddy bear,?,1,1,True,0.2275,-0.2309,-0.2275,-0.2275,wrong
+test-id_single-0037_s1000,"a giraffe on a dining table, lit by a spotlight from the right",1000,right,light,test,giraffe,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0038_s1000,"a giraffe on a dining table, lit by a lamp from the left",1000,left,light,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0039_s1000,"a parking meter on an office floor, lit by a lamp from the left",1000,left,light,test,parking meter,?,2,0,False,,,,-1.0,no_shadow
+test-id_single-0040_s1000,"a bear on a sandy beach under the sun, its shadow falls to the left",1000,right,shadow,test,bear,?,1,1,True,0.1536,-0.1443,-0.1536,-0.1536,wrong
+test-id_single-0041_s1000,"a chair on a dirt road, light from a spotlight coming from the right",1000,right,light,test,chair,?,1,1,True,-0.9346,0.9547,0.9346,0.9346,correct
+test-id_single-0042_s1000,"a bear on a sandy beach under the sun, the shadow points to the left",1000,right,shadow,test,bear,?,1,1,True,0.1536,-0.1443,-0.1536,-0.1536,wrong
+test-id_single-0043_s1000,"a sports ball on a wooden deck lit by a spotlight, with its shadow on the left",1000,right,shadow,test,sports ball,?,1,1,True,-0.0775,-0.0031,0.0775,0.0775,no_side
+test-id_single-0044_s1000,"a suitcase on a living room rug under a spotlight, the shadow points to the left",1000,right,shadow,test,suitcase,?,2,2,True,-0.018,-0.0193,0.018,0.018,no_side
+test-id_single-0045_s1000,"a parking meter on an office floor lit by a lamp, with its shadow on the right",1000,left,shadow,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0046_s1000,"a sports ball on a wooden deck under a lamp, its shadow falls to the right",1000,left,shadow,test,sports ball,?,1,1,True,-0.1345,0.1436,-0.1345,-0.1345,wrong
+test-id_single-0047_s1000,"a cow on a wooden deck under the sun, its shadow falls to the left",1000,right,shadow,test,cow,?,1,1,True,-0.0685,,0.0685,0.0685,no_side
+test-id_single-0048_s1000,"a photo of a bicycle on a dirt road lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,bicycle,?,1,1,True,0.7752,-0.7688,0.7752,0.7752,correct
+test-id_single-0049_s1000,"a backpack on an office floor lit by a spotlight, with its shadow on the right",1000,left,shadow,test,backpack,?,1,1,True,0.0019,0.0277,0.0019,0.0019,no_side
+test-id_single-0050_s1000,"a photo of a chair on a dining table, a spotlight shining from the right",1000,right,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0051_s1000,"a fire hydrant on a dining table, light from a lamp coming from the left",1000,left,light,test,fire hydrant,?,2,1,True,0.0363,-0.0541,0.0363,0.0363,no_side
+test-id_single-0052_s1000,"a backpack in a grassy field, lit by a spotlight from the right",1000,right,light,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0053_s1000,"a chair on a dirt road, light from the sun coming from the left",1000,left,light,test,chair,?,1,1,True,-0.905,0.9419,-0.905,-0.905,wrong
+test-id_single-0054_s1000,"a photo of a bottle on a city sidewalk, a lamp shining from the left",1000,left,light,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0055_s1000,"a photo of a fire hydrant on a dining table lit by a lamp, casting a shadow to the right",1000,left,shadow,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0056_s1000,"a car on a sandy beach under a lamp, its shadow falls to the left",1000,right,shadow,test,car,?,1,1,True,-0.3105,0.3064,0.3105,0.3105,correct
+test-id_single-0057_s1000,"a potted plant on a wooden deck, with a spotlight on the left",1000,left,light,test,potted plant,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0058_s1000,"a cup on a dirt road under a lamp, the shadow points to the right",1000,left,shadow,test,cup,?,1,1,True,0.4247,-0.3515,0.4247,0.4247,correct
+test-id_single-0059_s1000,"a skateboard in a grassy field under a lamp, its shadow falls to the right",1000,left,shadow,test,skateboard,?,2,0,False,,,,-1.0,no_shadow
+test-id_single-0060_s1000,"a bear on a sandy beach, lit by the sun from the right",1000,right,light,test,bear,?,0,0,False,,-0.7063,,-1.0,no_shadow
+test-id_single-0061_s1000,"a teddy bear in an empty parking lot under the sun, the shadow points to the left",1000,right,shadow,test,teddy bear,?,1,1,True,0.3672,-0.3862,-0.3672,-0.3672,wrong
+test-id_single-0062_s1000,"a giraffe on a dining table, light from a spotlight coming from the right",1000,right,light,test,giraffe,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0063_s1000,"a giraffe in an empty parking lot, lit by a lamp from the left",1000,left,light,test,giraffe,?,1,1,True,0.7789,-0.7295,0.7789,0.7789,correct
+test-id_single-0064_s1000,"a suitcase on a living room rug under a lamp, its shadow falls to the left",1000,right,shadow,test,suitcase,?,2,1,True,0.8304,-0.4467,-0.8304,-0.8304,wrong
+test-id_single-0065_s1000,"a giraffe on a dining table under a lamp, the shadow points to the right",1000,left,shadow,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0066_s1000,"a truck on a sandy beach under a lamp, its shadow falls to the left",1000,right,shadow,test,truck,?,1,1,True,-0.6855,0.3532,0.6855,0.6855,correct
+test-id_single-0067_s1000,"a cell phone in an empty parking lot, with the sun on the left",1000,left,light,test,cell phone,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0068_s1000,"a giraffe on a dining table under the sun, its shadow falls to the left",1000,right,shadow,test,giraffe,?,2,0,False,,,,-1.0,no_shadow
+test-id_single-0069_s1000,"an apple in a grassy field under a lamp, its shadow falls to the left",1000,right,shadow,test,apple,?,0,0,False,,0.2461,,-1.0,no_shadow
+test-id_single-0070_s1000,"a fire hydrant on a dining table, light from a spotlight coming from the right",1000,right,light,test,fire hydrant,?,2,2,True,-0.0138,0.0044,0.0138,0.0138,no_side
+test-id_single-0071_s1000,"a cell phone in an empty parking lot under a lamp, its shadow falls to the right",1000,left,shadow,test,cell phone,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0072_s1000,"a surfboard on a sandy beach under a lamp, the shadow points to the left",1000,right,shadow,test,surfboard,?,2,0,False,,,,-1.0,no_shadow
+test-id_single-0073_s1000,"a photo of a suitcase on a living room rug, a spotlight shining from the right",1000,right,light,test,suitcase,?,1,1,True,-0.3165,0.3376,0.3165,0.3165,correct
+test-id_single-0074_s1000,"an elephant in an empty parking lot, with the sun on the left",1000,left,light,test,elephant,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0075_s1000,"a photo of a skateboard on a tiled floor, a lamp shining from the left",1000,left,light,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0076_s1000,"a photo of a cat in a paved plaza lit by a lamp, casting a shadow to the right",1000,left,shadow,test,cat,?,1,1,True,0.5053,-0.1596,0.5053,0.5053,correct
+test-id_single-0077_s1000,"a photo of a fire hydrant on a dining table, a lamp shining from the left",1000,left,light,test,fire hydrant,?,1,1,True,-0.3971,-0.0394,-0.3971,-0.3971,wrong
+test-id_single-0078_s1000,"a parking meter in a paved plaza, light from a spotlight coming from the right",1000,right,light,test,parking meter,?,3,1,True,-0.0779,-0.3333,0.0779,0.0779,no_side
+test-id_single-0079_s1000,"a photo of a potted plant on a wooden desk, a lamp shining from the right",1000,right,light,test,potted plant,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0080_s1000,"a backpack in a grassy field under the sun, the shadow points to the left",1000,right,shadow,test,backpack,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0081_s1000,"a teddy bear in an empty parking lot, with a lamp on the right",1000,right,light,test,teddy bear,?,1,1,True,-0.0011,0.0344,0.0011,0.0011,no_side
+test-id_single-0082_s1000,"a photo of a cow on a living room rug lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,cow,?,1,1,True,0.7569,-0.7541,0.7569,0.7569,correct
+test-id_single-0083_s1000,"an umbrella in a grassy field lit by a spotlight, with its shadow on the left",1000,right,shadow,test,umbrella,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0084_s1000,"a bench in a paved plaza lit by a lamp, with its shadow on the right",1000,left,shadow,test,bench,?,1,1,True,0.0175,0.0104,0.0175,0.0175,no_side
+test-id_single-0085_s1000,"a backpack on an office floor lit by a lamp, with its shadow on the right",1000,left,shadow,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0086_s1000,"a teddy bear in an empty parking lot under a spotlight, its shadow falls to the right",1000,left,shadow,test,teddy bear,?,1,1,True,0.1797,-0.2107,0.1797,0.1797,correct
+test-id_single-0087_s1000,"a car on a sandy beach, light from a lamp coming from the left",1000,left,light,test,car,?,1,1,True,-0.342,0.348,-0.342,-0.342,wrong
+test-id_single-0088_s1000,"a photo of a teddy bear in an empty parking lot, a spotlight shining from the left",1000,left,light,test,teddy bear,?,1,1,True,-0.0657,0.0488,-0.0657,-0.0657,no_side
+test-id_single-0089_s1000,"a car on a sandy beach, with a spotlight on the left",1000,left,light,test,car,?,1,1,True,-0.342,0.348,-0.342,-0.342,wrong
+test-id_single-0090_s1000,"a parking meter on an office floor under a lamp, the shadow points to the left",1000,right,shadow,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0091_s1000,"a stop sign on an office floor, with the sun on the right",1000,right,light,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0092_s1000,"a stop sign on an office floor under the sun, its shadow falls to the left",1000,right,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_single-0093_s1000,"a bus on a dirt road, light from a lamp coming from the right",1000,right,light,test,bus,?,1,1,True,-0.2394,0.2577,0.2394,0.2394,correct
+test-id_single-0094_s1000,"a photo of a bear on a wooden desk lit by a lamp, casting a shadow to the right",1000,left,shadow,test,bear,?,1,0,False,,,,-1.0,no_shadow
+test-id_single-0095_s1000,"a photo of a bus on a dirt road, the sun shining from the left",1000,left,light,test,bus,?,1,1,True,0.0353,-0.0742,0.0353,0.0353,no_side
+test-id_pairs-0000_s1000,"an apple and a backpack in a grassy field, light from the sun coming from the left",1000,left,light,test,apple,?,1,1,True,-0.348,0.4473,-0.348,-0.348,wrong
+test-id_pairs-0001_s1000,"a giraffe and a cell phone in an empty parking lot under a spotlight, their shadows fall to the right",1000,left,shadow,test,giraffe,?,0,0,False,,-0.2154,,-1.0,no_shadow
+test-id_pairs-0002_s1000,"a surfboard and a car on a sandy beach under the sun, their shadows fall to the left",1000,right,shadow,test,surfboard,?,2,2,True,0.2856,-0.2611,-0.2856,-0.2856,wrong
+test-id_pairs-0003_s1000,"a photo of a bowl and a horse on a city sidewalk lit by a spotlight, casting shadows to the left",1000,right,shadow,test,bowl,?,3,3,True,0.342,-0.3536,-0.342,-0.342,wrong
+test-id_pairs-0004_s1000,"a chair and a cup on a dirt road, with a spotlight on the left",1000,left,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0005_s1000,"a photo of a parking meter and a stop sign on an office floor lit by the sun, casting shadows to the left",1000,right,shadow,test,parking meter,?,1,1,True,0.0728,0.0726,-0.0728,-0.0728,no_side
+test-id_pairs-0006_s1000,"a backpack and a cat on an office floor, light from the sun coming from the left",1000,left,light,test,backpack,?,2,1,True,-0.1452,0.0654,-0.1452,-0.1452,wrong
+test-id_pairs-0007_s1000,"a suitcase and a potted plant on a wooden desk, with the sun on the left",1000,left,light,test,suitcase,?,4,0,False,,,,-1.0,no_shadow
+test-id_pairs-0008_s1000,"a bench and a parking meter in a paved plaza under the sun, the shadows point to the left",1000,right,shadow,test,bench,?,1,1,True,0.2219,-0.2596,-0.2219,-0.2219,wrong
+test-id_pairs-0009_s1000,"a sheep and a bowl on a city sidewalk lit by a spotlight, with their shadows on the left",1000,right,shadow,test,sheep,?,2,2,True,0.211,-0.2436,-0.211,-0.211,wrong
+test-id_pairs-0010_s1000,"a cow and a suitcase on a living room rug, with the sun on the right",1000,right,light,test,cow,?,2,0,False,,,,-1.0,no_shadow
+test-id_pairs-0011_s1000,"a chair and a cup on a dirt road under a spotlight, their shadows fall to the left",1000,right,shadow,test,chair,?,1,1,True,-0.2087,0.1894,0.2087,0.2087,correct
+test-id_pairs-0012_s1000,"a cat and a book in a paved plaza lit by a lamp, with their shadows on the right",1000,left,shadow,test,cat,?,2,2,True,0.2555,-0.2217,0.2555,0.2555,correct
+test-id_pairs-0013_s1000,"a horse and a bottle on a city sidewalk lit by the sun, with their shadows on the right",1000,left,shadow,test,horse,?,2,1,True,-0.0863,0.1067,-0.0863,-0.0863,no_side
+test-id_pairs-0014_s1000,"an elephant and a cell phone in an empty parking lot under a spotlight, the shadows point to the left",1000,right,shadow,test,elephant,?,1,1,True,-0.553,0.5384,0.553,0.553,correct
+test-id_pairs-0015_s1000,"a potted plant and a suitcase on a wooden desk under a lamp, the shadows point to the right",1000,left,shadow,test,potted plant,?,2,1,True,0.6537,-0.669,0.6537,0.6537,correct
+test-id_pairs-0016_s1000,"a bottle and a sheep on a city sidewalk lit by a lamp, with their shadows on the left",1000,right,shadow,test,bottle,?,2,2,True,0.4589,-0.4346,-0.4589,-0.4589,wrong
+test-id_pairs-0017_s1000,"a teddy bear and a cell phone in an empty parking lot lit by the sun, with their shadows on the left",1000,right,shadow,test,teddy bear,?,3,3,True,0.1092,-0.1185,-0.1092,-0.1092,wrong
+test-id_pairs-0018_s1000,"a bench and a cow on a living room rug, with a spotlight on the right",1000,right,light,test,bench,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0019_s1000,"a stop sign and a potted plant on a wooden desk, lit by a spotlight from the left",1000,left,light,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0020_s1000,"a giraffe and a fire hydrant on a dining table, lit by a spotlight from the left",1000,left,light,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0021_s1000,"a giraffe and a chair on a dining table under a lamp, their shadows fall to the right",1000,left,shadow,test,giraffe,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0022_s1000,"a bear and a potted plant on a wooden desk, light from the sun coming from the left",1000,left,light,test,bear,?,2,2,True,-0.0297,-0.2155,-0.0297,-0.0297,no_side
+test-id_pairs-0023_s1000,"a stop sign and a backpack on an office floor under a lamp, their shadows fall to the right",1000,left,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0024_s1000,"a bottle and a surfboard on a tiled floor under the sun, their shadows fall to the left",1000,right,shadow,test,bottle,?,1,1,True,-1.228,0.9203,1.0,1.0,correct
+test-id_pairs-0025_s1000,"a cat and a stop sign on an office floor under the sun, the shadows point to the left",1000,right,shadow,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0026_s1000,"a chair and a fire hydrant on a dining table, light from a lamp coming from the right",1000,right,light,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0027_s1000,"a giraffe and a teddy bear in an empty parking lot, lit by a spotlight from the right",1000,right,light,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0028_s1000,"a cell phone and a giraffe in an empty parking lot under the sun, the shadows point to the left",1000,right,shadow,test,cell phone,?,5,2,True,0.9734,-1.0358,-0.9734,-0.9734,wrong
+test-id_pairs-0029_s1000,"a parking meter and a cat on an office floor lit by a lamp, with their shadows on the right",1000,left,shadow,test,parking meter,?,2,1,True,-0.2205,,-0.2205,-0.2205,wrong
+test-id_pairs-0030_s1000,"a chair and a cup on a dirt road, light from the sun coming from the right",1000,right,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0031_s1000,"a chair and a giraffe on a dining table, lit by the sun from the left",1000,left,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0032_s1000,"a photo of a horse and a cow on a living room rug, a lamp shining from the right",1000,right,light,test,horse,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0033_s1000,"a parking meter and a book in a paved plaza, light from a lamp coming from the left",1000,left,light,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0034_s1000,"a bottle and a skateboard on a tiled floor, light from a lamp coming from the right",1000,right,light,test,bottle,?,1,1,True,-0.9799,0.5021,0.9799,0.9799,correct
+test-id_pairs-0035_s1000,"a bear and a stop sign on a wooden desk under the sun, their shadows fall to the left",1000,right,shadow,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0036_s1000,"a photo of a stop sign and a potted plant on a wooden desk lit by a spotlight, casting shadows to the left",1000,right,shadow,test,stop sign,?,1,1,True,-0.5238,,0.5238,0.5238,correct
+test-id_pairs-0037_s1000,"a photo of a truck and a surfboard on a sandy beach lit by a spotlight, casting shadows to the left",1000,right,shadow,test,truck,?,1,0,False,,0.2499,,-1.0,no_shadow
+test-id_pairs-0038_s1000,"a potted plant and a stop sign on a wooden desk under a spotlight, the shadows point to the left",1000,right,shadow,test,potted plant,?,3,3,True,-0.1828,0.628,0.1828,0.1828,correct
+test-id_pairs-0039_s1000,"a photo of a backpack and a parking meter on an office floor lit by a spotlight, casting shadows to the right",1000,left,shadow,test,backpack,?,2,2,True,-0.0024,0.1175,-0.0024,-0.0024,no_side
+test-id_pairs-0040_s1000,"a photo of a bear and a stop sign on a wooden desk lit by a spotlight, casting shadows to the right",1000,left,shadow,test,bear,?,0,0,False,,0.0596,,-1.0,no_shadow
+test-id_pairs-0041_s1000,"a bench and a suitcase on a living room rug, lit by the sun from the right",1000,right,light,test,bench,?,1,1,True,-0.4131,0.3146,0.4131,0.4131,correct
+test-id_pairs-0042_s1000,"a horse and a sheep on a city sidewalk, lit by the sun from the left",1000,left,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0043_s1000,"a parking meter and a book in a paved plaza, lit by a spotlight from the right",1000,right,light,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0044_s1000,"a cat and a parking meter in a paved plaza, with a spotlight on the left",1000,left,light,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0045_s1000,"a book and a bench in a paved plaza, lit by the sun from the right",1000,right,light,test,book,?,2,1,True,0.165,-0.11,-0.165,-0.165,wrong
+test-id_pairs-0046_s1000,"a photo of a bicycle and a bus on a dirt road, the sun shining from the right",1000,right,light,test,bicycle,?,1,1,True,0.1272,-0.1279,-0.1272,-0.1272,wrong
+test-id_pairs-0047_s1000,"a sheep and a horse on a city sidewalk, with a spotlight on the left",1000,left,light,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0048_s1000,"a sheep and a horse on a city sidewalk, lit by a spotlight from the left",1000,left,light,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0049_s1000,"a bear and a suitcase on a wooden desk under a spotlight, their shadows fall to the right",1000,left,shadow,test,bear,?,0,0,False,,-0.3752,,-1.0,no_shadow
+test-id_pairs-0050_s1000,"a cat and a stop sign on an office floor, with the sun on the right",1000,right,light,test,cat,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0051_s1000,"a cat and a parking meter on an office floor, with a lamp on the right",1000,right,light,test,cat,?,1,1,True,0.255,-0.2648,-0.255,-0.255,wrong
+test-id_pairs-0052_s1000,"a cow and a fire hydrant on a wooden deck lit by the sun, with their shadows on the right",1000,left,shadow,test,cow,?,3,1,True,0.3662,-0.3668,0.3662,0.3662,correct
+test-id_pairs-0053_s1000,"a cow and a sports ball on a wooden deck, light from the sun coming from the right",1000,right,light,test,cow,?,2,1,True,0.0348,-0.0314,-0.0348,-0.0348,no_side
+test-id_pairs-0054_s1000,"an elephant and a giraffe in an empty parking lot, with a lamp on the right",1000,right,light,test,elephant,?,1,1,True,0.7558,-0.9885,-0.7558,-0.7558,wrong
+test-id_pairs-0055_s1000,"a bottle and a bowl on a city sidewalk, lit by a lamp from the left",1000,left,light,test,bottle,?,1,1,True,0.0231,-0.0476,0.0231,0.0231,no_side
+test-id_pairs-0056_s1000,"a fire hydrant and a chair on a dining table lit by the sun, with their shadows on the right",1000,left,shadow,test,fire hydrant,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0057_s1000,"a horse and a cow on a living room rug under the sun, their shadows fall to the right",1000,left,shadow,test,horse,?,2,2,True,0.029,-0.0062,0.029,0.029,no_side
+test-id_pairs-0058_s1000,"a photo of a bench and a parking meter in a paved plaza, a spotlight shining from the right",1000,right,light,test,bench,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0059_s1000,"an elephant and a giraffe in an empty parking lot, light from the sun coming from the right",1000,right,light,test,elephant,?,1,1,True,0.7558,-0.9885,-0.7558,-0.7558,wrong
+test-id_pairs-0060_s1000,"a photo of a suitcase and a bench on a living room rug, the sun shining from the right",1000,right,light,test,suitcase,?,2,1,True,0.2688,-0.9898,-0.2688,-0.2688,wrong
+test-id_pairs-0061_s1000,"a bottle and a cup on a tiled floor under a spotlight, the shadows point to the left",1000,right,shadow,test,bottle,?,1,1,True,0.058,-0.0488,-0.058,-0.058,no_side
+test-id_pairs-0062_s1000,"a chair and a bowl on a dining table, lit by a lamp from the right",1000,right,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0063_s1000,"a car and a truck on a sandy beach, light from the sun coming from the left",1000,left,light,test,car,?,1,1,True,-0.0476,0.0512,-0.0476,-0.0476,no_side
+test-id_pairs-0064_s1000,"an elephant and a giraffe in an empty parking lot, with a lamp on the left",1000,left,light,test,elephant,?,1,1,True,0.7468,-0.6331,0.7468,0.7468,correct
+test-id_pairs-0065_s1000,"a surfboard and a bottle on a tiled floor, light from a lamp coming from the left",1000,left,light,test,surfboard,?,2,0,False,,,,-1.0,no_shadow
+test-id_pairs-0066_s1000,"a photo of a suitcase and a cow on a living room rug, the sun shining from the left",1000,left,light,test,suitcase,?,2,0,False,,,,-1.0,no_shadow
+test-id_pairs-0067_s1000,"a photo of an elephant and a teddy bear in an empty parking lot lit by a lamp, casting shadows to the right",1000,left,shadow,test,elephant,?,1,1,True,0.3359,-0.3373,0.3359,0.3359,correct
+test-id_pairs-0068_s1000,"a teddy bear and an elephant in an empty parking lot, light from a spotlight coming from the left",1000,left,light,test,teddy bear,?,1,1,True,-0.3518,,-0.3518,-0.3518,wrong
+test-id_pairs-0069_s1000,"a backpack and an apple in a grassy field under the sun, the shadows point to the right",1000,left,shadow,test,backpack,?,2,2,True,0.1904,-0.1242,0.1904,0.1904,correct
+test-id_pairs-0070_s1000,"a stop sign and a cat on an office floor under a spotlight, the shadows point to the right",1000,left,shadow,test,stop sign,?,1,1,True,-0.2533,0.1338,-0.2533,-0.2533,wrong
+test-id_pairs-0071_s1000,"a photo of a bottle and a sheep on a city sidewalk lit by a spotlight, casting shadows to the left",1000,right,shadow,test,bottle,?,2,2,True,0.2786,-0.321,-0.2786,-0.2786,wrong
+test-id_pairs-0072_s1000,"a bottle and a sheep on a city sidewalk, lit by a lamp from the left",1000,left,light,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0073_s1000,"a surfboard and a truck on a sandy beach under a spotlight, their shadows fall to the left",1000,right,shadow,test,surfboard,?,2,1,True,0.0482,-0.0896,-0.0482,-0.0482,no_side
+test-id_pairs-0074_s1000,"a fire hydrant and a potted plant on a wooden deck under a spotlight, their shadows fall to the left",1000,right,shadow,test,fire hydrant,?,1,0,False,,0.349,,-1.0,no_shadow
+test-id_pairs-0075_s1000,"a backpack and a stop sign on an office floor, light from the sun coming from the right",1000,right,light,test,backpack,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0076_s1000,"a truck and a surfboard on a sandy beach under the sun, their shadows fall to the right",1000,left,shadow,test,truck,?,1,1,True,0.2754,-0.2734,0.2754,0.2754,correct
+test-id_pairs-0077_s1000,"a potted plant and a bear on a wooden desk, with a spotlight on the left",1000,left,light,test,potted plant,?,3,1,True,0.4525,-0.4954,0.4525,0.4525,correct
+test-id_pairs-0078_s1000,"a car and a truck on a sandy beach lit by the sun, with their shadows on the right",1000,left,shadow,test,car,?,2,2,True,0.0868,-0.0852,0.0868,0.0868,no_side
+test-id_pairs-0079_s1000,"a stop sign and a suitcase on a wooden desk under the sun, their shadows fall to the right",1000,left,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0080_s1000,"a potted plant and a sports ball on a wooden deck, lit by a spotlight from the right",1000,right,light,test,potted plant,?,2,1,True,-0.0936,0.0573,0.0936,0.0936,no_side
+test-id_pairs-0081_s1000,"a photo of a bear and a suitcase on a wooden desk, a spotlight shining from the left",1000,left,light,test,bear,?,2,0,False,,,,-1.0,no_shadow
+test-id_pairs-0082_s1000,"a photo of a parking meter and a backpack on an office floor lit by a spotlight, casting shadows to the right",1000,left,shadow,test,parking meter,?,1,0,False,,0.531,,-1.0,no_shadow
+test-id_pairs-0083_s1000,"a fire hydrant and a bowl on a dining table, with a lamp on the right",1000,right,light,test,fire hydrant,?,2,2,True,-0.0067,0.0075,0.0067,0.0067,no_side
+test-id_pairs-0084_s1000,"a parking meter and a book in a paved plaza, light from the sun coming from the left",1000,left,light,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_pairs-0085_s1000,"a suitcase and a horse on a living room rug, lit by a spotlight from the right",1000,right,light,test,suitcase,?,1,1,True,0.1943,0.2386,-0.1943,-0.1943,wrong
+test-id_pairs-0086_s1000,"a photo of a parking meter and a bench in a paved plaza, a lamp shining from the left",1000,left,light,test,parking meter,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0087_s1000,"a stop sign and a backpack on an office floor under the sun, the shadows point to the left",1000,right,shadow,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0088_s1000,"a photo of an umbrella and a backpack in a grassy field lit by the sun, casting shadows to the right",1000,left,shadow,test,umbrella,?,2,2,True,-0.0405,0.0094,-0.0405,-0.0405,no_side
+test-id_pairs-0089_s1000,"a suitcase and a horse on a living room rug under the sun, the shadows point to the left",1000,right,shadow,test,suitcase,?,3,1,True,0.276,-0.2009,-0.276,-0.276,wrong
+test-id_pairs-0090_s1000,"a stop sign and a potted plant on a wooden desk, with a lamp on the right",1000,right,light,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-id_pairs-0091_s1000,"a bear and a stop sign on a wooden desk lit by the sun, with their shadows on the left",1000,right,shadow,test,bear,?,2,2,True,-0.0156,0.0229,0.0156,0.0156,no_side
+test-id_pairs-0092_s1000,"a bottle and a cup on a tiled floor under the sun, the shadows point to the right",1000,left,shadow,test,bottle,?,2,1,True,-0.5676,0.5786,-0.5676,-0.5676,wrong
+test-id_pairs-0093_s1000,"a surfboard and a skateboard on a tiled floor under a spotlight, the shadows point to the left",1000,right,shadow,test,surfboard,?,1,1,True,-0.1283,0.035,0.1283,0.1283,correct
+test-id_pairs-0094_s1000,"a parking meter and a backpack on an office floor under a spotlight, their shadows fall to the right",1000,left,shadow,test,parking meter,?,2,1,True,-0.5391,0.5087,-0.5391,-0.5391,wrong
+test-id_pairs-0095_s1000,"a skateboard and a bottle on a tiled floor under the sun, the shadows point to the right",1000,left,shadow,test,skateboard,?,3,0,False,,1.9592,,-1.0,no_shadow
+test-id_nodir-0000_s1000,a picture of a stop sign on a wooden desk,1000,,none,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0001_s1000,a bowl on a city sidewalk,1000,,none,test,bowl,?,1,1,True,0.1074,-0.1696,,0.0,no_side
+test-id_nodir-0002_s1000,a photo of a stop sign on an office floor,1000,,none,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0003_s1000,a photo of a cow on a wooden deck,1000,,none,test,cow,?,1,1,True,-0.1436,0.1727,,0.0,no_side
+test-id_nodir-0004_s1000,a chair on a dirt road,1000,,none,test,chair,?,1,1,True,-0.7545,,,0.0,no_side
+test-id_nodir-0005_s1000,a picture of a truck on a sandy beach,1000,,none,test,truck,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0006_s1000,a picture of a cat on an office floor,1000,,none,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0007_s1000,a photo of a teddy bear in an empty parking lot,1000,,none,test,teddy bear,?,1,1,True,-0.0609,0.0404,,0.0,no_side
+test-id_nodir-0008_s1000,a bus on a dirt road,1000,,none,test,bus,?,1,1,True,-0.2312,0.2427,,0.0,no_side
+test-id_nodir-0009_s1000,a picture of a skateboard on a tiled floor,1000,,none,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0010_s1000,a bowl on a dining table,1000,,none,test,bowl,?,1,1,True,-0.0027,-0.0292,,0.0,no_side
+test-id_nodir-0011_s1000,a horse on a living room rug,1000,,none,test,horse,?,1,1,True,-0.0239,0.0339,,0.0,no_side
+test-id_nodir-0012_s1000,a bottle on a city sidewalk,1000,,none,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0013_s1000,a photo of a cup on a tiled floor,1000,,none,test,cup,?,1,1,True,-0.0363,0.0219,,0.0,no_side
+test-id_nodir-0014_s1000,a picture of a teddy bear in an empty parking lot,1000,,none,test,teddy bear,?,1,1,True,-0.0662,0.0636,,0.0,no_side
+test-id_nodir-0015_s1000,a picture of a bicycle on a dirt road,1000,,none,test,bicycle,?,1,0,False,,0.7635,,-1.0,no_shadow
+test-id_nodir-0016_s1000,a photo of a sports ball on a wooden deck,1000,,none,test,sports ball,?,1,1,True,0.2586,0.0905,,0.0,no_side
+test-id_nodir-0017_s1000,a surfboard on a sandy beach,1000,,none,test,surfboard,?,1,1,True,-0.0764,0.0782,,0.0,no_side
+test-id_nodir-0018_s1000,a stop sign on a wooden desk,1000,,none,test,stop sign,?,1,1,True,0.4326,-0.3446,,0.0,no_side
+test-id_nodir-0019_s1000,a photo of a parking meter on an office floor,1000,,none,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0020_s1000,an umbrella in a grassy field,1000,,none,test,umbrella,?,1,1,True,-0.2125,0.1869,,0.0,no_side
+test-id_nodir-0021_s1000,a parking meter on an office floor,1000,,none,test,parking meter,?,2,0,False,,,,-1.0,no_shadow
+test-id_nodir-0022_s1000,a picture of a surfboard on a sandy beach,1000,,none,test,surfboard,?,1,1,True,-0.0863,0.0,,0.0,no_side
+test-id_nodir-0023_s1000,a picture of a bus on a dirt road,1000,,none,test,bus,?,1,1,True,-0.2302,0.244,,0.0,no_side
+test-id_nodir-0024_s1000,a photo of a fire hydrant on a dining table,1000,,none,test,fire hydrant,?,1,1,True,-0.3922,-0.034,,0.0,no_side
+test-id_nodir-0025_s1000,a picture of a chair on a dining table,1000,,none,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0026_s1000,a picture of a cat in a paved plaza,1000,,none,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0027_s1000,a potted plant on a wooden desk,1000,,none,test,potted plant,?,1,1,True,-0.1228,,,0.0,no_side
+test-id_nodir-0028_s1000,a picture of a bench in a paved plaza,1000,,none,test,bench,?,1,1,True,0.0457,,,0.0,no_side
+test-id_nodir-0029_s1000,a backpack on an office floor,1000,,none,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0030_s1000,a picture of a bench on a living room rug,1000,,none,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0031_s1000,a picture of a skateboard in a grassy field,1000,,none,test,skateboard,?,1,1,True,-0.0647,,,0.0,no_side
+test-id_nodir-0032_s1000,a parking meter in a paved plaza,1000,,none,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0033_s1000,a sports ball on a wooden deck,1000,,none,test,sports ball,?,1,1,True,-0.1847,0.1566,,0.0,no_side
+test-id_nodir-0034_s1000,a picture of a bear on a wooden desk,1000,,none,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0035_s1000,a picture of a sports ball on a wooden deck,1000,,none,test,sports ball,?,1,1,True,-0.3478,0.3383,,0.0,no_side
+test-id_nodir-0036_s1000,a stop sign on an office floor,1000,,none,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0037_s1000,a bottle on a tiled floor,1000,,none,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0038_s1000,a photo of an elephant in an empty parking lot,1000,,none,test,elephant,?,1,1,True,0.0649,-0.7903,,0.0,no_side
+test-id_nodir-0039_s1000,a photo of a parking meter in a paved plaza,1000,,none,test,parking meter,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0040_s1000,a photo of a backpack on an office floor,1000,,none,test,backpack,?,1,0,False,,0.0658,,-1.0,no_shadow
+test-id_nodir-0041_s1000,a photo of an apple in a grassy field,1000,,none,test,apple,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0042_s1000,a picture of a horse on a living room rug,1000,,none,test,horse,?,3,2,True,-0.3137,0.5323,,0.0,no_side
+test-id_nodir-0043_s1000,a photo of a horse on a city sidewalk,1000,,none,test,horse,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0044_s1000,a fire hydrant on a dining table,1000,,none,test,fire hydrant,?,1,1,True,0.0327,-0.0477,,0.0,no_side
+test-id_nodir-0045_s1000,a picture of a backpack in a grassy field,1000,,none,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0046_s1000,a cat on an office floor,1000,,none,test,cat,?,1,1,True,0.4173,,,0.0,no_side
+test-id_nodir-0047_s1000,a picture of a bear on a sandy beach,1000,,none,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0048_s1000,a car on a sandy beach,1000,,none,test,car,?,1,1,True,-0.3089,0.3355,,0.0,no_side
+test-id_nodir-0049_s1000,a photo of a cow on a living room rug,1000,,none,test,cow,?,1,1,True,0.0109,-0.0126,,0.0,no_side
+test-id_nodir-0050_s1000,a skateboard on a tiled floor,1000,,none,test,skateboard,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0051_s1000,a teddy bear in an empty parking lot,1000,,none,test,teddy bear,?,1,1,True,-0.0019,0.0279,,0.0,no_side
+test-id_nodir-0052_s1000,a picture of a suitcase on a wooden desk,1000,,none,test,suitcase,?,1,1,True,0.3486,-0.3458,,0.0,no_side
+test-id_nodir-0053_s1000,a fire hydrant on a wooden deck,1000,,none,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0054_s1000,a photo of a cat in a paved plaza,1000,,none,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0055_s1000,a picture of a parking meter on an office floor,1000,,none,test,parking meter,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0056_s1000,a photo of a chair on a dining table,1000,,none,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0057_s1000,a cup on a dirt road,1000,,none,test,cup,?,1,1,True,-0.4364,0.4364,,0.0,no_side
+test-id_nodir-0058_s1000,a giraffe in an empty parking lot,1000,,none,test,giraffe,?,1,1,True,0.7837,-0.7379,,0.0,no_side
+test-id_nodir-0059_s1000,a cell phone in an empty parking lot,1000,,none,test,cell phone,?,1,1,True,-0.1524,0.1012,,0.0,no_side
+test-id_nodir-0060_s1000,a photo of a cell phone in an empty parking lot,1000,,none,test,cell phone,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0061_s1000,a picture of a car on a sandy beach,1000,,none,test,car,?,1,1,True,-0.3034,0.3132,,0.0,no_side
+test-id_nodir-0062_s1000,a book in a paved plaza,1000,,none,test,book,?,2,2,True,-0.3841,-0.066,,0.0,no_side
+test-id_nodir-0063_s1000,a photo of a backpack in a grassy field,1000,,none,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0064_s1000,a picture of a bottle on a tiled floor,1000,,none,test,bottle,?,1,1,True,-2.0183,2.6493,,0.0,no_side
+test-id_nodir-0065_s1000,a picture of a bowl on a dining table,1000,,none,test,bowl,?,1,1,True,-0.1125,0.0823,,0.0,no_side
+test-id_nodir-0066_s1000,a picture of a cup on a tiled floor,1000,,none,test,cup,?,1,1,True,-0.046,0.0148,,0.0,no_side
+test-id_nodir-0067_s1000,a picture of an elephant in an empty parking lot,1000,,none,test,elephant,?,1,1,True,-1.0392,1.0374,,0.0,no_side
+test-id_nodir-0068_s1000,a picture of a giraffe on a dining table,1000,,none,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0069_s1000,a picture of a bowl on a city sidewalk,1000,,none,test,bowl,?,1,1,True,0.1098,-0.1742,,0.0,no_side
+test-id_nodir-0070_s1000,a cow on a wooden deck,1000,,none,test,cow,?,1,1,True,-0.0222,0.0254,,0.0,no_side
+test-id_nodir-0071_s1000,a photo of a suitcase on a living room rug,1000,,none,test,suitcase,?,1,1,True,-0.3404,0.3139,,0.0,no_side
+test-id_nodir-0072_s1000,a picture of a book in a paved plaza,1000,,none,test,book,?,1,1,True,0.2261,0.0974,,0.0,no_side
+test-id_nodir-0073_s1000,a photo of a chair on a dirt road,1000,,none,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0074_s1000,a photo of a giraffe in an empty parking lot,1000,,none,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0075_s1000,a picture of a cow on a wooden deck,1000,,none,test,cow,?,1,1,True,-0.0404,0.0646,,0.0,no_side
+test-id_nodir-0076_s1000,a photo of a surfboard on a sandy beach,1000,,none,test,surfboard,?,1,1,True,-0.0191,,,0.0,no_side
+test-id_nodir-0077_s1000,a backpack in a grassy field,1000,,none,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0078_s1000,a giraffe on a dining table,1000,,none,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0079_s1000,a picture of a parking meter in a paved plaza,1000,,none,test,parking meter,?,2,1,True,0.2234,-0.3351,,0.0,no_side
+test-id_nodir-0080_s1000,a photo of a suitcase on a wooden desk,1000,,none,test,suitcase,?,1,1,True,0.6087,,,0.0,no_side
+test-id_nodir-0081_s1000,a photo of a skateboard on a tiled floor,1000,,none,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0082_s1000,a photo of a surfboard on a tiled floor,1000,,none,test,surfboard,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0083_s1000,a picture of a potted plant on a wooden desk,1000,,none,test,potted plant,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0084_s1000,a bicycle on a dirt road,1000,,none,test,bicycle,?,1,0,False,,0.8567,,-1.0,no_shadow
+test-id_nodir-0085_s1000,a picture of a chair on a dirt road,1000,,none,test,chair,?,1,1,True,-0.3733,0.3649,,0.0,no_side
+test-id_nodir-0086_s1000,a photo of a skateboard in a grassy field,1000,,none,test,skateboard,?,1,1,True,-0.0651,,,0.0,no_side
+test-id_nodir-0087_s1000,a picture of a fire hydrant on a dining table,1000,,none,test,fire hydrant,?,2,0,False,,0.0762,,-1.0,no_shadow
+test-id_nodir-0088_s1000,a photo of a stop sign on a wooden desk,1000,,none,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-id_nodir-0089_s1000,a picture of a suitcase on a living room rug,1000,,none,test,suitcase,?,2,1,True,-0.2311,0.3193,,0.0,no_side
+test-id_nodir-0090_s1000,a photo of a bicycle on a dirt road,1000,,none,test,bicycle,?,2,1,True,-0.5961,0.5452,,0.0,no_side
+test-id_nodir-0091_s1000,a photo of a bowl on a dining table,1000,,none,test,bowl,?,1,1,True,0.0644,-0.0738,,0.0,no_side
+test-id_nodir-0092_s1000,an apple in a grassy field,1000,,none,test,apple,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0093_s1000,a cup on a tiled floor,1000,,none,test,cup,?,0,0,False,,0.0414,,-1.0,no_shadow
+test-id_nodir-0094_s1000,a picture of an apple in a grassy field,1000,,none,test,apple,?,1,0,False,,,,-1.0,no_shadow
+test-id_nodir-0095_s1000,a picture of a backpack on an office floor,1000,,none,test,backpack,?,1,1,True,-0.177,0.1612,,0.0,no_side
+test-new_object-0000_s1000,"a pair of scissors on a tiled floor, lit by the sun from the left",1000,left,light,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-new_object-0001_s1000,"a motorcycle on a dirt road, with a spotlight on the left",1000,left,light,test,motorcycle,?,1,1,True,-0.6759,0.6603,-0.6759,-0.6759,wrong
+test-new_object-0002_s1000,"a handbag on a living room rug under a spotlight, the shadow points to the left",1000,right,shadow,test,handbag,?,1,1,True,0.1882,-0.1874,-0.1882,-0.1882,wrong
+test-new_object-0003_s1000,"a clock on a dining table, light from the sun coming from the right",1000,right,light,test,clock,?,1,1,True,0.0114,-0.0102,-0.0114,-0.0114,no_side
+test-new_object-0004_s1000,"a handbag in a grassy field lit by a lamp, with its shadow on the left",1000,right,shadow,test,handbag,?,1,1,True,-0.0001,-0.037,0.0001,0.0001,no_side
+test-new_object-0005_s1000,"a zebra in an empty parking lot, light from the sun coming from the left",1000,left,light,test,zebra,?,1,1,True,-0.1358,0.1348,-0.1358,-0.1358,wrong
+test-new_object-0006_s1000,"a toilet on a living room rug under a spotlight, its shadow falls to the right",1000,left,shadow,test,toilet,?,2,1,True,0.0443,0.0523,0.0443,0.0443,no_side
+test-new_object-0007_s1000,"a traffic light on a wooden deck, with the sun on the right",1000,right,light,test,traffic light,?,1,1,True,-0.156,0.1682,0.156,0.156,correct
+test-new_object-0008_s1000,"a traffic light in a paved plaza, light from a lamp coming from the left",1000,left,light,test,traffic light,?,1,1,True,1.0818,-0.3465,1.0,1.0,correct
+test-new_object-0009_s1000,"a traffic light on a wooden deck under the sun, the shadow points to the right",1000,left,shadow,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-new_object-0010_s1000,"a toilet in an empty parking lot lit by a lamp, with its shadow on the left",1000,right,shadow,test,toilet,?,1,1,True,0.3866,-0.5068,-0.3866,-0.3866,wrong
+test-new_object-0011_s1000,"a handbag in a paved plaza under a lamp, its shadow falls to the right",1000,left,shadow,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0012_s1000,"a clock on a wooden deck lit by a lamp, with its shadow on the left",1000,right,shadow,test,clock,?,2,1,True,-0.0398,0.0531,0.0398,0.0398,no_side
+test-new_object-0013_s1000,"a vase on a dirt road under a lamp, its shadow falls to the left",1000,right,shadow,test,vase,?,1,1,True,0.2057,-0.0801,-0.2057,-0.2057,wrong
+test-new_object-0014_s1000,"a photo of a motorcycle on a dirt road lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,motorcycle,?,0,0,False,,-0.2844,,-1.0,no_shadow
+test-new_object-0015_s1000,"a pair of scissors on a living room rug, with the sun on the left",1000,left,light,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-new_object-0016_s1000,"a toilet on a city sidewalk, with a lamp on the right",1000,right,light,test,toilet,?,0,0,False,,0.4439,,-1.0,no_shadow
+test-new_object-0017_s1000,"a traffic light on a city sidewalk, light from a lamp coming from the left",1000,left,light,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0018_s1000,"a photo of a handbag on a tiled floor, the sun shining from the right",1000,right,light,test,handbag,?,1,1,True,0.2768,-0.2828,-0.2768,-0.2768,wrong
+test-new_object-0019_s1000,"a toilet on a wooden desk, lit by a spotlight from the right",1000,right,light,test,toilet,?,2,1,True,-0.169,0.2588,0.169,0.169,correct
+test-new_object-0020_s1000,"a photo of a dog in an empty parking lot, a spotlight shining from the right",1000,right,light,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0021_s1000,"a photo of a vase on a living room rug lit by a lamp, casting a shadow to the right",1000,left,shadow,test,vase,?,1,1,True,0.9817,0.4455,0.9817,0.9817,correct
+test-new_object-0022_s1000,"a photo of a dog on a tiled floor, a spotlight shining from the left",1000,left,light,test,dog,?,1,0,False,,-0.562,,-1.0,no_shadow
+test-new_object-0023_s1000,"a zebra in a paved plaza under the sun, its shadow falls to the left",1000,right,shadow,test,zebra,?,1,1,True,-0.2397,0.2397,0.2397,0.2397,correct
+test-new_object-0024_s1000,"a laptop on a sandy beach under a spotlight, the shadow points to the right",1000,left,shadow,test,laptop,?,1,1,True,0.4411,-0.4101,0.4411,0.4411,correct
+test-new_object-0025_s1000,"a handbag on a wooden desk, with a lamp on the right",1000,right,light,test,handbag,?,1,1,True,0.0914,-0.1387,-0.0914,-0.0914,no_side
+test-new_object-0026_s1000,"a clock in a grassy field under the sun, its shadow falls to the right",1000,left,shadow,test,clock,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0027_s1000,"a vase on a dirt road lit by a spotlight, with its shadow on the left",1000,right,shadow,test,vase,?,1,1,True,0.8053,-0.7357,-0.8053,-0.8053,wrong
+test-new_object-0028_s1000,"a pair of scissors on a dirt road under a spotlight, the shadow points to the right",1000,left,shadow,test,scissors,?,1,1,True,0.0942,-0.0914,0.0942,0.0942,no_side
+test-new_object-0029_s1000,"a laptop in a grassy field lit by a lamp, with its shadow on the left",1000,right,shadow,test,laptop,?,1,0,False,,0.4998,,-1.0,no_shadow
+test-new_object-0030_s1000,"a laptop on a wooden desk lit by the sun, with its shadow on the right",1000,left,shadow,test,laptop,?,1,1,True,0.2258,-0.1129,0.2258,0.2258,correct
+test-new_object-0031_s1000,"a handbag in a paved plaza under a spotlight, the shadow points to the right",1000,left,shadow,test,handbag,?,1,1,True,0.1594,-0.074,0.1594,0.1594,correct
+test-new_object-0032_s1000,"a pair of scissors on a dining table, light from a lamp coming from the right",1000,right,light,test,scissors,?,2,1,True,-0.0676,0.09,0.0676,0.0676,no_side
+test-new_object-0033_s1000,"a zebra on a sandy beach, with a spotlight on the right",1000,right,light,test,zebra,?,1,1,True,-0.2844,0.2786,0.2844,0.2844,correct
+test-new_object-0034_s1000,"a photo of a pair of scissors on an office floor, a lamp shining from the left",1000,left,light,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-new_object-0035_s1000,"a clock on a tiled floor lit by a lamp, with its shadow on the right",1000,left,shadow,test,clock,?,1,1,True,-0.1208,0.0593,-0.1208,-0.1208,wrong
+test-new_object-0036_s1000,"a photo of a dog on a wooden deck lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,dog,?,1,1,True,0.2225,,0.2225,0.2225,correct
+test-new_object-0037_s1000,"a laptop on a wooden desk under the sun, its shadow falls to the right",1000,left,shadow,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0038_s1000,"a clock on an office floor under the sun, its shadow falls to the left",1000,right,shadow,test,clock,?,1,1,True,0.2466,-0.2614,-0.2466,-0.2466,wrong
+test-new_object-0039_s1000,"a pair of scissors on a sandy beach, light from a lamp coming from the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0040_s1000,"a traffic light on a wooden deck under the sun, its shadow falls to the left",1000,right,shadow,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0041_s1000,"a photo of a zebra on a city sidewalk, a lamp shining from the right",1000,right,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0042_s1000,"a clock on an office floor, with a spotlight on the left",1000,left,light,test,clock,?,1,1,True,0.0023,0.0092,0.0023,0.0023,no_side
+test-new_object-0043_s1000,"a zebra on a dirt road, lit by a lamp from the right",1000,right,light,test,zebra,?,1,1,True,-0.5176,0.5377,0.5176,0.5176,correct
+test-new_object-0044_s1000,"a photo of a clock on a wooden desk, a lamp shining from the right",1000,right,light,test,clock,?,1,1,True,-0.1366,0.359,0.1366,0.1366,correct
+test-new_object-0045_s1000,"a zebra in a grassy field under a spotlight, the shadow points to the left",1000,right,shadow,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0046_s1000,"a photo of a dog in a paved plaza lit by the sun, casting a shadow to the left",1000,right,shadow,test,dog,?,1,1,True,0.0855,-0.0594,-0.0855,-0.0855,no_side
+test-new_object-0047_s1000,"a toilet on a living room rug lit by the sun, with its shadow on the left",1000,right,shadow,test,toilet,?,1,1,True,0.2983,-0.2927,-0.2983,-0.2983,wrong
+test-new_object-0048_s1000,"a photo of a pair of scissors on a dirt road lit by a spotlight, casting a shadow to the left",1000,right,shadow,test,scissors,?,1,1,True,-0.1143,0.0677,0.1143,0.1143,correct
+test-new_object-0049_s1000,"a zebra on a tiled floor under a spotlight, the shadow points to the right",1000,left,shadow,test,zebra,?,1,1,True,0.3633,0.2233,0.3633,0.3633,correct
+test-new_object-0050_s1000,"a clock on a living room rug, with a spotlight on the left",1000,left,light,test,clock,?,1,1,True,0.3613,-0.2905,0.3613,0.3613,correct
+test-new_object-0051_s1000,"a photo of a dog on a wooden deck, the sun shining from the right",1000,right,light,test,dog,?,1,1,True,-0.0707,0.0316,0.0707,0.0707,no_side
+test-new_object-0052_s1000,"a traffic light on a wooden deck, lit by a lamp from the right",1000,right,light,test,traffic light,?,1,1,True,-0.156,0.1682,0.156,0.156,correct
+test-new_object-0053_s1000,"a photo of a handbag on a living room rug lit by a lamp, casting a shadow to the left",1000,right,shadow,test,handbag,?,1,1,True,0.2905,,-0.2905,-0.2905,wrong
+test-new_object-0054_s1000,"a vase on a wooden desk under the sun, its shadow falls to the left",1000,right,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0055_s1000,"a traffic light on a sandy beach, light from the sun coming from the right",1000,right,light,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0056_s1000,"a pair of scissors on a sandy beach, with a lamp on the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0057_s1000,"a photo of a pair of scissors on a sandy beach, a spotlight shining from the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0058_s1000,"a photo of a dog on an office floor, a spotlight shining from the left",1000,left,light,test,dog,?,4,2,True,0.066,-0.0774,0.066,0.066,no_side
+test-new_object-0059_s1000,"a vase in an empty parking lot lit by the sun, with its shadow on the right",1000,left,shadow,test,vase,?,2,2,True,0.2627,-0.2391,0.2627,0.2627,correct
+test-new_object-0060_s1000,"a handbag on a tiled floor, light from the sun coming from the right",1000,right,light,test,handbag,?,1,1,True,0.2128,-0.1733,-0.2128,-0.2128,wrong
+test-new_object-0061_s1000,"a photo of a motorcycle on an office floor lit by a spotlight, casting a shadow to the left",1000,right,shadow,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0062_s1000,"a photo of a motorcycle on a city sidewalk lit by a lamp, casting a shadow to the right",1000,left,shadow,test,motorcycle,?,1,1,True,0.0428,-0.0129,0.0428,0.0428,no_side
+test-new_object-0063_s1000,"a vase on a tiled floor under a spotlight, its shadow falls to the left",1000,right,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0064_s1000,"a motorcycle on a sandy beach, lit by a lamp from the right",1000,right,light,test,motorcycle,?,1,1,True,-0.0644,0.0565,0.0644,0.0644,no_side
+test-new_object-0065_s1000,"a photo of a zebra on a dirt road, the sun shining from the left",1000,left,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0066_s1000,"a photo of a clock on a dining table, a spotlight shining from the left",1000,left,light,test,clock,?,1,1,True,0.046,-0.0018,0.046,0.046,no_side
+test-new_object-0067_s1000,"a motorcycle on a dining table, with the sun on the left",1000,left,light,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0068_s1000,"a traffic light on an office floor under a spotlight, the shadow points to the right",1000,left,shadow,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0069_s1000,"a photo of a clock in a paved plaza, a lamp shining from the left",1000,left,light,test,clock,?,1,0,False,,-0.1283,,-1.0,no_shadow
+test-new_object-0070_s1000,"a photo of a motorcycle on a sandy beach lit by a lamp, casting a shadow to the right",1000,left,shadow,test,motorcycle,?,1,1,True,0.1305,-0.114,0.1305,0.1305,correct
+test-new_object-0071_s1000,"a photo of a laptop on a dining table, a lamp shining from the left",1000,left,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0072_s1000,"a zebra on a living room rug, lit by a lamp from the left",1000,left,light,test,zebra,?,3,0,False,,0.2852,,-1.0,no_shadow
+test-new_object-0073_s1000,"a dog on a wooden desk, lit by a spotlight from the right",1000,right,light,test,dog,?,1,1,True,0.296,-0.3115,-0.296,-0.296,wrong
+test-new_object-0074_s1000,"a vase on an office floor, light from a spotlight coming from the right",1000,right,light,test,vase,?,1,1,True,0.1736,-0.0868,-0.1736,-0.1736,wrong
+test-new_object-0075_s1000,"a motorcycle in a paved plaza, lit by a lamp from the right",1000,right,light,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0076_s1000,"a photo of a vase in a paved plaza, the sun shining from the right",1000,right,light,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0077_s1000,"a photo of a laptop on a dirt road lit by the sun, casting a shadow to the left",1000,right,shadow,test,laptop,?,1,1,True,-0.0605,0.0685,0.0605,0.0605,no_side
+test-new_object-0078_s1000,"a vase on a dining table, light from a spotlight coming from the left",1000,left,light,test,vase,?,2,0,False,,,,-1.0,no_shadow
+test-new_object-0079_s1000,"a toilet in an empty parking lot under the sun, its shadow falls to the right",1000,left,shadow,test,toilet,?,1,1,True,0.2544,-0.2104,0.2544,0.2544,correct
+test-new_object-0080_s1000,"a clock on a wooden desk, light from the sun coming from the right",1000,right,light,test,clock,?,1,1,True,0.1164,0.1844,-0.1164,-0.1164,wrong
+test-new_object-0081_s1000,"a motorcycle on an office floor, with the sun on the right",1000,right,light,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0082_s1000,"a vase on a city sidewalk under a lamp, its shadow falls to the left",1000,right,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0083_s1000,"a traffic light on an office floor under a lamp, the shadow points to the right",1000,left,shadow,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0084_s1000,"a photo of a toilet on a sandy beach lit by a lamp, casting a shadow to the right",1000,left,shadow,test,toilet,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0085_s1000,"a vase on a city sidewalk under a lamp, the shadow points to the left",1000,right,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0086_s1000,"a zebra in an empty parking lot under a spotlight, its shadow falls to the left",1000,right,shadow,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0087_s1000,"a motorcycle in an empty parking lot lit by the sun, with its shadow on the right",1000,left,shadow,test,motorcycle,?,1,1,True,0.4472,-0.4517,0.4472,0.4472,correct
+test-new_object-0088_s1000,"a traffic light on a dirt road under a spotlight, the shadow points to the left",1000,right,shadow,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0089_s1000,"a photo of a vase in a grassy field lit by a lamp, casting a shadow to the right",1000,left,shadow,test,vase,?,1,1,True,0.6044,,0.6044,0.6044,correct
+test-new_object-0090_s1000,"a motorcycle on a wooden desk, light from a lamp coming from the left",1000,left,light,test,motorcycle,?,1,1,True,0.2579,0.0209,0.2579,0.2579,correct
+test-new_object-0091_s1000,"a zebra in a grassy field, light from a spotlight coming from the right",1000,right,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-new_object-0092_s1000,"a traffic light on a living room rug lit by a lamp, with its shadow on the right",1000,left,shadow,test,traffic light,?,1,1,True,-0.6634,0.619,-0.6634,-0.6634,wrong
+test-new_object-0093_s1000,"a laptop on an office floor, light from the sun coming from the left",1000,left,light,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-new_object-0094_s1000,"a toilet on a city sidewalk lit by a spotlight, with its shadow on the left",1000,right,shadow,test,toilet,?,1,1,True,0.1979,,-0.1979,-0.1979,wrong
+test-new_object-0095_s1000,"a toilet in a paved plaza, with a lamp on the left",1000,left,light,test,toilet,?,0,0,False,,0.3283,,-1.0,no_shadow
+test-new_scene-0000_s1000,"a photo of a bicycle on a kitchen counter lit by the sun, casting a shadow to the left",1000,right,shadow,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0001_s1000,"a bear on a snowy field, lit by the sun from the left",1000,left,light,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0002_s1000,"a stop sign on a kitchen counter lit by a lamp, with its shadow on the left",1000,right,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0003_s1000,"an umbrella on a snowy field, with a lamp on the right",1000,right,light,test,umbrella,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0004_s1000,"a photo of a cell phone on a snowy field lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,cell phone,?,1,1,True,0.3227,,0.3227,0.3227,correct
+test-new_scene-0005_s1000,"a backpack in a desert, lit by a lamp from the right",1000,right,light,test,backpack,?,1,1,True,0.0246,0.0903,-0.0246,-0.0246,no_side
+test-new_scene-0006_s1000,"a cat in a desert, lit by a lamp from the left",1000,left,light,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0007_s1000,"a photo of a cow on a snowy field lit by the sun, casting a shadow to the left",1000,right,shadow,test,cow,?,1,1,True,0.3476,0.2677,-0.3476,-0.3476,wrong
+test-new_scene-0008_s1000,"a bench on a kitchen counter lit by the sun, with its shadow on the right",1000,left,shadow,test,bench,?,0,0,False,,0.3453,,-1.0,no_shadow
+test-new_scene-0009_s1000,"a bear on a snowy field, lit by the sun from the right",1000,right,light,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0010_s1000,"a photo of a fire hydrant in a desert lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,fire hydrant,?,1,1,True,0.1201,-0.0866,0.1201,0.1201,correct
+test-new_scene-0011_s1000,"a stop sign in a desert, with the sun on the right",1000,right,light,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0012_s1000,"a photo of a sheep on a kitchen counter, a spotlight shining from the right",1000,right,light,test,sheep,?,0,0,False,,0.2179,,-1.0,no_shadow
+test-new_scene-0013_s1000,"a potted plant on a bedroom carpet, lit by a spotlight from the right",1000,right,light,test,potted plant,?,1,0,False,,0.1154,,-1.0,no_shadow
+test-new_scene-0014_s1000,"a book in a desert, light from a spotlight coming from the left",1000,left,light,test,book,?,2,2,True,0.0921,-0.0899,0.0921,0.0921,no_side
+test-new_scene-0015_s1000,"a horse on a snowy field under a spotlight, the shadow points to the left",1000,right,shadow,test,horse,?,1,1,True,0.5756,-0.5709,-0.5756,-0.5756,wrong
+test-new_scene-0016_s1000,"a photo of a sheep on a snowy field lit by the sun, casting a shadow to the left",1000,right,shadow,test,sheep,?,1,1,True,0.464,,-0.464,-0.464,wrong
+test-new_scene-0017_s1000,"a cow in a desert, with a lamp on the left",1000,left,light,test,cow,?,1,1,True,-0.0362,0.0337,-0.0362,-0.0362,no_side
+test-new_scene-0018_s1000,"a bottle on a bedroom carpet lit by a lamp, with its shadow on the right",1000,left,shadow,test,bottle,?,1,1,True,-0.0043,,-0.0043,-0.0043,no_side
+test-new_scene-0019_s1000,"a teddy bear in a desert lit by a lamp, with its shadow on the right",1000,left,shadow,test,teddy bear,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0020_s1000,"a cell phone on a bedroom carpet, lit by a lamp from the right",1000,right,light,test,cell phone,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0021_s1000,"a car on a bedroom carpet, light from a lamp coming from the left",1000,left,light,test,car,?,1,1,True,0.1375,-0.0329,0.1375,0.1375,correct
+test-new_scene-0022_s1000,"a book on a snowy field, with the sun on the left",1000,left,light,test,book,?,1,1,True,0.0302,,0.0302,0.0302,no_side
+test-new_scene-0023_s1000,"a sports ball on a kitchen counter, light from a spotlight coming from the right",1000,right,light,test,sports ball,?,2,1,True,0.0087,,-0.0087,-0.0087,no_side
+test-new_scene-0024_s1000,"a suitcase in a desert under a spotlight, the shadow points to the right",1000,left,shadow,test,suitcase,?,1,1,True,0.103,-0.1733,0.103,0.103,correct
+test-new_scene-0025_s1000,"a cell phone in a desert, with the sun on the left",1000,left,light,test,cell phone,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0026_s1000,"a giraffe on a bedroom carpet, lit by a lamp from the left",1000,left,light,test,giraffe,?,3,0,False,,0.075,,-1.0,no_shadow
+test-new_scene-0027_s1000,"a car on a bedroom carpet, lit by a spotlight from the left",1000,left,light,test,car,?,1,1,True,0.1375,-0.0329,0.1375,0.1375,correct
+test-new_scene-0028_s1000,"a truck in a desert under the sun, its shadow falls to the left",1000,right,shadow,test,truck,?,1,1,True,-0.3347,-0.031,0.3347,0.3347,correct
+test-new_scene-0029_s1000,"a chair in a desert under a spotlight, its shadow falls to the right",1000,left,shadow,test,chair,?,1,1,True,-0.0586,0.1002,-0.0586,-0.0586,no_side
+test-new_scene-0030_s1000,"a horse on a bedroom carpet under a lamp, its shadow falls to the right",1000,left,shadow,test,horse,?,1,1,True,0.1972,-0.1978,0.1972,0.1972,correct
+test-new_scene-0031_s1000,"a chair on a snowy field, light from a spotlight coming from the left",1000,left,light,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0032_s1000,"a fire hydrant on a bedroom carpet under a lamp, the shadow points to the right",1000,left,shadow,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0033_s1000,"a suitcase on a bedroom carpet, lit by a spotlight from the left",1000,left,light,test,suitcase,?,1,1,True,0.1994,-0.2359,0.1994,0.1994,correct
+test-new_scene-0034_s1000,"a teddy bear on a snowy field, with a spotlight on the left",1000,left,light,test,teddy bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0035_s1000,"a backpack in a desert under a lamp, the shadow points to the left",1000,right,shadow,test,backpack,?,1,1,True,-0.229,0.2288,0.229,0.229,correct
+test-new_scene-0036_s1000,"a photo of an elephant in a desert, the sun shining from the left",1000,left,light,test,elephant,?,1,1,True,0.3694,-0.3672,0.3694,0.3694,correct
+test-new_scene-0037_s1000,"a bicycle in a desert, with a spotlight on the left",1000,left,light,test,bicycle,?,1,1,True,-0.2226,0.2115,-0.2226,-0.2226,wrong
+test-new_scene-0038_s1000,"an apple on a kitchen counter, lit by a lamp from the right",1000,right,light,test,apple,?,1,1,True,0.0764,-0.2033,-0.0764,-0.0764,no_side
+test-new_scene-0039_s1000,"a stop sign on a bedroom carpet under a lamp, the shadow points to the left",1000,right,shadow,test,stop sign,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0040_s1000,"a bicycle on a snowy field under a spotlight, its shadow falls to the right",1000,left,shadow,test,bicycle,?,1,1,True,-0.1268,0.0209,-0.1268,-0.1268,wrong
+test-new_scene-0041_s1000,"a horse on a bedroom carpet under the sun, its shadow falls to the right",1000,left,shadow,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0042_s1000,"a skateboard on a snowy field, lit by the sun from the left",1000,left,light,test,skateboard,?,1,1,True,-0.3301,,-0.3301,-0.3301,wrong
+test-new_scene-0043_s1000,"a photo of a cup on a kitchen counter lit by a lamp, casting a shadow to the left",1000,right,shadow,test,cup,?,1,1,True,-0.1124,0.1106,0.1124,0.1124,correct
+test-new_scene-0044_s1000,"a photo of an elephant on a kitchen counter lit by a lamp, casting a shadow to the right",1000,left,shadow,test,elephant,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0045_s1000,"a car on a kitchen counter, with the sun on the right",1000,right,light,test,car,?,1,1,True,-0.0538,0.0592,0.0538,0.0538,no_side
+test-new_scene-0046_s1000,"a bottle on a snowy field lit by the sun, with its shadow on the left",1000,right,shadow,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0047_s1000,"a photo of a potted plant on a kitchen counter lit by a lamp, casting a shadow to the right",1000,left,shadow,test,potted plant,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0048_s1000,"an apple in a desert, light from a spotlight coming from the right",1000,right,light,test,apple,?,1,1,True,-0.5139,0.5169,0.5139,0.5139,correct
+test-new_scene-0049_s1000,"a photo of a backpack on a kitchen counter, a spotlight shining from the right",1000,right,light,test,backpack,?,3,0,False,,-0.4179,,-1.0,no_shadow
+test-new_scene-0050_s1000,"a parking meter on a kitchen counter, with a lamp on the right",1000,right,light,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0051_s1000,"a photo of a sports ball in a desert lit by a lamp, casting a shadow to the left",1000,right,shadow,test,sports ball,?,1,1,True,0.6959,-0.7143,-0.6959,-0.6959,wrong
+test-new_scene-0052_s1000,"a suitcase on a snowy field, with a spotlight on the right",1000,right,light,test,suitcase,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0053_s1000,"a horse on a snowy field lit by a spotlight, with its shadow on the left",1000,right,shadow,test,horse,?,1,1,True,1.5092,-0.8088,-1.0,-1.0,wrong
+test-new_scene-0054_s1000,"a skateboard on a bedroom carpet under the sun, its shadow falls to the right",1000,left,shadow,test,skateboard,?,1,1,True,-0.2003,0.1706,-0.2003,-0.2003,wrong
+test-new_scene-0055_s1000,"a photo of a cat on a snowy field lit by a spotlight, casting a shadow to the left",1000,right,shadow,test,cat,?,1,0,False,,0.5409,,-1.0,no_shadow
+test-new_scene-0056_s1000,"a photo of a chair on a bedroom carpet, a lamp shining from the right",1000,right,light,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0057_s1000,"a bench on a kitchen counter, light from the sun coming from the right",1000,right,light,test,bench,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0058_s1000,"a photo of a sheep on a snowy field lit by a lamp, casting a shadow to the left",1000,right,shadow,test,sheep,?,1,1,True,0.5599,0.6451,-0.5599,-0.5599,wrong
+test-new_scene-0059_s1000,"a photo of a skateboard on a snowy field lit by a spotlight, casting a shadow to the right",1000,left,shadow,test,skateboard,?,1,1,True,-0.0304,-0.0528,-0.0304,-0.0304,no_side
+test-new_scene-0060_s1000,"a photo of an elephant on a bedroom carpet lit by a lamp, casting a shadow to the right",1000,left,shadow,test,elephant,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0061_s1000,"a fire hydrant in a desert, light from the sun coming from the left",1000,left,light,test,fire hydrant,?,1,1,True,-1.1192,1.1447,-1.0,-1.0,wrong
+test-new_scene-0062_s1000,"a cell phone on a bedroom carpet lit by a lamp, with its shadow on the left",1000,right,shadow,test,cell phone,?,2,1,True,-0.1565,,0.1565,0.1565,correct
+test-new_scene-0063_s1000,"a surfboard on a snowy field under the sun, the shadow points to the right",1000,left,shadow,test,surfboard,?,1,1,True,0.0319,-0.0333,0.0319,0.0319,no_side
+test-new_scene-0064_s1000,"a photo of a suitcase in a desert, a lamp shining from the right",1000,right,light,test,suitcase,?,1,1,True,-0.5665,0.5638,0.5665,0.5665,correct
+test-new_scene-0065_s1000,"a truck on a bedroom carpet under the sun, the shadow points to the left",1000,right,shadow,test,truck,?,1,1,True,0.0809,-0.0715,-0.0809,-0.0809,no_side
+test-new_scene-0066_s1000,"a bicycle on a snowy field under the sun, its shadow falls to the left",1000,right,shadow,test,bicycle,?,1,1,True,0.2069,-0.267,-0.2069,-0.2069,wrong
+test-new_scene-0067_s1000,"an apple on a kitchen counter under a lamp, the shadow points to the left",1000,right,shadow,test,apple,?,2,1,True,-0.0972,0.0284,0.0972,0.0972,no_side
+test-new_scene-0068_s1000,"a giraffe on a bedroom carpet, light from the sun coming from the right",1000,right,light,test,giraffe,?,2,1,True,-0.5437,0.4095,0.5437,0.5437,correct
+test-new_scene-0069_s1000,"a sheep on a snowy field under a spotlight, its shadow falls to the left",1000,right,shadow,test,sheep,?,1,1,True,0.023,-0.0274,-0.023,-0.023,no_side
+test-new_scene-0070_s1000,"a cup on a kitchen counter under the sun, the shadow points to the right",1000,left,shadow,test,cup,?,1,1,True,0.281,-0.2334,0.281,0.281,correct
+test-new_scene-0071_s1000,"an apple on a snowy field under a spotlight, its shadow falls to the right",1000,left,shadow,test,apple,?,1,1,True,-0.2318,0.0407,-0.2318,-0.2318,wrong
+test-new_scene-0072_s1000,"a photo of an umbrella on a kitchen counter lit by a lamp, casting a shadow to the left",1000,right,shadow,test,umbrella,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0073_s1000,"a bench on a snowy field, with a spotlight on the right",1000,right,light,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0074_s1000,"a bowl on a kitchen counter, with a lamp on the right",1000,right,light,test,bowl,?,3,2,True,-0.1124,0.1928,0.1124,0.1124,correct
+test-new_scene-0075_s1000,"a photo of a bear on a snowy field, a lamp shining from the left",1000,left,light,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0076_s1000,"a book in a desert, lit by a lamp from the left",1000,left,light,test,book,?,2,2,True,0.0921,-0.0899,0.0921,0.0921,no_side
+test-new_scene-0077_s1000,"a photo of a bowl on a kitchen counter, the sun shining from the left",1000,left,light,test,bowl,?,1,1,True,0.0708,-0.042,0.0708,0.0708,no_side
+test-new_scene-0078_s1000,"a photo of a book on a snowy field, a spotlight shining from the right",1000,right,light,test,book,?,1,0,False,,0.1532,,-1.0,no_shadow
+test-new_scene-0079_s1000,"a truck on a bedroom carpet, light from a spotlight coming from the left",1000,left,light,test,truck,?,1,1,True,0.3528,-0.3261,0.3528,0.3528,correct
+test-new_scene-0080_s1000,"a photo of a bus in a desert, a lamp shining from the left",1000,left,light,test,bus,?,0,0,False,,0.6209,,-1.0,no_shadow
+test-new_scene-0081_s1000,"an umbrella in a desert lit by the sun, with its shadow on the left",1000,right,shadow,test,umbrella,?,1,1,True,-0.0436,0.0109,0.0436,0.0436,no_side
+test-new_scene-0082_s1000,"a parking meter in a desert under a spotlight, its shadow falls to the right",1000,left,shadow,test,parking meter,?,1,1,True,-1.3692,1.0402,-1.0,-1.0,wrong
+test-new_scene-0083_s1000,"a bottle in a desert, light from the sun coming from the left",1000,left,light,test,bottle,?,1,1,True,-1.0882,1.1109,-1.0,-1.0,wrong
+test-new_scene-0084_s1000,"a truck on a kitchen counter under a lamp, the shadow points to the right",1000,left,shadow,test,truck,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0085_s1000,"a giraffe on a snowy field lit by a lamp, with its shadow on the left",1000,right,shadow,test,giraffe,?,1,0,False,,0.3096,,-1.0,no_shadow
+test-new_scene-0086_s1000,"a photo of a bus in a desert, the sun shining from the left",1000,left,light,test,bus,?,0,0,False,,0.6209,,-1.0,no_shadow
+test-new_scene-0087_s1000,"a cup on a kitchen counter lit by the sun, with its shadow on the right",1000,left,shadow,test,cup,?,1,1,True,0.2747,-0.2698,0.2747,0.2747,correct
+test-new_scene-0088_s1000,"a photo of a bowl on a bedroom carpet lit by the sun, casting a shadow to the left",1000,right,shadow,test,bowl,?,1,1,True,-0.0679,0.1591,0.0679,0.0679,no_side
+test-new_scene-0089_s1000,"a sports ball on a bedroom carpet, lit by the sun from the right",1000,right,light,test,sports ball,?,2,1,True,0.3105,-0.2611,-0.3105,-0.3105,wrong
+test-new_scene-0090_s1000,"a fire hydrant on a snowy field under a spotlight, its shadow falls to the left",1000,right,shadow,test,fire hydrant,?,1,1,True,0.563,-0.5351,-0.563,-0.563,wrong
+test-new_scene-0091_s1000,"a cat in a desert, lit by a lamp from the right",1000,right,light,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-new_scene-0092_s1000,"a skateboard on a kitchen counter under a spotlight, its shadow falls to the right",1000,left,shadow,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0093_s1000,"a giraffe on a kitchen counter, with a spotlight on the right",1000,right,light,test,giraffe,?,1,0,False,,,,-1.0,no_shadow
+test-new_scene-0094_s1000,"a cow on a bedroom carpet under the sun, its shadow falls to the right",1000,left,shadow,test,cow,?,2,2,True,0.6712,-0.5151,0.6712,0.6712,correct
+test-new_scene-0095_s1000,"a potted plant on a snowy field, with a spotlight on the left",1000,left,light,test,potted plant,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0000_s1000,"a cell phone on a wooden deck, lit by a flashlight from the left",1000,left,light,test,cell phone,?,1,1,True,-0.1486,0.1607,-0.1486,-0.1486,wrong
+test-new_source-0001_s1000,"a stop sign in a grassy field under a lantern, its shadow falls to the right",1000,left,shadow,test,stop sign,?,0,0,False,,0.146,,-1.0,no_shadow
+test-new_source-0002_s1000,"a bear on a dirt road, light from a flashlight coming from the right",1000,right,light,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0003_s1000,"a photo of a chair in a paved plaza lit by a lantern, casting a shadow to the right",1000,left,shadow,test,chair,?,1,0,False,,-0.2738,,-1.0,no_shadow
+test-new_source-0004_s1000,"a photo of a bowl on a sandy beach lit by a lantern, casting a shadow to the left",1000,right,shadow,test,bowl,?,1,1,True,0.0024,0.1484,-0.0024,-0.0024,no_side
+test-new_source-0005_s1000,"a photo of a teddy bear on a dirt road, a lantern shining from the right",1000,right,light,test,teddy bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0006_s1000,"a fire hydrant on a sandy beach lit by a lantern, with its shadow on the left",1000,right,shadow,test,fire hydrant,?,1,1,True,0.0817,0.1112,-0.0817,-0.0817,no_side
+test-new_source-0007_s1000,"a photo of a cup on a wooden desk lit by a lantern, casting a shadow to the right",1000,left,shadow,test,cup,?,1,1,True,-0.6065,0.123,-0.6065,-0.6065,wrong
+test-new_source-0008_s1000,"an elephant on a city sidewalk under a flashlight, its shadow falls to the right",1000,left,shadow,test,elephant,?,1,1,True,0.302,-0.3027,0.302,0.302,correct
+test-new_source-0009_s1000,"a photo of a truck in an empty parking lot lit by a lantern, casting a shadow to the right",1000,left,shadow,test,truck,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0010_s1000,"a cow on an office floor, light from a flashlight coming from the left",1000,left,light,test,cow,?,1,1,True,-0.065,0.0846,-0.065,-0.065,no_side
+test-new_source-0011_s1000,"a fire hydrant on a sandy beach, with a flashlight on the left",1000,left,light,test,fire hydrant,?,1,1,True,-0.9341,0.3409,-0.9341,-0.9341,wrong
+test-new_source-0012_s1000,"a bicycle on a wooden desk, lit by a flashlight from the right",1000,right,light,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0013_s1000,"a horse in an empty parking lot, light from a lantern coming from the left",1000,left,light,test,horse,?,1,1,True,-1.134,1.1851,-1.0,-1.0,wrong
+test-new_source-0014_s1000,"a cat in an empty parking lot lit by a flashlight, with its shadow on the left",1000,right,shadow,test,cat,?,1,1,True,0.3677,-0.3677,-0.3677,-0.3677,wrong
+test-new_source-0015_s1000,"a photo of a suitcase in a grassy field, a lantern shining from the left",1000,left,light,test,suitcase,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0016_s1000,"a suitcase in a paved plaza, with a flashlight on the right",1000,right,light,test,suitcase,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0017_s1000,"a photo of a bear in an empty parking lot, a flashlight shining from the right",1000,right,light,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0018_s1000,"an apple on a wooden deck, with a flashlight on the left",1000,left,light,test,apple,?,1,1,True,-0.0821,0.1375,-0.0821,-0.0821,no_side
+test-new_source-0019_s1000,"a photo of a bear on a city sidewalk lit by a flashlight, casting a shadow to the left",1000,right,shadow,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0020_s1000,"a cell phone on a wooden deck, with a flashlight on the right",1000,right,light,test,cell phone,?,1,1,True,-0.1778,0.1871,0.1778,0.1778,correct
+test-new_source-0021_s1000,"a bottle on an office floor lit by a flashlight, with its shadow on the right",1000,left,shadow,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0022_s1000,"a stop sign in an empty parking lot, with a lantern on the left",1000,left,light,test,stop sign,?,2,0,False,,,,-1.0,no_shadow
+test-new_source-0023_s1000,"a cow on a sandy beach, with a lantern on the left",1000,left,light,test,cow,?,1,1,True,-0.0623,0.0742,-0.0623,-0.0623,no_side
+test-new_source-0024_s1000,"a suitcase on a dirt road, with a flashlight on the left",1000,left,light,test,suitcase,?,1,1,True,-0.5355,0.5278,-0.5355,-0.5355,wrong
+test-new_source-0025_s1000,"a cat on a city sidewalk under a lantern, its shadow falls to the left",1000,right,shadow,test,cat,?,1,1,True,0.4578,-0.4383,-0.4578,-0.4578,wrong
+test-new_source-0026_s1000,"a truck on a wooden deck, lit by a flashlight from the left",1000,left,light,test,truck,?,1,1,True,0.2232,-0.2391,0.2232,0.2232,correct
+test-new_source-0027_s1000,"a teddy bear on a living room rug, lit by a flashlight from the left",1000,left,light,test,teddy bear,?,1,1,True,0.4948,-0.4957,0.4948,0.4948,correct
+test-new_source-0028_s1000,"a backpack on a wooden deck, with a lantern on the right",1000,right,light,test,backpack,?,1,1,True,0.4147,-0.5995,-0.4147,-0.4147,wrong
+test-new_source-0029_s1000,"a photo of an elephant on a dining table lit by a lantern, casting a shadow to the left",1000,right,shadow,test,elephant,?,1,1,True,0.1145,,-0.1145,-0.1145,wrong
+test-new_source-0030_s1000,"a skateboard on a wooden deck, light from a flashlight coming from the right",1000,right,light,test,skateboard,?,1,1,True,-0.1199,,0.1199,0.1199,correct
+test-new_source-0031_s1000,"a chair in an empty parking lot, light from a flashlight coming from the left",1000,left,light,test,chair,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0032_s1000,"a book on an office floor, light from a lantern coming from the right",1000,right,light,test,book,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0033_s1000,"a cell phone in a grassy field under a lantern, the shadow points to the right",1000,left,shadow,test,cell phone,?,1,1,True,-0.0828,0.1127,-0.0828,-0.0828,no_side
+test-new_source-0034_s1000,"a book on an office floor, lit by a lantern from the right",1000,right,light,test,book,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0035_s1000,"a stop sign on a living room rug under a lantern, its shadow falls to the left",1000,right,shadow,test,stop sign,?,1,1,True,-0.1025,-0.0395,0.1025,0.1025,correct
+test-new_source-0036_s1000,"a photo of a cup in a paved plaza, a lantern shining from the left",1000,left,light,test,cup,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0037_s1000,"an umbrella on an office floor under a flashlight, its shadow falls to the left",1000,right,shadow,test,umbrella,?,2,1,True,-0.1935,,0.1935,0.1935,correct
+test-new_source-0038_s1000,"a teddy bear on a living room rug, light from a flashlight coming from the left",1000,left,light,test,teddy bear,?,1,1,True,0.4948,-0.4957,0.4948,0.4948,correct
+test-new_source-0039_s1000,"a photo of a bench on a dining table lit by a flashlight, casting a shadow to the left",1000,right,shadow,test,bench,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0040_s1000,"a photo of a bowl on a dirt road, a flashlight shining from the right",1000,right,light,test,bowl,?,1,1,True,0.0083,-0.0101,-0.0083,-0.0083,no_side
+test-new_source-0041_s1000,"a photo of a cup on a living room rug, a lantern shining from the right",1000,right,light,test,cup,?,1,1,True,0.2524,-0.1201,-0.2524,-0.2524,wrong
+test-new_source-0042_s1000,"a giraffe on a tiled floor under a lantern, its shadow falls to the right",1000,left,shadow,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0043_s1000,"a sports ball on a city sidewalk under a flashlight, the shadow points to the left",1000,right,shadow,test,sports ball,?,1,1,True,0.2335,-0.0269,-0.2335,-0.2335,wrong
+test-new_source-0044_s1000,"a bench on a tiled floor, lit by a lantern from the right",1000,right,light,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0045_s1000,"a car in a grassy field, with a flashlight on the left",1000,left,light,test,car,?,1,1,True,-0.3967,0.3603,-0.3967,-0.3967,wrong
+test-new_source-0046_s1000,"an umbrella on a wooden deck, lit by a flashlight from the left",1000,left,light,test,umbrella,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0047_s1000,"a photo of a cell phone on a sandy beach, a lantern shining from the left",1000,left,light,test,cell phone,?,1,1,True,-0.1094,,-0.1094,-0.1094,wrong
+test-new_source-0048_s1000,"a book on a living room rug, light from a flashlight coming from the right",1000,right,light,test,book,?,1,1,True,-0.1495,,0.1495,0.1495,correct
+test-new_source-0049_s1000,"a cat on a wooden desk, light from a lantern coming from the right",1000,right,light,test,cat,?,1,1,True,0.2218,-0.2433,-0.2218,-0.2218,wrong
+test-new_source-0050_s1000,"a skateboard on a sandy beach, with a lantern on the right",1000,right,light,test,skateboard,?,2,1,True,-0.3038,0.2775,0.3038,0.3038,correct
+test-new_source-0051_s1000,"a bottle on a wooden desk under a flashlight, its shadow falls to the right",1000,left,shadow,test,bottle,?,1,1,True,0.0221,-0.0127,0.0221,0.0221,no_side
+test-new_source-0052_s1000,"a bicycle on an office floor lit by a lantern, with its shadow on the right",1000,left,shadow,test,bicycle,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0053_s1000,"a chair on a tiled floor under a flashlight, its shadow falls to the right",1000,left,shadow,test,chair,?,2,0,False,,0.23,,-1.0,no_shadow
+test-new_source-0054_s1000,"a photo of a parking meter on a dirt road lit by a lantern, casting a shadow to the right",1000,left,shadow,test,parking meter,?,0,0,False,,-0.0656,,-1.0,no_shadow
+test-new_source-0055_s1000,"a potted plant on a dirt road, light from a flashlight coming from the right",1000,right,light,test,potted plant,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0056_s1000,"a parking meter on a wooden desk lit by a flashlight, with its shadow on the right",1000,left,shadow,test,parking meter,?,1,0,False,,,,-1.0,no_shadow
+test-new_source-0057_s1000,"a car on a tiled floor under a lantern, the shadow points to the left",1000,right,shadow,test,car,?,1,1,True,0.0692,-0.1254,-0.0692,-0.0692,no_side
+test-new_source-0058_s1000,"a surfboard in an empty parking lot under a lantern, its shadow falls to the right",1000,left,shadow,test,surfboard,?,1,1,True,-0.0062,,-0.0062,-0.0062,no_side
+test-new_source-0059_s1000,"a horse on a wooden deck, lit by a flashlight from the right",1000,right,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0060_s1000,"a giraffe on a wooden desk under a flashlight, its shadow falls to the left",1000,right,shadow,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0061_s1000,"an umbrella on a tiled floor under a flashlight, the shadow points to the left",1000,right,shadow,test,umbrella,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0062_s1000,"a book on a dirt road under a flashlight, its shadow falls to the left",1000,right,shadow,test,book,?,2,1,True,0.2198,-0.2089,-0.2198,-0.2198,wrong
+test-new_source-0063_s1000,"an apple on a living room rug, light from a lantern coming from the right",1000,right,light,test,apple,?,1,1,True,0.0477,0.0037,-0.0477,-0.0477,no_side
+test-new_source-0064_s1000,"a bottle in an empty parking lot lit by a flashlight, with its shadow on the left",1000,right,shadow,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0065_s1000,"a parking meter on a dining table lit by a lantern, with its shadow on the right",1000,left,shadow,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0066_s1000,"a photo of a bear in an empty parking lot lit by a flashlight, casting a shadow to the left",1000,right,shadow,test,bear,?,1,1,True,1.0972,-0.9815,-1.0,-1.0,wrong
+test-new_source-0067_s1000,"an apple on a living room rug under a flashlight, the shadow points to the right",1000,left,shadow,test,apple,?,1,1,True,0.1825,-0.0977,0.1825,0.1825,correct
+test-new_source-0068_s1000,"a sports ball on a tiled floor, with a lantern on the right",1000,right,light,test,sports ball,?,1,1,True,-0.0634,-0.12,0.0634,0.0634,no_side
+test-new_source-0069_s1000,"a backpack on a wooden deck, lit by a lantern from the left",1000,left,light,test,backpack,?,1,1,True,0.4944,-0.5983,0.4944,0.4944,correct
+test-new_source-0070_s1000,"a photo of a bench on a dirt road, a flashlight shining from the left",1000,left,light,test,bench,?,1,1,True,0.1315,-0.1534,0.1315,0.1315,correct
+test-new_source-0071_s1000,"a photo of a potted plant in a paved plaza lit by a flashlight, casting a shadow to the left",1000,right,shadow,test,potted plant,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0072_s1000,"a photo of a cat on a wooden desk, a lantern shining from the right",1000,right,light,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0073_s1000,"a bowl in a grassy field lit by a flashlight, with its shadow on the left",1000,right,shadow,test,bowl,?,1,1,True,0.1306,,-0.1306,-0.1306,wrong
+test-new_source-0074_s1000,"a fire hydrant in an empty parking lot under a lantern, its shadow falls to the right",1000,left,shadow,test,fire hydrant,?,1,0,False,,0.1491,,-1.0,no_shadow
+test-new_source-0075_s1000,"a fire hydrant on a dirt road, with a flashlight on the left",1000,left,light,test,fire hydrant,?,1,1,True,-0.6509,0.6475,-0.6509,-0.6509,wrong
+test-new_source-0076_s1000,"an elephant in a paved plaza under a lantern, its shadow falls to the left",1000,right,shadow,test,elephant,?,2,1,True,0.0284,-0.035,-0.0284,-0.0284,no_side
+test-new_source-0077_s1000,"a suitcase on a dirt road under a flashlight, the shadow points to the left",1000,right,shadow,test,suitcase,?,1,1,True,0.6455,-0.637,-0.6455,-0.6455,wrong
+test-new_source-0078_s1000,"a cup on a living room rug, light from a lantern coming from the left",1000,left,light,test,cup,?,1,1,True,0.1037,-0.0996,0.1037,0.1037,correct
+test-new_source-0079_s1000,"a sports ball in a grassy field, with a flashlight on the right",1000,right,light,test,sports ball,?,0,0,False,,0.4285,,-1.0,no_shadow
+test-new_source-0080_s1000,"a bicycle on a dining table lit by a flashlight, with its shadow on the left",1000,right,shadow,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0081_s1000,"a sheep on a dining table, lit by a lantern from the right",1000,right,light,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0082_s1000,"a cow on a city sidewalk under a flashlight, the shadow points to the right",1000,left,shadow,test,cow,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0083_s1000,"a cow in an empty parking lot under a flashlight, the shadow points to the right",1000,left,shadow,test,cow,?,1,1,True,1.1221,-1.0918,1.0,1.0,correct
+test-new_source-0084_s1000,"an elephant on a living room rug under a flashlight, the shadow points to the right",1000,left,shadow,test,elephant,?,1,1,True,0.4586,-0.5943,0.4586,0.4586,correct
+test-new_source-0085_s1000,"a bus on a dining table lit by a flashlight, with its shadow on the left",1000,right,shadow,test,bus,?,1,1,True,0.2653,-0.2664,-0.2653,-0.2653,wrong
+test-new_source-0086_s1000,"a photo of a skateboard in a paved plaza lit by a flashlight, casting a shadow to the left",1000,right,shadow,test,skateboard,?,1,0,False,,-0.0382,,-1.0,no_shadow
+test-new_source-0087_s1000,"a backpack on a dining table under a lantern, the shadow points to the right",1000,left,shadow,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0088_s1000,"a surfboard in an empty parking lot under a lantern, the shadow points to the right",1000,left,shadow,test,surfboard,?,1,1,True,-0.0062,,-0.0062,-0.0062,no_side
+test-new_source-0089_s1000,"a photo of a bench in an empty parking lot, a flashlight shining from the left",1000,left,light,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-new_source-0090_s1000,"a bus on a city sidewalk, light from a flashlight coming from the right",1000,right,light,test,bus,?,1,1,True,-0.0552,0.0901,0.0552,0.0552,no_side
+test-new_source-0091_s1000,"a car on a wooden desk lit by a flashlight, with its shadow on the right",1000,left,shadow,test,car,?,1,1,True,0.074,-0.0555,0.074,0.074,no_side
+test-new_source-0092_s1000,"a bicycle on a living room rug lit by a lantern, with its shadow on the left",1000,right,shadow,test,bicycle,?,3,0,False,,,,-1.0,no_shadow
+test-new_source-0093_s1000,"a truck on a dining table, lit by a flashlight from the left",1000,left,light,test,truck,?,1,1,True,-0.0695,0.0364,-0.0695,-0.0695,no_side
+test-new_source-0094_s1000,"a photo of a bus on a city sidewalk, a lantern shining from the left",1000,left,light,test,bus,?,1,1,True,-0.0451,0.2409,-0.0451,-0.0451,no_side
+test-new_source-0095_s1000,"a giraffe in a paved plaza under a lantern, its shadow falls to the right",1000,left,shadow,test,giraffe,?,1,1,True,0.3341,-0.288,0.3341,0.3341,correct
+test-new_wording-0000_s1000,"a bottle in a grassy field lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0001_s1000,"a skateboard on a living room rug lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,skateboard,?,1,1,True,0.1208,,-0.1208,-0.1208,wrong
+test-new_wording-0002_s1000,"a sports ball on a tiled floor lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,sports ball,?,1,1,True,-0.0029,0.0199,0.0029,0.0029,no_side
+test-new_wording-0003_s1000,"a horse on a wooden desk, the sun low on the left",1000,left,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0004_s1000,"a bus on a wooden deck, a spotlight low on the right",1000,right,light,test,bus,?,1,1,True,-0.0004,0.0486,0.0004,0.0004,no_side
+test-new_wording-0005_s1000,"a bear on a tiled floor lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0006_s1000,"an umbrella on a wooden desk lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,umbrella,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0007_s1000,"an elephant on a wooden desk lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,elephant,?,1,0,False,,0.0243,,-1.0,no_shadow
+test-new_wording-0008_s1000,"a sports ball in a paved plaza, a lamp low on the right",1000,right,light,test,sports ball,?,1,1,True,-0.468,0.467,0.468,0.468,correct
+test-new_wording-0009_s1000,"a backpack on a tiled floor, a lamp low on the left",1000,left,light,test,backpack,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0010_s1000,"a bench on a dirt road, the sun low on the right",1000,right,light,test,bench,?,2,0,False,,0.3542,,-1.0,no_shadow
+test-new_wording-0011_s1000,"a book on a dirt road, the sun low on the left",1000,left,light,test,book,?,2,1,True,0.4832,0.359,0.4832,0.4832,correct
+test-new_wording-0012_s1000,"a bicycle on a living room rug lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0013_s1000,"a bottle on a dining table lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0014_s1000,"a truck on a city sidewalk lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,truck,?,1,1,True,-0.3075,0.304,-0.3075,-0.3075,wrong
+test-new_wording-0015_s1000,"a surfboard on a living room rug lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,surfboard,?,1,1,True,0.116,0.8439,0.116,0.116,correct
+test-new_wording-0016_s1000,"a bicycle on a living room rug, a spotlight low on the right",1000,right,light,test,bicycle,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0017_s1000,"a cow in a paved plaza, a lamp low on the right",1000,right,light,test,cow,?,2,1,True,0.1381,-0.145,-0.1381,-0.1381,wrong
+test-new_wording-0018_s1000,"a cup on a dining table, a spotlight low on the left",1000,left,light,test,cup,?,1,1,True,-0.312,0.1992,-0.312,-0.312,wrong
+test-new_wording-0019_s1000,"a stop sign on a tiled floor lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,stop sign,?,1,0,False,,0.0482,,-1.0,no_shadow
+test-new_wording-0020_s1000,"a suitcase in an empty parking lot, a spotlight low on the right",1000,right,light,test,suitcase,?,1,1,True,-0.6761,0.6772,0.6761,0.6761,correct
+test-new_wording-0021_s1000,"a teddy bear in a grassy field lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,teddy bear,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0022_s1000,"a truck on a wooden deck lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,truck,?,1,1,True,0.0689,0.0144,-0.0689,-0.0689,no_side
+test-new_wording-0023_s1000,"a potted plant on a sandy beach, a lamp low on the left",1000,left,light,test,potted plant,?,1,1,True,-0.543,0.5126,-0.543,-0.543,wrong
+test-new_wording-0024_s1000,"a suitcase in an empty parking lot lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,suitcase,?,1,1,True,0.498,-0.5204,0.498,0.498,correct
+test-new_wording-0025_s1000,"a suitcase on a dirt road lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,suitcase,?,1,1,True,0.1223,-0.1257,0.1223,0.1223,correct
+test-new_wording-0026_s1000,"an apple on a city sidewalk, a spotlight low on the left",1000,left,light,test,apple,?,1,1,True,0.0042,-0.0029,0.0042,0.0042,no_side
+test-new_wording-0027_s1000,"a backpack on a city sidewalk lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,backpack,?,1,1,True,-1.161,1.1008,-1.0,-1.0,wrong
+test-new_wording-0028_s1000,"a bicycle in a grassy field, the sun low on the right",1000,right,light,test,bicycle,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0029_s1000,"a book on a dining table, a spotlight low on the right",1000,right,light,test,book,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0030_s1000,"a bowl in a paved plaza, a lamp low on the right",1000,right,light,test,bowl,?,1,1,True,-0.0664,0.1342,0.0664,0.0664,no_side
+test-new_wording-0031_s1000,"a cell phone in a paved plaza, the sun low on the left",1000,left,light,test,cell phone,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0032_s1000,"a backpack on a dirt road, a lamp low on the right",1000,right,light,test,backpack,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0033_s1000,"a cat on a dining table lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0034_s1000,"a backpack on a living room rug lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,backpack,?,1,1,True,0.7485,-0.7547,0.7485,0.7485,correct
+test-new_wording-0035_s1000,"a sheep in an empty parking lot, a spotlight low on the right",1000,right,light,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0036_s1000,"a cup in an empty parking lot, a lamp low on the right",1000,right,light,test,cup,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0037_s1000,"a truck in a grassy field lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,truck,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0038_s1000,"a bus in a paved plaza, a lamp low on the right",1000,right,light,test,bus,?,1,1,True,0.0796,-0.0592,-0.0796,-0.0796,no_side
+test-new_wording-0039_s1000,"a sheep on a dirt road lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,sheep,?,1,1,True,0.2486,-0.3639,0.2486,0.2486,correct
+test-new_wording-0040_s1000,"a bench on a wooden deck lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0041_s1000,"a truck on a city sidewalk, the sun low on the left",1000,left,light,test,truck,?,1,1,True,-0.064,0.0739,-0.064,-0.064,no_side
+test-new_wording-0042_s1000,"a stop sign on a dirt road, a lamp low on the left",1000,left,light,test,stop sign,?,1,1,True,-0.4698,0.5294,-0.4698,-0.4698,wrong
+test-new_wording-0043_s1000,"a giraffe on a wooden deck, a lamp low on the left",1000,left,light,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0044_s1000,"a parking meter on a sandy beach lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,parking meter,?,2,0,False,,-0.6622,,-1.0,no_shadow
+test-new_wording-0045_s1000,"a bicycle on an office floor, a lamp low on the right",1000,right,light,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0046_s1000,"a stop sign in an empty parking lot, the sun low on the left",1000,left,light,test,stop sign,?,2,0,False,,,,-1.0,no_shadow
+test-new_wording-0047_s1000,"a bus in an empty parking lot lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,bus,?,1,1,True,0.2861,-0.3025,-0.2861,-0.2861,wrong
+test-new_wording-0048_s1000,"a cat on a wooden desk, a spotlight low on the left",1000,left,light,test,cat,?,1,1,True,0.2536,-0.3032,0.2536,0.2536,correct
+test-new_wording-0049_s1000,"an apple on a sandy beach, a lamp low on the left",1000,left,light,test,apple,?,1,1,True,-0.3368,0.3362,-0.3368,-0.3368,wrong
+test-new_wording-0050_s1000,"a potted plant in a grassy field lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,potted plant,?,3,0,False,,,,-1.0,no_shadow
+test-new_wording-0051_s1000,"an apple on an office floor, a lamp low on the right",1000,right,light,test,apple,?,1,1,True,0.0277,-0.0213,-0.0277,-0.0277,no_side
+test-new_wording-0052_s1000,"a horse on a dining table, a lamp low on the left",1000,left,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0053_s1000,"an umbrella on a dirt road, a spotlight low on the right",1000,right,light,test,umbrella,?,1,1,True,-0.6631,0.6419,0.6631,0.6631,correct
+test-new_wording-0054_s1000,"a surfboard on a dirt road lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,surfboard,?,0,0,False,,-0.0842,,-1.0,no_shadow
+test-new_wording-0055_s1000,"a chair on a living room rug lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,chair,?,1,1,True,0.2451,-0.0932,-0.2451,-0.2451,wrong
+test-new_wording-0056_s1000,"a horse on a wooden desk, a spotlight low on the left",1000,left,light,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0057_s1000,"a car on a living room rug lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,car,?,1,1,True,0.0376,-0.036,0.0376,0.0376,no_side
+test-new_wording-0058_s1000,"a book on a sandy beach, a lamp low on the right",1000,right,light,test,book,?,3,2,True,-0.0728,-0.1949,0.0728,0.0728,no_side
+test-new_wording-0059_s1000,"a sports ball on a sandy beach lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,sports ball,?,1,1,True,-0.0686,0.0667,0.0686,0.0686,no_side
+test-new_wording-0060_s1000,"a fire hydrant in a paved plaza lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,fire hydrant,?,1,1,True,0.289,-0.3186,-0.289,-0.289,wrong
+test-new_wording-0061_s1000,"a bench on a dining table, the sun low on the right",1000,right,light,test,bench,?,1,1,True,-0.025,-0.0712,0.025,0.025,no_side
+test-new_wording-0062_s1000,"a sheep on a tiled floor lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,sheep,?,1,1,True,0.311,-0.2894,0.311,0.311,correct
+test-new_wording-0063_s1000,"a bus on a wooden desk, a spotlight low on the right",1000,right,light,test,bus,?,1,1,True,0.0032,0.0416,-0.0032,-0.0032,no_side
+test-new_wording-0064_s1000,"a cup in a paved plaza lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,cup,?,1,1,True,0.3975,-0.3995,0.3975,0.3975,correct
+test-new_wording-0065_s1000,"an elephant in a paved plaza, a spotlight low on the right",1000,right,light,test,elephant,?,1,1,True,-0.5776,0.578,0.5776,0.5776,correct
+test-new_wording-0066_s1000,"a truck on a dirt road, the sun low on the right",1000,right,light,test,truck,?,1,1,True,-0.3365,0.3346,0.3365,0.3365,correct
+test-new_wording-0067_s1000,"a cup on a wooden deck, a spotlight low on the right",1000,right,light,test,cup,?,1,1,True,-0.1872,0.0877,0.1872,0.1872,correct
+test-new_wording-0068_s1000,"an elephant on a tiled floor, the sun low on the left",1000,left,light,test,elephant,?,0,0,False,,0.0256,,-1.0,no_shadow
+test-new_wording-0069_s1000,"a bench on a wooden desk, a spotlight low on the left",1000,left,light,test,bench,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0070_s1000,"an apple on an office floor, a spotlight low on the left",1000,left,light,test,apple,?,1,1,True,0.0064,-0.0199,0.0064,0.0064,no_side
+test-new_wording-0071_s1000,"a giraffe on a city sidewalk lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,giraffe,?,1,1,True,-0.5826,0.6182,0.5826,0.5826,correct
+test-new_wording-0072_s1000,"a teddy bear on a dining table lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,teddy bear,?,1,1,True,-0.0037,-0.0078,0.0037,0.0037,no_side
+test-new_wording-0073_s1000,"an elephant on a wooden desk, the sun low on the right",1000,right,light,test,elephant,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0074_s1000,"a book on an office floor lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,book,?,1,1,True,0.0485,0.003,0.0485,0.0485,no_side
+test-new_wording-0075_s1000,"a teddy bear on a sandy beach lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,teddy bear,?,1,1,True,0.5142,-0.3214,-0.5142,-0.5142,wrong
+test-new_wording-0076_s1000,"a stop sign on a tiled floor lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0077_s1000,"a car in a grassy field lit by a spotlight, its shadow stretching to the right of the frame",1000,left,shadow,test,car,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0078_s1000,"a sheep on a sandy beach lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,sheep,?,1,1,True,0.2854,-0.368,-0.2854,-0.2854,wrong
+test-new_wording-0079_s1000,"an umbrella on a dirt road lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,umbrella,?,1,1,True,-0.1684,,0.1684,0.1684,correct
+test-new_wording-0080_s1000,"a bicycle in an empty parking lot lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,bicycle,?,1,1,True,-0.5724,0.2184,0.5724,0.5724,correct
+test-new_wording-0081_s1000,"a chair in a paved plaza, a spotlight low on the left",1000,left,light,test,chair,?,2,0,False,,,,-1.0,no_shadow
+test-new_wording-0082_s1000,"a car in a grassy field lit by a spotlight, its shadow stretching to the left of the frame",1000,right,shadow,test,car,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0083_s1000,"an elephant in a grassy field, the sun low on the left",1000,left,light,test,elephant,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0084_s1000,"a surfboard on a city sidewalk lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,surfboard,?,1,1,True,0.1759,-0.1709,-0.1759,-0.1759,wrong
+test-new_wording-0085_s1000,"a bus on an office floor, a spotlight low on the right",1000,right,light,test,bus,?,2,1,True,0.1504,-0.3352,-0.1504,-0.1504,wrong
+test-new_wording-0086_s1000,"a fire hydrant in an empty parking lot lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0087_s1000,"a chair on an office floor, a lamp low on the left",1000,left,light,test,chair,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0088_s1000,"a parking meter on a dining table, a lamp low on the left",1000,left,light,test,parking meter,?,1,1,True,0.0511,-0.0489,0.0511,0.0511,no_side
+test-new_wording-0089_s1000,"a parking meter on a tiled floor, a lamp low on the left",1000,left,light,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0090_s1000,"a cow on a dining table lit by a lamp, its shadow stretching to the right of the frame",1000,left,shadow,test,cow,?,1,0,False,,,,-1.0,no_shadow
+test-new_wording-0091_s1000,"a teddy bear on a city sidewalk lit by a lamp, its shadow stretching to the left of the frame",1000,right,shadow,test,teddy bear,?,1,1,True,0.0815,-0.064,-0.0815,-0.0815,no_side
+test-new_wording-0092_s1000,"a bicycle in a paved plaza lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-new_wording-0093_s1000,"a teddy bear on a tiled floor lit by the sun, its shadow stretching to the right of the frame",1000,left,shadow,test,teddy bear,?,1,1,True,-0.3209,0.3005,-0.3209,-0.3209,wrong
+test-new_wording-0094_s1000,"a bench on a tiled floor lit by the sun, its shadow stretching to the left of the frame",1000,right,shadow,test,bench,?,2,0,False,,-0.1069,,-1.0,no_shadow
+test-new_wording-0095_s1000,"a potted plant in a paved plaza, a spotlight low on the left",1000,left,light,test,potted plant,?,1,1,True,0.3542,-0.3551,0.3542,0.3542,correct
+test-all_new-0000_s1000,"a handbag on a kitchen counter, a flashlight low on the left",1000,left,light,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0001_s1000,"a toilet on a snowy field lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,toilet,?,1,1,True,0.701,,-0.701,-0.701,wrong
+test-all_new-0002_s1000,"a laptop in a desert lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0003_s1000,"a traffic light in a desert, a flashlight low on the right",1000,right,light,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0004_s1000,"a zebra in a desert lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,zebra,?,2,1,True,-0.1033,0.0937,-0.1033,-0.1033,wrong
+test-all_new-0005_s1000,"a pair of scissors in a desert, a flashlight low on the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0006_s1000,"a handbag on a snowy field lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0007_s1000,"a vase on a snowy field lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,vase,?,1,1,True,-0.3077,0.3169,-0.3077,-0.3077,wrong
+test-all_new-0008_s1000,"a motorcycle on a snowy field, a flashlight low on the left",1000,left,light,test,motorcycle,?,0,0,False,,-1.294,,-1.0,no_shadow
+test-all_new-0009_s1000,"a handbag in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,handbag,?,1,1,True,-0.0479,0.0838,0.0479,0.0479,no_side
+test-all_new-0010_s1000,"a motorcycle on a kitchen counter, a flashlight low on the right",1000,right,light,test,motorcycle,?,1,1,True,0.325,,-0.325,-0.325,wrong
+test-all_new-0011_s1000,"a dog on a bedroom carpet lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,dog,?,1,1,True,1.3949,-1.1275,1.0,1.0,correct
+test-all_new-0012_s1000,"a handbag on a kitchen counter lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,handbag,?,1,1,True,0.0066,0.0539,0.0066,0.0066,no_side
+test-all_new-0013_s1000,"a toilet on a kitchen counter lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,toilet,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0014_s1000,"a clock in a desert lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,clock,?,1,1,True,0.0202,0.0357,0.0202,0.0202,no_side
+test-all_new-0015_s1000,"a motorcycle on a snowy field, a flashlight low on the right",1000,right,light,test,motorcycle,?,0,0,False,,-1.0948,,-1.0,no_shadow
+test-all_new-0016_s1000,"a vase on a kitchen counter, a flashlight low on the left",1000,left,light,test,vase,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0017_s1000,"a clock on a snowy field lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,clock,?,1,1,True,0.0588,0.165,-0.0588,-0.0588,no_side
+test-all_new-0018_s1000,"a pair of scissors on a bedroom carpet, a flashlight low on the right",1000,right,light,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0019_s1000,"a zebra on a snowy field lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,zebra,?,1,1,True,-0.2978,0.3309,-0.2978,-0.2978,wrong
+test-all_new-0020_s1000,"a motorcycle on a snowy field, a lantern low on the right",1000,right,light,test,motorcycle,?,0,0,False,,-1.0948,,-1.0,no_shadow
+test-all_new-0021_s1000,"a traffic light on a kitchen counter lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0022_s1000,"a zebra on a kitchen counter lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0023_s1000,"a clock on a bedroom carpet, a flashlight low on the right",1000,right,light,test,clock,?,1,1,True,0.263,-0.2751,-0.263,-0.263,wrong
+test-all_new-0024_s1000,"a handbag on a bedroom carpet lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,handbag,?,2,1,True,0.9618,-0.9176,0.9618,0.9618,correct
+test-all_new-0025_s1000,"a pair of scissors in a desert, a lantern low on the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0026_s1000,"a traffic light on a bedroom carpet, a lantern low on the right",1000,right,light,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0027_s1000,"a traffic light on a bedroom carpet lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,traffic light,?,1,1,True,-0.6307,0.6162,-0.6307,-0.6307,wrong
+test-all_new-0028_s1000,"a laptop on a bedroom carpet, a flashlight low on the left",1000,left,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0029_s1000,"a vase on a kitchen counter lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0030_s1000,"a zebra on a kitchen counter, a lantern low on the right",1000,right,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0031_s1000,"a laptop in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0032_s1000,"a zebra in a desert, a lantern low on the left",1000,left,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0033_s1000,"a traffic light in a desert, a lantern low on the right",1000,right,light,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0034_s1000,"a laptop on a bedroom carpet, a lantern low on the left",1000,left,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0035_s1000,"a laptop on a bedroom carpet, a flashlight low on the right",1000,right,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0036_s1000,"a pair of scissors on a kitchen counter, a lantern low on the right",1000,right,light,test,scissors,?,2,0,False,,,,-1.0,no_shadow
+test-all_new-0037_s1000,"a motorcycle on a bedroom carpet, a flashlight low on the right",1000,right,light,test,motorcycle,?,1,1,True,0.5643,,-0.5643,-0.5643,wrong
+test-all_new-0038_s1000,"a toilet on a bedroom carpet lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,toilet,?,2,1,True,0.5557,-0.5772,0.5557,0.5557,correct
+test-all_new-0039_s1000,"a vase in a desert, a lantern low on the right",1000,right,light,test,vase,?,1,1,True,-0.8386,0.7489,0.8386,0.8386,correct
+test-all_new-0040_s1000,"a handbag on a kitchen counter lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0041_s1000,"a vase in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,vase,?,1,1,True,-0.3149,0.3331,0.3149,0.3149,correct
+test-all_new-0042_s1000,"a handbag on a bedroom carpet, a lantern low on the right",1000,right,light,test,handbag,?,1,1,True,0.0877,-0.0597,-0.0877,-0.0877,no_side
+test-all_new-0043_s1000,"a vase on a bedroom carpet lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,vase,?,1,1,True,0.3896,0.7282,0.3896,0.3896,correct
+test-all_new-0044_s1000,"a vase in a desert, a lantern low on the left",1000,left,light,test,vase,?,1,1,True,-0.863,0.8928,-0.863,-0.863,wrong
+test-all_new-0045_s1000,"a handbag on a kitchen counter, a lantern low on the right",1000,right,light,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0046_s1000,"a zebra on a kitchen counter, a flashlight low on the left",1000,left,light,test,zebra,?,2,0,False,,,,-1.0,no_shadow
+test-all_new-0047_s1000,"a traffic light in a desert lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,traffic light,?,2,1,True,-0.7419,,-0.7419,-0.7419,wrong
+test-all_new-0048_s1000,"a handbag in a desert, a lantern low on the left",1000,left,light,test,handbag,?,1,1,True,0.5012,0.4469,0.5012,0.5012,correct
+test-all_new-0049_s1000,"a clock on a snowy field lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,clock,?,1,1,True,-0.1446,0.3235,0.1446,0.1446,correct
+test-all_new-0050_s1000,"a dog on a bedroom carpet lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,dog,?,2,2,True,1.0966,-1.1002,-1.0,-1.0,wrong
+test-all_new-0051_s1000,"a handbag in a desert lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,handbag,?,1,1,True,-0.5258,0.4908,0.5258,0.5258,correct
+test-all_new-0052_s1000,"a motorcycle on a snowy field, a lantern low on the left",1000,left,light,test,motorcycle,?,0,0,False,,-1.294,,-1.0,no_shadow
+test-all_new-0053_s1000,"a motorcycle in a desert lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,motorcycle,?,1,1,True,0.0362,0.2854,-0.0362,-0.0362,no_side
+test-all_new-0054_s1000,"a laptop in a desert lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,laptop,?,2,0,False,,,,-1.0,no_shadow
+test-all_new-0055_s1000,"a vase on a snowy field lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0056_s1000,"a clock on a snowy field, a flashlight low on the left",1000,left,light,test,clock,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0057_s1000,"a vase on a bedroom carpet, a flashlight low on the right",1000,right,light,test,vase,?,1,1,True,0.0211,,-0.0211,-0.0211,no_side
+test-all_new-0058_s1000,"a motorcycle on a kitchen counter lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0059_s1000,"a pair of scissors on a kitchen counter, a lantern low on the left",1000,left,light,test,scissors,?,2,1,True,0.0462,-0.1056,0.0462,0.0462,no_side
+test-all_new-0060_s1000,"a dog on a kitchen counter lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,dog,?,1,0,False,,0.1062,,-1.0,no_shadow
+test-all_new-0061_s1000,"a laptop on a bedroom carpet, a lantern low on the right",1000,right,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0062_s1000,"a pair of scissors on a bedroom carpet, a lantern low on the right",1000,right,light,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0063_s1000,"a vase on a kitchen counter, a lantern low on the left",1000,left,light,test,vase,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0064_s1000,"a laptop in a desert, a flashlight low on the right",1000,right,light,test,laptop,?,1,1,True,-0.338,0.3332,0.338,0.338,correct
+test-all_new-0065_s1000,"a dog on a bedroom carpet lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,dog,?,2,2,True,0.3313,,0.3313,0.3313,correct
+test-all_new-0066_s1000,"a handbag on a bedroom carpet lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,handbag,?,1,1,True,0.0895,-0.058,-0.0895,-0.0895,no_side
+test-all_new-0067_s1000,"a dog in a desert, a lantern low on the right",1000,right,light,test,dog,?,1,1,True,0.0795,-0.0692,-0.0795,-0.0795,no_side
+test-all_new-0068_s1000,"a toilet on a bedroom carpet lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,toilet,?,1,1,True,0.8152,0.7708,-0.8152,-0.8152,wrong
+test-all_new-0069_s1000,"a dog on a snowy field lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0070_s1000,"a toilet on a bedroom carpet lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,toilet,?,1,1,True,0.8184,0.7511,0.8184,0.8184,correct
+test-all_new-0071_s1000,"a pair of scissors on a kitchen counter lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,scissors,?,1,1,True,-0.2803,,-0.2803,-0.2803,wrong
+test-all_new-0072_s1000,"a traffic light on a kitchen counter, a lantern low on the left",1000,left,light,test,traffic light,?,1,1,True,0.2509,,0.2509,0.2509,correct
+test-all_new-0073_s1000,"a traffic light in a desert lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,traffic light,?,1,1,True,-3.6715,,-1.0,-1.0,wrong
+test-all_new-0074_s1000,"a handbag on a kitchen counter lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,handbag,?,1,1,True,0.5291,,-0.5291,-0.5291,wrong
+test-all_new-0075_s1000,"a zebra on a snowy field lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,zebra,?,0,0,False,,0.4078,,-1.0,no_shadow
+test-all_new-0076_s1000,"a toilet on a snowy field lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,toilet,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0077_s1000,"a toilet in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,toilet,?,2,0,False,,-0.1828,,-1.0,no_shadow
+test-all_new-0078_s1000,"a pair of scissors in a desert lit by a lantern, its shadow stretching to the left of the frame",1000,right,shadow,test,scissors,?,1,1,True,-0.1514,0.0774,0.1514,0.1514,correct
+test-all_new-0079_s1000,"a dog on a snowy field, a lantern low on the left",1000,left,light,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0080_s1000,"a traffic light in a desert, a flashlight low on the left",1000,left,light,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0081_s1000,"a toilet on a kitchen counter, a lantern low on the left",1000,left,light,test,toilet,?,1,1,True,-0.5934,0.5978,-0.5934,-0.5934,wrong
+test-all_new-0082_s1000,"a clock in a desert, a lantern low on the right",1000,right,light,test,clock,?,1,1,True,-0.5308,0.5304,0.5308,0.5308,correct
+test-all_new-0083_s1000,"a zebra on a snowy field, a lantern low on the left",1000,left,light,test,zebra,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0084_s1000,"a toilet on a kitchen counter, a flashlight low on the left",1000,left,light,test,toilet,?,1,1,True,-0.5934,0.5978,-0.5934,-0.5934,wrong
+test-all_new-0085_s1000,"a zebra in a desert, a flashlight low on the left",1000,left,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0086_s1000,"a pair of scissors on a bedroom carpet lit by a flashlight, its shadow stretching to the right of the frame",1000,left,shadow,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0087_s1000,"a traffic light on a snowy field lit by a lantern, its shadow stretching to the right of the frame",1000,left,shadow,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-all_new-0088_s1000,"a clock on a bedroom carpet lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,clock,?,1,1,True,-0.0604,0.0661,0.0604,0.0604,no_side
+test-all_new-0089_s1000,"a zebra in a desert lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,zebra,?,2,1,True,-0.0687,0.0752,0.0687,0.0687,no_side
+test-all_new-0090_s1000,"a vase on a bedroom carpet, a lantern low on the left",1000,left,light,test,vase,?,1,1,True,-0.0527,,-0.0527,-0.0527,no_side
+test-all_new-0091_s1000,"a handbag on a bedroom carpet, a flashlight low on the right",1000,right,light,test,handbag,?,1,1,True,0.0877,-0.0597,-0.0877,-0.0877,no_side
+test-all_new-0092_s1000,"a toilet on a bedroom carpet lit by a flashlight, its shadow stretching to the left of the frame",1000,right,shadow,test,toilet,?,3,1,True,0.5831,-0.6652,-0.5831,-0.5831,wrong
+test-all_new-0093_s1000,"a motorcycle on a bedroom carpet, a flashlight low on the left",1000,left,light,test,motorcycle,?,1,1,True,0.3986,,0.3986,0.3986,correct
+test-all_new-0094_s1000,"a dog on a kitchen counter, a lantern low on the right",1000,right,light,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-all_new-0095_s1000,"a toilet on a bedroom carpet, a lantern low on the right",1000,right,light,test,toilet,?,1,1,True,-0.4113,0.2994,0.4113,0.4113,correct
+test-ood_pairs-0000_s1000,"a photo of a traffic light and a motorcycle on a dining table lit by a spotlight, casting shadows to the right",1000,left,shadow,test,traffic light,?,1,1,True,0.5924,-0.7186,0.5924,0.5924,correct
+test-ood_pairs-0001_s1000,"a photo of a zebra and a vase on a living room rug lit by a lamp, casting shadows to the right",1000,left,shadow,test,zebra,?,0,0,False,,1.1272,,-1.0,no_shadow
+test-ood_pairs-0002_s1000,"a traffic light and a laptop on a tiled floor under the sun, their shadows fall to the right",1000,left,shadow,test,traffic light,?,2,1,True,-0.9936,1.0006,-0.9936,-0.9936,wrong
+test-ood_pairs-0003_s1000,"a toilet and a motorcycle on a sandy beach lit by a lamp, with their shadows on the right",1000,left,shadow,test,toilet,?,2,1,True,-0.3101,0.3061,-0.3101,-0.3101,wrong
+test-ood_pairs-0004_s1000,"a photo of a dog and a vase on a dirt road lit by a lamp, casting shadows to the right",1000,left,shadow,test,dog,?,2,2,True,0.5909,-0.5767,0.5909,0.5909,correct
+test-ood_pairs-0005_s1000,"a photo of a toilet and a traffic light in a paved plaza, a spotlight shining from the right",1000,right,light,test,toilet,?,2,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0006_s1000,"a toilet and a handbag on a wooden deck, with the sun on the right",1000,right,light,test,toilet,?,2,2,True,0.3877,-0.3616,-0.3877,-0.3877,wrong
+test-ood_pairs-0007_s1000,"a photo of a zebra and a traffic light on a city sidewalk lit by a spotlight, casting shadows to the left",1000,right,shadow,test,zebra,?,1,1,True,0.1369,-0.0456,-0.1369,-0.1369,wrong
+test-ood_pairs-0008_s1000,"a dog and a traffic light on a dining table under the sun, the shadows point to the left",1000,right,shadow,test,dog,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0009_s1000,"a toilet and a dog in a grassy field under a lamp, their shadows fall to the right",1000,left,shadow,test,toilet,?,2,2,True,0.3815,-0.379,0.3815,0.3815,correct
+test-ood_pairs-0010_s1000,"a handbag and a traffic light in an empty parking lot under the sun, the shadows point to the left",1000,right,shadow,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0011_s1000,"a zebra and a clock in a paved plaza under a spotlight, the shadows point to the right",1000,left,shadow,test,zebra,?,1,1,True,-1.1715,,-1.0,-1.0,wrong
+test-ood_pairs-0012_s1000,"a clock and a motorcycle on a sandy beach, with the sun on the left",1000,left,light,test,clock,?,1,1,True,0.169,-0.1662,0.169,0.169,correct
+test-ood_pairs-0013_s1000,"a laptop and a toilet on a wooden deck lit by a lamp, with their shadows on the right",1000,left,shadow,test,laptop,?,2,2,True,0.4026,-0.3894,0.4026,0.4026,correct
+test-ood_pairs-0014_s1000,"a motorcycle and a pair of scissors in a grassy field, with a lamp on the right",1000,right,light,test,motorcycle,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0015_s1000,"a laptop and a zebra in a paved plaza lit by a lamp, with their shadows on the left",1000,right,shadow,test,laptop,?,2,2,True,0.5301,-0.5326,-0.5301,-0.5301,wrong
+test-ood_pairs-0016_s1000,"a vase and a clock on a wooden deck, with a spotlight on the left",1000,left,light,test,vase,?,2,1,True,0.0731,-0.1116,0.0731,0.0731,no_side
+test-ood_pairs-0017_s1000,"a clock and a motorcycle on a living room rug, with a lamp on the right",1000,right,light,test,clock,?,2,1,True,0.2564,-0.3469,-0.2564,-0.2564,wrong
+test-ood_pairs-0018_s1000,"a traffic light and a motorcycle in a paved plaza, light from the sun coming from the left",1000,left,light,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0019_s1000,"a pair of scissors and a traffic light on a sandy beach, with the sun on the left",1000,left,light,test,scissors,?,2,1,True,-0.0533,,-0.0533,-0.0533,no_side
+test-ood_pairs-0020_s1000,"a clock and a pair of scissors in an empty parking lot under a lamp, their shadows fall to the right",1000,left,shadow,test,clock,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0021_s1000,"a photo of a dog and a traffic light on an office floor lit by a spotlight, casting shadows to the right",1000,left,shadow,test,dog,?,0,0,False,,0.1211,,-1.0,no_shadow
+test-ood_pairs-0022_s1000,"a laptop and a toilet on an office floor, light from a spotlight coming from the right",1000,right,light,test,laptop,?,2,0,False,,-0.1563,,-1.0,no_shadow
+test-ood_pairs-0023_s1000,"a toilet and a laptop on a dirt road under a spotlight, the shadows point to the left",1000,right,shadow,test,toilet,?,1,1,True,0.5147,-0.5194,-0.5147,-0.5147,wrong
+test-ood_pairs-0024_s1000,"a laptop and a clock on a city sidewalk, with a spotlight on the right",1000,right,light,test,laptop,?,1,0,False,,-0.1083,,-1.0,no_shadow
+test-ood_pairs-0025_s1000,"a photo of a zebra and a motorcycle on a city sidewalk, a spotlight shining from the right",1000,right,light,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0026_s1000,"a pair of scissors and a handbag on a wooden deck under a lamp, their shadows fall to the right",1000,left,shadow,test,scissors,?,1,1,True,0.046,,0.046,0.046,no_side
+test-ood_pairs-0027_s1000,"a traffic light and a clock on a living room rug under a spotlight, the shadows point to the left",1000,right,shadow,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0028_s1000,"a clock and a handbag in a paved plaza under a lamp, their shadows fall to the right",1000,left,shadow,test,clock,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0029_s1000,"a motorcycle and a pair of scissors on a wooden desk, light from a spotlight coming from the left",1000,left,light,test,motorcycle,?,2,0,False,,-0.1186,,-1.0,no_shadow
+test-ood_pairs-0030_s1000,"a photo of a vase and a dog on a living room rug, a lamp shining from the left",1000,left,light,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0031_s1000,"a motorcycle and a handbag on a city sidewalk under a spotlight, the shadows point to the right",1000,left,shadow,test,motorcycle,?,1,1,True,-0.0817,0.0983,-0.0817,-0.0817,no_side
+test-ood_pairs-0032_s1000,"a photo of a handbag and a laptop on a dirt road, the sun shining from the left",1000,left,light,test,handbag,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0033_s1000,"a handbag and a pair of scissors on a dining table lit by the sun, with their shadows on the left",1000,right,shadow,test,handbag,?,2,2,True,0.0878,-0.1661,-0.0878,-0.0878,no_side
+test-ood_pairs-0034_s1000,"a toilet and a motorcycle in a grassy field, light from a spotlight coming from the left",1000,left,light,test,toilet,?,0,0,False,,-0.3515,,-1.0,no_shadow
+test-ood_pairs-0035_s1000,"a vase and a clock on a city sidewalk, light from the sun coming from the left",1000,left,light,test,vase,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0036_s1000,"a pair of scissors and a handbag on a sandy beach under a spotlight, the shadows point to the right",1000,left,shadow,test,scissors,?,1,1,True,-0.2135,0.2086,-0.2135,-0.2135,wrong
+test-ood_pairs-0037_s1000,"a clock and a dog on a wooden deck under the sun, the shadows point to the right",1000,left,shadow,test,clock,?,1,1,True,0.2229,-0.2261,0.2229,0.2229,correct
+test-ood_pairs-0038_s1000,"a photo of a motorcycle and a traffic light on a living room rug lit by a lamp, casting shadows to the left",1000,right,shadow,test,motorcycle,?,1,1,True,0.0059,0.0346,-0.0059,-0.0059,no_side
+test-ood_pairs-0039_s1000,"a photo of a zebra and a vase on a wooden desk lit by a spotlight, casting shadows to the left",1000,right,shadow,test,zebra,?,2,1,True,0.5809,0.3522,-0.5809,-0.5809,wrong
+test-ood_pairs-0040_s1000,"a laptop and a vase on a sandy beach, lit by the sun from the left",1000,left,light,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0041_s1000,"a traffic light and a handbag on a sandy beach under a lamp, their shadows fall to the right",1000,left,shadow,test,traffic light,?,3,1,True,0.0804,,0.0804,0.0804,no_side
+test-ood_pairs-0042_s1000,"a pair of scissors and a clock on a living room rug under the sun, the shadows point to the right",1000,left,shadow,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0043_s1000,"a vase and a pair of scissors on a wooden desk, with a spotlight on the right",1000,right,light,test,vase,?,0,0,False,,0.0104,,-1.0,no_shadow
+test-ood_pairs-0044_s1000,"a clock and a toilet on a dining table under a spotlight, the shadows point to the right",1000,left,shadow,test,clock,?,2,1,True,0.7286,0.0843,0.7286,0.7286,correct
+test-ood_pairs-0045_s1000,"a pair of scissors and a toilet on a tiled floor, light from the sun coming from the right",1000,right,light,test,scissors,?,1,1,True,-0.2728,0.35,0.2728,0.2728,correct
+test-ood_pairs-0046_s1000,"a clock and a traffic light on a wooden desk, light from a spotlight coming from the left",1000,left,light,test,clock,?,2,1,True,0.1075,-0.0092,0.1075,0.1075,correct
+test-ood_pairs-0047_s1000,"a traffic light and a handbag in a grassy field, light from a lamp coming from the left",1000,left,light,test,traffic light,?,1,1,True,0.2385,,0.2385,0.2385,correct
+test-ood_pairs-0048_s1000,"a photo of a clock and a traffic light on a dirt road lit by a lamp, casting shadows to the right",1000,left,shadow,test,clock,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0049_s1000,"a vase and a laptop on a dining table, with a lamp on the right",1000,right,light,test,vase,?,2,1,True,0.132,,-0.132,-0.132,wrong
+test-ood_pairs-0050_s1000,"a traffic light and a laptop on a wooden desk, with a lamp on the right",1000,right,light,test,traffic light,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0051_s1000,"a dog and a vase on a tiled floor under the sun, their shadows fall to the left",1000,right,shadow,test,dog,?,4,2,True,-0.9,-0.3717,0.9,0.9,correct
+test-ood_pairs-0052_s1000,"a zebra and a pair of scissors in a grassy field under the sun, the shadows point to the left",1000,right,shadow,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0053_s1000,"a laptop and a motorcycle on a dining table, light from a lamp coming from the right",1000,right,light,test,laptop,?,2,1,True,0.1614,-0.4113,-0.1614,-0.1614,wrong
+test-ood_pairs-0054_s1000,"a laptop and a zebra on a tiled floor, lit by a spotlight from the right",1000,right,light,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0055_s1000,"a photo of a motorcycle and a zebra on a living room rug, the sun shining from the right",1000,right,light,test,motorcycle,?,2,1,True,-0.7613,0.5682,0.7613,0.7613,correct
+test-ood_pairs-0056_s1000,"a dog and a motorcycle on a wooden desk, light from a lamp coming from the left",1000,left,light,test,dog,?,1,1,True,0.106,-0.1886,0.106,0.106,correct
+test-ood_pairs-0057_s1000,"a clock and a laptop on a wooden deck, lit by the sun from the right",1000,right,light,test,clock,?,1,1,True,0.0103,-0.0973,-0.0103,-0.0103,no_side
+test-ood_pairs-0058_s1000,"a photo of a toilet and a clock in an empty parking lot lit by a lamp, casting shadows to the right",1000,left,shadow,test,toilet,?,2,2,True,-0.6937,0.6995,-0.6937,-0.6937,wrong
+test-ood_pairs-0059_s1000,"a laptop and a dog on an office floor lit by a spotlight, with their shadows on the left",1000,right,shadow,test,laptop,?,2,1,True,0.2582,0.0597,-0.2582,-0.2582,wrong
+test-ood_pairs-0060_s1000,"a laptop and a traffic light in an empty parking lot lit by a lamp, with their shadows on the left",1000,right,shadow,test,laptop,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0061_s1000,"a photo of a dog and a clock in a paved plaza lit by a lamp, casting shadows to the left",1000,right,shadow,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0062_s1000,"a traffic light and a vase in a grassy field, with a lamp on the left",1000,left,light,test,traffic light,?,1,1,True,0.0455,0.039,0.0455,0.0455,no_side
+test-ood_pairs-0063_s1000,"a toilet and a zebra in a paved plaza, with the sun on the left",1000,left,light,test,toilet,?,3,3,True,0.0751,-0.0873,0.0751,0.0751,no_side
+test-ood_pairs-0064_s1000,"a pair of scissors and a laptop in an empty parking lot under a spotlight, their shadows fall to the left",1000,right,shadow,test,scissors,?,2,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0065_s1000,"a photo of a pair of scissors and a dog on a wooden desk lit by the sun, casting shadows to the left",1000,right,shadow,test,scissors,?,1,1,True,0.1124,-0.0977,-0.1124,-0.1124,wrong
+test-ood_pairs-0066_s1000,"a pair of scissors and a laptop on an office floor, with the sun on the right",1000,right,light,test,scissors,?,1,1,True,-0.2211,0.0747,0.2211,0.2211,correct
+test-ood_pairs-0067_s1000,"a photo of a handbag and a dog on a sandy beach, a lamp shining from the right",1000,right,light,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0068_s1000,"a clock and a dog on an office floor, with a lamp on the left",1000,left,light,test,clock,?,2,2,True,0.1379,-0.0433,0.1379,0.1379,correct
+test-ood_pairs-0069_s1000,"a motorcycle and a handbag on a dining table, with a lamp on the left",1000,left,light,test,motorcycle,?,3,2,True,0.1357,-0.1512,0.1357,0.1357,correct
+test-ood_pairs-0070_s1000,"a toilet and a pair of scissors in a grassy field lit by the sun, with their shadows on the left",1000,right,shadow,test,toilet,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0071_s1000,"a photo of a vase and a toilet in an empty parking lot lit by the sun, casting shadows to the right",1000,left,shadow,test,vase,?,1,1,True,0.3768,-0.3519,0.3768,0.3768,correct
+test-ood_pairs-0072_s1000,"a handbag and a dog on a tiled floor, lit by the sun from the right",1000,right,light,test,handbag,?,1,1,True,0.1051,-0.1347,-0.1051,-0.1051,wrong
+test-ood_pairs-0073_s1000,"a vase and a pair of scissors on a dirt road under the sun, their shadows fall to the left",1000,right,shadow,test,vase,?,2,1,True,0.5284,-0.4612,-0.5284,-0.5284,wrong
+test-ood_pairs-0074_s1000,"a zebra and a vase on a living room rug, light from a spotlight coming from the right",1000,right,light,test,zebra,?,1,1,True,-0.0147,,0.0147,0.0147,no_side
+test-ood_pairs-0075_s1000,"a handbag and a clock on a sandy beach, with the sun on the left",1000,left,light,test,handbag,?,1,1,True,0.3877,-0.3994,0.3877,0.3877,correct
+test-ood_pairs-0076_s1000,"a vase and a zebra on a tiled floor, light from a spotlight coming from the right",1000,right,light,test,vase,?,1,1,True,0.1333,-0.0348,-0.1333,-0.1333,wrong
+test-ood_pairs-0077_s1000,"a photo of a vase and a toilet in a grassy field, a spotlight shining from the left",1000,left,light,test,vase,?,2,2,True,0.4638,-0.4856,0.4638,0.4638,correct
+test-ood_pairs-0078_s1000,"a pair of scissors and a toilet in a paved plaza, lit by a spotlight from the right",1000,right,light,test,scissors,?,2,1,True,1.0311,,-1.0,-1.0,wrong
+test-ood_pairs-0079_s1000,"a dog and a zebra on a city sidewalk, lit by a spotlight from the right",1000,right,light,test,dog,?,2,2,True,-0.0233,0.0304,0.0233,0.0233,no_side
+test-ood_pairs-0080_s1000,"a vase and a toilet on a dining table under a spotlight, the shadows point to the left",1000,right,shadow,test,vase,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0081_s1000,"a handbag and a dog in a paved plaza, lit by the sun from the right",1000,right,light,test,handbag,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0082_s1000,"a clock and a pair of scissors on a tiled floor lit by the sun, with their shadows on the left",1000,right,shadow,test,clock,?,1,0,False,,1.4331,,-1.0,no_shadow
+test-ood_pairs-0083_s1000,"a laptop and a handbag in a paved plaza lit by a lamp, with their shadows on the right",1000,left,shadow,test,laptop,?,2,1,True,0.1056,0.3581,0.1056,0.1056,correct
+test-ood_pairs-0084_s1000,"a pair of scissors and a toilet on a dirt road, lit by a spotlight from the left",1000,left,light,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0085_s1000,"a photo of a motorcycle and a toilet on a wooden deck, a spotlight shining from the left",1000,left,light,test,motorcycle,?,1,0,False,,-0.3856,,-1.0,no_shadow
+test-ood_pairs-0086_s1000,"a vase and a dog on a tiled floor, lit by a lamp from the left",1000,left,light,test,vase,?,2,1,True,0.0064,-0.0614,0.0064,0.0064,no_side
+test-ood_pairs-0087_s1000,"a handbag and a toilet on an office floor under a spotlight, their shadows fall to the left",1000,right,shadow,test,handbag,?,2,2,True,0.2332,0.2412,-0.2332,-0.2332,wrong
+test-ood_pairs-0088_s1000,"a photo of a dog and a vase on a wooden deck lit by a lamp, casting shadows to the right",1000,left,shadow,test,dog,?,1,1,True,0.7244,-0.5108,0.7244,0.7244,correct
+test-ood_pairs-0089_s1000,"a traffic light and a toilet on a living room rug lit by a spotlight, with their shadows on the left",1000,right,shadow,test,traffic light,?,2,1,True,0.5932,,-0.5932,-0.5932,wrong
+test-ood_pairs-0090_s1000,"a clock and a motorcycle on a dirt road under a spotlight, their shadows fall to the left",1000,right,shadow,test,clock,?,1,1,True,-0.0538,0.1029,0.0538,0.0538,no_side
+test-ood_pairs-0091_s1000,"a photo of a zebra and a pair of scissors on a tiled floor lit by a spotlight, casting shadows to the right",1000,left,shadow,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0092_s1000,"a photo of a handbag and a vase on a city sidewalk, a lamp shining from the right",1000,right,light,test,handbag,?,1,0,False,,,,-1.0,no_shadow
+test-ood_pairs-0093_s1000,"a photo of a motorcycle and a laptop on a living room rug, a lamp shining from the left",1000,left,light,test,motorcycle,?,2,0,False,,0.026,,-1.0,no_shadow
+test-ood_pairs-0094_s1000,"a handbag and a vase on a wooden deck under the sun, the shadows point to the left",1000,right,shadow,test,handbag,?,1,1,True,0.2849,-0.1904,-0.2849,-0.2849,wrong
+test-ood_pairs-0095_s1000,"a photo of a motorcycle and a laptop on a city sidewalk, the sun shining from the left",1000,left,light,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0000_s1000,a motorcycle on an office floor,1000,,none,test,motorcycle,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0001_s1000,a picture of a toilet in a paved plaza,1000,,none,test,toilet,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0002_s1000,a picture of a pair of scissors on a wooden deck,1000,,none,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0003_s1000,a photo of a clock on a city sidewalk,1000,,none,test,clock,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0004_s1000,a picture of a vase in a grassy field,1000,,none,test,vase,?,1,1,True,0.0081,0.0568,,0.0,no_side
+test-ood_nodir-0005_s1000,a picture of a traffic light on a dining table,1000,,none,test,traffic light,?,2,1,True,0.0619,0.0443,,0.0,no_side
+test-ood_nodir-0006_s1000,a photo of a laptop in a grassy field,1000,,none,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0007_s1000,a picture of a dog on a city sidewalk,1000,,none,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0008_s1000,a picture of a toilet on a dirt road,1000,,none,test,toilet,?,2,1,True,0.3961,-0.4054,,0.0,no_side
+test-ood_nodir-0009_s1000,a photo of a handbag on a living room rug,1000,,none,test,handbag,?,1,1,True,0.1052,-0.1853,,0.0,no_side
+test-ood_nodir-0010_s1000,a toilet in a paved plaza,1000,,none,test,toilet,?,1,0,False,,0.3448,,-1.0,no_shadow
+test-ood_nodir-0011_s1000,a laptop on a dining table,1000,,none,test,laptop,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0012_s1000,a photo of a handbag on a wooden deck,1000,,none,test,handbag,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0013_s1000,a photo of a motorcycle on an office floor,1000,,none,test,motorcycle,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0014_s1000,a picture of a traffic light on a wooden desk,1000,,none,test,traffic light,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0015_s1000,a dog on a city sidewalk,1000,,none,test,dog,?,1,1,True,0.0035,,,0.0,no_side
+test-ood_nodir-0016_s1000,a photo of a pair of scissors in a grassy field,1000,,none,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0017_s1000,a photo of a dog on an office floor,1000,,none,test,dog,?,3,2,True,0.032,-0.2392,,0.0,no_side
+test-ood_nodir-0018_s1000,a clock on a city sidewalk,1000,,none,test,clock,?,1,1,True,0.0492,0.0379,,0.0,no_side
+test-ood_nodir-0019_s1000,a photo of a traffic light on a dining table,1000,,none,test,traffic light,?,0,0,False,,0.3992,,-1.0,no_shadow
+test-ood_nodir-0020_s1000,a photo of a pair of scissors in a paved plaza,1000,,none,test,scissors,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0021_s1000,a handbag on a living room rug,1000,,none,test,handbag,?,2,0,False,,-0.1318,,-1.0,no_shadow
+test-ood_nodir-0022_s1000,a photo of a handbag on a wooden desk,1000,,none,test,handbag,?,1,1,True,0.0216,0.0197,,0.0,no_side
+test-ood_nodir-0023_s1000,a clock on a living room rug,1000,,none,test,clock,?,1,1,True,0.4293,-0.3917,,0.0,no_side
+test-ood_nodir-0024_s1000,a picture of a pair of scissors on a sandy beach,1000,,none,test,scissors,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0025_s1000,a picture of a vase on a dirt road,1000,,none,test,vase,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0026_s1000,a vase on an office floor,1000,,none,test,vase,?,1,1,True,0.2225,-0.1824,,0.0,no_side
+test-ood_nodir-0027_s1000,a photo of a zebra on a sandy beach,1000,,none,test,zebra,?,1,1,True,-0.6069,,,0.0,no_side
+test-ood_nodir-0028_s1000,a picture of a dog in a grassy field,1000,,none,test,dog,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0029_s1000,a picture of a zebra on a tiled floor,1000,,none,test,zebra,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0030_s1000,a photo of a toilet in an empty parking lot,1000,,none,test,toilet,?,1,1,True,-0.7035,0.7062,,0.0,no_side
+test-ood_nodir-0031_s1000,a photo of a zebra on a tiled floor,1000,,none,test,zebra,?,1,1,True,0.2635,,,0.0,no_side
+test-ood_nodir-0032_s1000,a photo of a skateboard on a kitchen counter,1000,,none,test,skateboard,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0033_s1000,a backpack on a snowy field,1000,,none,test,backpack,?,1,1,True,-0.6227,,,0.0,no_side
+test-ood_nodir-0034_s1000,a photo of an umbrella on a snowy field,1000,,none,test,umbrella,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0035_s1000,a surfboard on a kitchen counter,1000,,none,test,surfboard,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0036_s1000,a photo of a cat on a kitchen counter,1000,,none,test,cat,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0037_s1000,a photo of a horse on a kitchen counter,1000,,none,test,horse,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0038_s1000,a picture of a bottle on a bedroom carpet,1000,,none,test,bottle,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0039_s1000,a suitcase on a snowy field,1000,,none,test,suitcase,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0040_s1000,a picture of a fire hydrant on a kitchen counter,1000,,none,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0041_s1000,a picture of a giraffe in a desert,1000,,none,test,giraffe,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0042_s1000,an apple on a bedroom carpet,1000,,none,test,apple,?,1,1,True,-0.3813,0.4346,,0.0,no_side
+test-ood_nodir-0043_s1000,a photo of a cow in a desert,1000,,none,test,cow,?,1,1,True,-0.0385,0.0367,,0.0,no_side
+test-ood_nodir-0044_s1000,a bicycle on a kitchen counter,1000,,none,test,bicycle,?,2,1,True,-0.0265,,,0.0,no_side
+test-ood_nodir-0045_s1000,a photo of a cell phone in a desert,1000,,none,test,cell phone,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0046_s1000,a skateboard on a bedroom carpet,1000,,none,test,skateboard,?,2,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0047_s1000,a picture of a suitcase on a snowy field,1000,,none,test,suitcase,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0048_s1000,a photo of a bear on a snowy field,1000,,none,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0049_s1000,a picture of a sheep in a desert,1000,,none,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0050_s1000,a photo of a teddy bear on a snowy field,1000,,none,test,teddy bear,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0051_s1000,a picture of a bicycle on a kitchen counter,1000,,none,test,bicycle,?,3,1,True,-0.0929,0.1104,,0.0,no_side
+test-ood_nodir-0052_s1000,a sheep on a kitchen counter,1000,,none,test,sheep,?,0,0,False,,0.0924,,-1.0,no_shadow
+test-ood_nodir-0053_s1000,a parking meter on a bedroom carpet,1000,,none,test,parking meter,?,3,1,True,0.0609,-0.0455,,0.0,no_side
+test-ood_nodir-0054_s1000,a photo of a parking meter in a desert,1000,,none,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0055_s1000,a picture of a bus on a bedroom carpet,1000,,none,test,bus,?,1,1,True,0.1186,-0.1104,,0.0,no_side
+test-ood_nodir-0056_s1000,a stop sign on a kitchen counter,1000,,none,test,stop sign,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0057_s1000,a car on a snowy field,1000,,none,test,car,?,1,1,True,-0.0017,-0.0757,,0.0,no_side
+test-ood_nodir-0058_s1000,a photo of a cup on a kitchen counter,1000,,none,test,cup,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0059_s1000,a truck in a desert,1000,,none,test,truck,?,1,1,True,0.2139,-0.2104,,0.0,no_side
+test-ood_nodir-0060_s1000,a bowl on a bedroom carpet,1000,,none,test,bowl,?,1,1,True,0.1196,0.1034,,0.0,no_side
+test-ood_nodir-0061_s1000,a picture of an elephant on a bedroom carpet,1000,,none,test,elephant,?,2,1,True,-0.8987,,,0.0,no_side
+test-ood_nodir-0062_s1000,an elephant in a desert,1000,,none,test,elephant,?,1,1,True,0.4627,-0.4839,,0.0,no_side
+test-ood_nodir-0063_s1000,a picture of a fire hydrant on a bedroom carpet,1000,,none,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0064_s1000,an image showing a chair on a sandy beach,1000,,none,test,chair,?,1,1,True,-0.2574,,,0.0,no_side
+test-ood_nodir-0065_s1000,an image showing a potted plant on a city sidewalk,1000,,none,test,potted plant,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0066_s1000,an image showing a bowl in a paved plaza,1000,,none,test,bowl,?,1,1,True,-0.0462,0.0523,,0.0,no_side
+test-ood_nodir-0067_s1000,an image showing a surfboard in an empty parking lot,1000,,none,test,surfboard,?,1,1,True,-0.1169,0.0356,,0.0,no_side
+test-ood_nodir-0068_s1000,an image showing a cow in a grassy field,1000,,none,test,cow,?,1,1,True,0.3331,-0.323,,0.0,no_side
+test-ood_nodir-0069_s1000,an image showing a bicycle on a sandy beach,1000,,none,test,bicycle,?,1,1,True,0.3086,-0.3818,,0.0,no_side
+test-ood_nodir-0070_s1000,an image showing a surfboard on a dining table,1000,,none,test,surfboard,?,1,1,True,-0.1193,0.1852,,0.0,no_side
+test-ood_nodir-0071_s1000,an image showing a skateboard on a city sidewalk,1000,,none,test,skateboard,?,1,1,True,-0.0524,0.0648,,0.0,no_side
+test-ood_nodir-0072_s1000,an image showing a bus on a sandy beach,1000,,none,test,bus,?,1,1,True,-0.005,-0.0894,,0.0,no_side
+test-ood_nodir-0073_s1000,an image showing a skateboard on a wooden deck,1000,,none,test,skateboard,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0074_s1000,an image showing a sheep in a grassy field,1000,,none,test,sheep,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0075_s1000,an image showing a bicycle on an office floor,1000,,none,test,bicycle,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0076_s1000,an image showing a truck on a tiled floor,1000,,none,test,truck,?,2,1,True,0.073,-0.0912,,0.0,no_side
+test-ood_nodir-0077_s1000,an image showing an elephant on a wooden desk,1000,,none,test,elephant,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0078_s1000,an image showing a fire hydrant in a paved plaza,1000,,none,test,fire hydrant,?,1,1,True,0.0018,0.0016,,0.0,no_side
+test-ood_nodir-0079_s1000,an image showing a bottle on an office floor,1000,,none,test,bottle,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0080_s1000,an image showing a fire hydrant in an empty parking lot,1000,,none,test,fire hydrant,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0081_s1000,an image showing a giraffe on a living room rug,1000,,none,test,giraffe,?,2,1,True,-0.1458,,,0.0,no_side
+test-ood_nodir-0082_s1000,an image showing a fire hydrant on an office floor,1000,,none,test,fire hydrant,?,1,1,True,-0.7738,,,0.0,no_side
+test-ood_nodir-0083_s1000,an image showing an elephant in a paved plaza,1000,,none,test,elephant,?,2,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0084_s1000,an image showing a parking meter on a living room rug,1000,,none,test,parking meter,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0085_s1000,an image showing a book on a wooden deck,1000,,none,test,book,?,2,2,True,-0.3047,-0.2614,,0.0,no_side
+test-ood_nodir-0086_s1000,an image showing a bear on a dirt road,1000,,none,test,bear,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0087_s1000,an image showing a book in an empty parking lot,1000,,none,test,book,?,2,2,True,0.1509,-0.1141,,0.0,no_side
+test-ood_nodir-0088_s1000,an image showing a horse on a wooden desk,1000,,none,test,horse,?,1,0,False,,0.2044,,-1.0,no_shadow
+test-ood_nodir-0089_s1000,an image showing an apple on a city sidewalk,1000,,none,test,apple,?,2,2,True,-0.0428,0.0639,,0.0,no_side
+test-ood_nodir-0090_s1000,an image showing an apple on a tiled floor,1000,,none,test,apple,?,1,1,True,-0.0486,0.0452,,0.0,no_side
+test-ood_nodir-0091_s1000,an image showing a car in a grassy field,1000,,none,test,car,?,1,1,True,-0.4516,0.5156,,0.0,no_side
+test-ood_nodir-0092_s1000,an image showing a cat on a dining table,1000,,none,test,cat,?,1,1,True,0.3849,,,0.0,no_side
+test-ood_nodir-0093_s1000,an image showing a cell phone on a tiled floor,1000,,none,test,cell phone,?,0,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0094_s1000,an image showing a suitcase on a sandy beach,1000,,none,test,suitcase,?,1,0,False,,,,-1.0,no_shadow
+test-ood_nodir-0095_s1000,an image showing a bottle on a wooden desk,1000,,none,test,bottle,?,1,1,True,-0.5112,0.9158,,0.0,no_side

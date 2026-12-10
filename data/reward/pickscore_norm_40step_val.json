@@ -1,0 +1,24 @@
+{
+ "mean": 22.892109274864197,
+ "sd": 0.5695707071460836,
+ "kind": "within_prompt",
+ "n_images": 128,
+ "n_prompts": 64,
+ "model": "yuvalkirstain/PickScore_v1",
+ "source": {
+  "run": "train64_sd35",
+  "models": [
+   "SD3.5-Medium (untuned)"
+  ],
+  "splits": [
+   "train"
+  ],
+  "prompts_files": [
+   "64 random prompts (random.Random(0).shuffle) of data/prompts/train.jsonl, 2 seeds each"
+  ],
+  "seeds": [
+   1000,
+   1001
+  ]
+ }
+}

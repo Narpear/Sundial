@@ -93,7 +93,7 @@ def make_demo_run(out: Path, prompt_rows: list[dict], seed: int = 0) -> Path:
     for r in prompt_rows:
         s = int(hashlib.sha1(f"{seed}|{r['id']}".encode()).hexdigest()[:8], 16)
         rng = random.Random(s)
-        overcast = not r.get("expects_shadow", True)
+        overcast = r.get("expects_shadow") is False
         drawn = None
         if not overcast:
             want = r["direction"] or rng.choice(["left", "right"])
@@ -102,8 +102,8 @@ def make_demo_run(out: Path, prompt_rows: list[dict], seed: int = 0) -> Path:
         iid = image_id("demo", r["id"], 1000)
         (out / "images" / f"{iid}.png").write_bytes(draw_scene(drawn, len(r["objects"]), overcast, s).png())
         rows.append({"prompt_id": r["id"], "image_id": iid, "seed": 1000, "path": f"images/{iid}.png",
-                     **{k: r.get(k) for k in ("prompt", "direction", "split", "template", "phrasing", "objects",
-                                              "scene", "expects_shadow", "purpose")},
+                     **{k: r.get(k) for k in ("prompt", "direction", "split", "block", "template", "phrasing", "objects",
+                                              "scene", "setting", "source", "expects_shadow", "purpose")},
                      "model": "demo (drawn)", "demo_drawn": drawn})
     with (out / "manifest.jsonl").open("w") as f:
         for m in rows:

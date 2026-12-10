@@ -15,9 +15,9 @@ from sundial.labeling.labelset import (LABEL_SET_SPEC, PRACTICE_SPEC, build_labe
 
 def test_selection_sizes(selection):
     main = [r for r in selection if r["purpose"] == "main"]
-    assert len(main) == sum(LABEL_SET_SPEC.values()) == 200
+    assert len(main) == sum(LABEL_SET_SPEC.values()) == 120
     assert len(selection) - len(main) == sum(PRACTICE_SPEC.values()) == 12
-    assert collections.Counter(r["split"] for r in main) == collections.Counter(LABEL_SET_SPEC)
+    assert collections.Counter(f"{r['split']}/{r['block']}" for r in main) == collections.Counter(LABEL_SET_SPEC)
 
 
 def test_practice_never_overlaps_main(selection):
@@ -26,14 +26,16 @@ def test_practice_never_overlaps_main(selection):
 
 
 def test_selection_is_balanced_and_deterministic(rows, selection):
-    train = [r for r in selection if r["purpose"] == "main" and r["split"] == "train"]
-    assert set(collections.Counter((r["direction"], r["template"]) for r in train).values()) == {5}  # 80 / 16
+    for g in LABEL_SET_SPEC:  # 12 per validation block; directional blocks get 6 left and 6 right
+        rs = [r for r in selection if r["purpose"] == "main" and f"{r['split']}/{r['block']}" == g]
+        if rs[0]["direction"]:
+            assert collections.Counter(r["direction"] for r in rs) == {"left": 6, "right": 6}
     assert select_label_prompts(rows) == selection
 
 
 def test_selection_fails_clearly_when_a_split_is_too_small(rows):
     with pytest.raises(ValueError):
-        select_label_prompts(rows, {"test_all_new": 10_000}, {})
+        select_label_prompts(rows, {"val/all_new": 10_000}, {})
 
 
 # ---- building the set
@@ -41,8 +43,8 @@ def test_selection_fails_clearly_when_a_split_is_too_small(rows):
 def test_set_contents(label_set):
     set_dir, _ = label_set
     key = load_key(set_dir)
-    assert collections.Counter(v["kind"] for v in key.values()) == {"original": 200, "repeat": 10}
-    assert len(list((set_dir / "images").glob("*.png"))) == 210
+    assert collections.Counter(v["kind"] for v in key.values()) == {"original": 120, "repeat": 10}
+    assert len(list((set_dir / "images").glob("*.png"))) == 130
     for lid, v in key.items():
         assert v["sha256"] == sha256_file(set_dir / "images" / f"{lid}.png")
         assert key[v["source_label_id"]]["kind"] == "original"
@@ -91,7 +93,7 @@ def test_practice_set(demo_run, tmp_path):
 
 def test_set_report(label_set):
     text = (label_set[0] / "report.md").read_text()
-    assert "210 images to label" in text and "`control_overcast`" in text and "do not open `key.json`" in text
+    assert "130 images to label" in text and "`val/ood_nodir`" in text and "do not open `key.json`" in text
 
 
 # ---- the drawn demo images
@@ -122,8 +124,8 @@ def test_demo_png_is_valid():
 
 def test_demo_run_records_what_was_drawn(demo_run, selection):
     rows = [json.loads(l) for l in (demo_run / "manifest.jsonl").read_text().splitlines()]
-    assert len(rows) == len(selection) == 212
+    assert len(rows) == len(selection) == 132
     assert all((demo_run / m["path"]).exists() for m in rows)
-    assert all(m["demo_drawn"] is None for m in rows if not m["expects_shadow"])
+    assert all(m["demo_drawn"] is None for m in rows if m["expects_shadow"] is False)
     follows = [m["demo_drawn"] == m["direction"] for m in rows if m["direction"]]
     assert 0.4 < sum(follows) / len(follows) < 0.8  # about 60%, as documented

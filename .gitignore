@@ -15,8 +15,9 @@ Thumbs.db
 # ---- Secrets
 .env
 *.token
+*.zip
 
-# ---- Code from other projects: cloned by envs/setup_*.sh. Keep only the README and the
+# ---- Code from other projects: cloned by setup/setup_*.sh. Keep only the README and the
 #      .commit files that pin which version we use.
 third_party/*
 !third_party/README.md
@@ -26,7 +27,8 @@ third_party/*
 #      key.json stores each image's fingerprint, so the zip is checked when you label.
 runs/
 data/labelsets/*/images/
-data/*_images.zip
+*.zip
+sundial_zips/
 
 # ---- Demo data (drawn images for trying the pipeline, never real data)
 data/labelsets/demo/
@@ -45,3 +47,7 @@ wandb/
 #   data/labelsets/<set>/key.json, set.json, report.md
 #   data/labels/<set>/*.jsonl                       everyone's labels: commit after every session
 #   data/final/<set>/                               final labels and the report
+#   results/                                SSIS pairs and the evaluation reports
+
+# evaluation bundle shared via Google Drive (cluster: scripts/evaluation/final_report.py)
+sundial_eval/

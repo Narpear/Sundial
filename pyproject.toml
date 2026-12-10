@@ -13,6 +13,7 @@ dependencies = []
 [project.optional-dependencies]
 train = ["torch==2.5.1", "diffusers==0.32.2", "transformers==4.47.1", "accelerate==1.2.1", "sentencepiece", "protobuf", "huggingface_hub"]
 test = ["pytest"]
+eval = ["numpy", "matplotlib", "pillow"]   # scripts/evaluation/eval_*.py (CPU only)
 
 [tool.setuptools.packages.find]
 include = ["sundial*"]

@@ -1,0 +1,65 @@
+{
+  "n_images": 240,
+  "n_directed": 192,
+  "min_score": 0.5,
+  "checks": [
+    {
+      "check": "Clear images: points the same way as all labellers",
+      "value": 0.7391304347826086,
+      "detail": "68 of 92; SSIS found no shadow in 18; of the 74 where it found one, 68 point the same way",
+      "rule": "PASS at 90% or more",
+      "status": "FAIL"
+    },
+    {
+      "check": "Spectrum: rank correlation with our vote score",
+      "value": 0.5727306522855791,
+      "detail": "240 images",
+      "rule": "PASS at 0.6 or more",
+      "status": "FAIL"
+    }
+  ],
+  "passed": false,
+  "size_by_n_saw_side": {
+    "0": {
+      "n": 59,
+      "mean_size": 0.06568666691270536
+    },
+    "1": {
+      "n": 43,
+      "mean_size": 0.10522131140816718
+    },
+    "2": {
+      "n": 43,
+      "mean_size": 0.17702753013190448
+    },
+    "3": {
+      "n": 95,
+      "mean_size": 0.32018423391688594
+    }
+  },
+  "detection": {
+    "we_saw_side": 132,
+    "shadow_found_when_we_saw_side": 101,
+    "we_saw_no_side": 108,
+    "no_shadow_found_when_we_saw_none": 61
+  },
+  "mirror": {
+    "n": 131,
+    "flips": 118,
+    "correlation": 0.8538828636225421
+  },
+  "r_dir_by_final_label": {
+    "follows the prompt": {
+      "n": 51,
+      "mean_r_dir": 0.34641048652417367
+    },
+    "opposite side": {
+      "n": 39,
+      "mean_r_dir": -0.31969926699750795
+    },
+    "no clear side": {
+      "n": 34,
+      "mean_r_dir": 0.04759944799042317
+    }
+  }
+}

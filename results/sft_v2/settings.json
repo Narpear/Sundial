@@ -1,0 +1,50 @@
+{
+  "model": "stabilityai/stable-diffusion-3.5-medium",
+  "dataset": "sft_dataset_v2.zip",
+  "dataset_rows": 1282,
+  "mirrored_copies": "used as supplied; no extra mirroring or relabeling",
+  "precision": "bf16",
+  "steps": 600,
+  "save_every": 300,
+  "batch": 8,
+  "lr": 0.0001,
+  "seed": 0,
+  "lora": {
+    "r": 32,
+    "alpha": 64,
+    "init_lora_weights": "gaussian",
+    "target_modules": [
+      "attn.add_k_proj",
+      "attn.add_q_proj",
+      "attn.add_v_proj",
+      "attn.to_add_out",
+      "attn.to_k",
+      "attn.to_out.0",
+      "attn.to_q",
+      "attn.to_v"
+    ]
+  },
+  "evaluation_prompts": 240,
+  "directed_prompts": 192,
+  "nodir_prompts": 48,
+  "evaluation_seed": 1000,
+  "sampler": {
+    "num_inference_steps": 40,
+    "guidance_scale": 4.5,
+    "height": 512,
+    "width": 512,
+    "noise_level": 0
+  },
+  "side_clear_threshold": 0.15,
+  "lgtm": {
+    "channel": 7,
+    "strength": 1.0,
+    "radius": 0.25,
+    "shape": "point",
+    "mask_side": "requested light side",
+    "direction_text_removed": true
+  },
+  "pickscore_text": "sundial.reward.preference.scoring_text(objects, scene)",
+  "gpu_rate_usd_per_second": 0.000694,
+  "cost_is_gpu_only_estimate": true
+}

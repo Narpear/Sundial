@@ -1,9 +1,9 @@
 """Run SSISv2 on a folder of images (and their mirrors) and save every object-shadow pair.
 
-Runs inside the SSIS environment only (Modal image in modal_app.py, or sundial-verifier). It needs
+Runs inside the SSIS environment only (Modal image in modal_ssis.py). It needs
 torch, detectron2, AdelaiDet (SSIS), OpenCV and numpy, so nothing else in the repo imports it.
-It makes NO left/right decision: rule.py does that from the saved pairs, so thresholds can be
-re-tuned without running SSIS again.
+It makes NO left/right decision: sundial/reward/direction.py scores the saved pairs, so the reward can
+change without running SSIS again.
 
 Writes to --out:
   pairs.jsonl      one line per image (and per mirror, "flipped": true):
@@ -14,11 +14,11 @@ Writes to --out:
                      obj_centre, sh_centre       mask centroids [x, y]
                      obj_bbox, sh_bbox           [x0, y0, x1, y1]
                      contact                     mean of object-mask pixels in the bottom 10% of its bbox
-                     obj_offset, sh_offset       SSIS association offsets (logged, not used by the rule)
-  raw/<id>.npz     masks + classes, for drawing overlays (not needed by the rule)
+                     obj_offset, sh_offset       SSIS association offsets (logged, not used by the reward)
+  raw/<id>.npz     masks + classes, for drawing overlays (not needed by the reward)
   stats.json       timing, GPU, versions
 
-  python sundial/verifier/ssis_detect.py --ssis-root third_party/SSIS --images DIR --out DIR --flip
+  python sundial/verifier/ssis_detect.py --ssis-root /opt/SSIS --images DIR --out DIR --flip
 """
 import argparse
 import json
@@ -43,7 +43,7 @@ def build_predictor(ssis_root: Path, score_th: float):
     cfg = get_cfg()
     cfg.merge_from_file(str(ssis_root / "configs/SSIS/MS_R_101_BiFPN_SSISv2_demo.yaml"))
     cfg.MODEL.WEIGHTS = str(ssis_root / CKPT)
-    # the official demo's thresholds; the real confidence cut is applied later, in rule.py
+    # the official demo's thresholds; the real confidence cut is applied later, in sundial/reward/direction.py
     cfg.MODEL.FCOS.INFERENCE_TH_TEST = score_th
     cfg.MODEL.RETINANET.SCORE_THRESH_TEST = score_th
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = score_th
@@ -97,6 +97,29 @@ def extract_pairs(cls, score, assoc, offset, masks):
     return out
 
 
+def detect(pred, im):
+    """SSIS on one BGR image -> (record, raw): record = {"hw", "n_instances", "pairs"} (as in pairs.jsonl),
+    raw = (cls, score, assoc, masks) for the overlay files. Used by main() and by the training service."""
+    with torch.no_grad():
+        inst = pred(im)[0]["instances"]  # SSIS returns None when it finds nothing
+    inst = inst.to("cpu") if inst is not None else None
+    n = len(inst) if inst is not None else 0
+    H, W = im.shape[:2]
+    if n:
+        cls = _np(inst.pred_classes).astype(int)
+        score = _np(inst.scores).astype(float)
+        assoc = np.asarray(inst.pred_associations, dtype=int)
+        offset = _np(inst.offset).astype(float)
+        masks = _np(inst.pred_masks).astype(bool)
+    else:
+        cls = assoc = np.zeros(0, int)
+        score = np.zeros(0)
+        offset = np.zeros((0, 2))
+        masks = np.zeros((0, H, W), bool)
+    record = dict(hw=[H, W], n_instances=n, pairs=extract_pairs(cls, score, assoc, offset, masks))
+    return record, (cls, score, assoc, masks)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ssis-root", required=True, type=Path)
@@ -122,27 +145,11 @@ def main():
             for flipped, im in variants:
                 torch.cuda.synchronize()
                 t = time.time()
-                with torch.no_grad():
-                    inst = pred(im)[0]["instances"]  # SSIS returns None when it finds nothing
+                record, (cls, score, assoc, masks) = detect(pred, im)
                 torch.cuda.synchronize()
                 times.append(time.time() - t)
-                inst = inst.to("cpu") if inst is not None else None
-                n = len(inst) if inst is not None else 0
-                H, W = im.shape[:2]
-                if n:
-                    cls = _np(inst.pred_classes).astype(int)
-                    score = _np(inst.scores).astype(float)
-                    assoc = np.asarray(inst.pred_associations, dtype=int)
-                    offset = _np(inst.offset).astype(float)
-                    masks = _np(inst.pred_masks).astype(bool)
-                else:
-                    cls = assoc = np.zeros(0, int)
-                    score = np.zeros(0)
-                    offset = np.zeros((0, 2))
-                    masks = np.zeros((0, H, W), bool)
-                pairs = extract_pairs(cls, score, assoc, offset, masks)
-                f.write(json.dumps(dict(image_id=p.stem, flipped=flipped, hw=[H, W], n_instances=n,
-                                        pairs=pairs)) + "\n")
+                H, W = record["hw"]
+                f.write(json.dumps(dict(image_id=p.stem, flipped=flipped, **record)) + "\n")
                 np.savez_compressed(args.out / "raw" / f"{p.stem}{'__flip' if flipped else ''}.npz",
                                     cls=cls, score=score, pair=assoc, hw=np.array([H, W]),
                                     masks=np.packbits(masks.ravel()))
