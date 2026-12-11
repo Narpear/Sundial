@@ -2,16 +2,19 @@
 
 [← Main page](../../README.md)
 
-`R = alpha * R_dir + beta * R_cons + gamma * R_pref`; with no trusted pair (the gate) `R = -1 + gamma * R_pref`.
+`R = alpha * R_dir + beta * (R_cons - 1) + gamma * R_pref`; with no trusted pair (the gate) `R = -1 + gamma * R_pref`.
+This is the reward of every SSIS training run (`sundial/train/reward_fn.py`). The VLM-judge reward, the RQ2
+baseline, is at the end of this page.
 
 | Component | Asks | Status | Code |
 | --- | --- | --- | --- |
 | Gate | did SSIS find a shadow it trusts? | built | `pairs.py`, applied in `combine.py` |
-| R_dir | do the shadows fall on the requested side? | built; **does not pass its checks yet** | `direction.py` |
-| R_cons | do several shadows lean the same way? | built; in the training reward (`combine.py`); evaluation scripts log it in `scores.csv` | `consistency.py` |
-| R_pref | has quality dropped? (PickScore) | built; needs its norm (below) | `preference.py` |
-| Settings | weights (alpha 1.0, beta 0.5, gamma 0.1: not tuned), R_cons mode, R_pref clip | | `config.py` |
-| Total | the gate and the weights | built | `combine.py` |
+| R_dir | do the shadows fall on the requested side? | used in training; 1 of its 2 label checks passes (below) | `direction.py` |
+| R_cons | do several shadows lean the same way? | used in training (mode `v3`); evaluation scripts log it in `scores.csv` | `consistency.py` |
+| R_pref | has quality dropped? (PickScore) | used in training; norm in `data/reward/pickscore_norm.json` | `preference.py` |
+| Settings | weights (alpha 0.8, beta 0.5, gamma 0.1: not tuned), R_cons mode, R_pref clip | | `config.py` |
+| Total | the gate and the weights | used in training | `combine.py` |
+| VLM judge | which side is the light on, by Qwen2.5-VL-7B? | the RQ2 baseline reward | `vlm.py`, `vlm_server.py` |
 
 ```python
 from sundial.reward.combine import reward
@@ -31,7 +34,8 @@ no shadow (-1). With R_dir's TAU this matters more: a clearly wrong shadow is ex
 
 | `cons_mode` | R_cons | Notes |
 | --- | --- | --- |
-| `v2` (default) | fewer than 2 pairs: 0; else `1 - (total - net) / (total + eps)`, `eps = cons_eps_frac * sum a` (0.05) | in [0, 1]; no bonus for one shadow; tiny opposite offsets are not punished like real opposite shadows |
+| `v3` (default) | one-object prompt, or fewer than 2 pairs: 1; else the `v2` formula. `combine.py` adds `beta * (R_cons - 1)` | a penalty only: conflicting shadows cost up to -beta, nothing is added for merely having a shadow |
+| `v2` | fewer than 2 pairs: 0; else `1 - (total - net) / (total + eps)`, `eps = cons_eps_frac * sum a` (0.05) | in [0, 1]; no bonus for one shadow; tiny opposite offsets are not punished like real opposite shadows |
 | `legacy` | `net / total` | one pair always 1; tiny opposite offsets give ~0 |
 
 R_cons needs no requested side, so it also scores prompts that ask for none.
@@ -44,8 +48,10 @@ z = (PickScore - mean) / sd;   R_pref = clip(z, pref_clip_low, pref_clip_high)  
 
 The image is scored against "a photo of <objects> <scene>" (no lighting words). The term guards quality: a much
 worse image costs up to -3, a better one gains at most +0.5. `mean` and `sd` come from untuned images of
-**training** prompts, saved with their source in `data/reward/pickscore_norm.json` (not fitted yet). `sd` is pooled
-within prompts when there are 2+ seeds, else overall; see `scripts/evaluation/reward_spread.py` for why it matters.
+**training** prompts, saved with their source in `data/reward/pickscore_norm.json`: the epoch-0 training samples of
+the `smoke_v5` run (10-step sampler, the images the training reward actually sees), mean 22.07, sd 0.71 within
+prompts. `pickscore_norm_40step_val.json` is an earlier norm from 40-step images, which score higher and vary less.
+See `scripts/evaluation/reward_spread.py` for why the spread matters.
 
 ```bash
 python scripts/evaluation/pickscore_norm.py --run <untuned training-prompt run>                 # sundial-train env
@@ -119,3 +125,20 @@ python scripts/evaluation/reward_vs_labels.py --run val_sd35 --no-mirror-retry -
 
 The evaluation scripts currently call `direction_reward` directly, so steps 2 and 3 are needed for a new component to
 show up. R_cons is computed from `pairs.jsonl`; R_pref needs the images.
+
+## The VLM-judge reward (RQ2 baseline)
+
+Qwen2.5-VL-7B-Instruct, in bf16, reads the light direction instead of SSIS (`vlm.py`). It is asked the light question
+and the shadow question on the image and on its left-right mirror; the four next-token probabilities over
+left / right / none are turned into "which side is the light on in the original image" and averaged. The mirror
+cancels the model's favourite side. On the 92 unanimous `val_sd35` images it agrees with people 93% of the time
+(`results/vlm_judge/val_sd35/`).
+
+```
+r_vlm = s * (P(left) - P(right))      s = +1 when the prompt asks for light from the left, -1 from the right
+R     = alpha * r_vlm + gamma * R_pref,  or -1 + gamma * R_pref when the VLM sees no shadow
+```
+
+Same alpha, gamma and R_pref as the SSIS reward; there is no R_cons (one answer per image, not per shadow). During
+training the judge runs as a local server on the training GPU (`vlm_server.py`, `sundial/train/vlm_reward_fn.py`);
+`modal_vlm.py` scores validation images on Modal.

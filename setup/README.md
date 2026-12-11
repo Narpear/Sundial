@@ -7,15 +7,15 @@ Generation, SSIS and scoring need different software, so there are three places 
 | Environment | For | Needs | Create |
 | --- | --- | --- | --- |
 | `sundial-data` | prompts, labelling, reward, evaluation, tests | any laptop | `conda env create -f setup/data.yml` |
-| `sundial-train` | generating images; RL training later. Also runs everything above | NVIDIA GPU (8 GB is enough to generate) | `conda env create -f setup/train.yml` |
-| Modal | SSIS (its own old CUDA build) and LGTM | Modal account; nothing to build locally | `pip install modal && modal token new` |
+| `sundial-train` | generating images, evaluating checkpoints, RL on AWS / Delta. Also runs everything above | NVIDIA GPU (8 GB is enough to generate) | `conda env create -f setup/train.yml` |
+| Modal | SSIS (its own old CUDA build), LGTM, SFT, RL training, the VLM judge | Modal account; nothing to build locally | `pip install modal && modal token new` |
 
 ## First time
 
 ```bash
 conda env create -f setup/data.yml
 conda activate sundial-data
-pip install modal && modal token new   # only to run SSIS or LGTM
+pip install modal && modal token new   # only to run SSIS, LGTM or training
 pip install matplotlib                 # only for the figures of compare_runs.py
 python setup/check_env.py              # MISSING is fine for packages of another environment
 python -m pytest -q
@@ -28,10 +28,12 @@ conda env create -f setup/train.yml
 conda activate sundial-train
 huggingface-cli login                  # first accept the license on the SD3.5-Medium Hugging Face page
 python setup/check_env.py              # must show your GPU and "logged in"
-bash setup/setup_train.sh              # later, for training: adds Flow-GRPO
+bash setup/setup_train.sh              # for training and checkpoint evaluation: adds Flow-GRPO
 ```
 
-LGTM on Modal also needs a Modal secret named `huggingface` holding your `HF_TOKEN`.
+LGTM, SFT and RL on Modal also need a Modal secret named `huggingface` holding your `HF_TOKEN` (another name:
+set `SUNDIAL_HF_SECRET`). Training and evaluation call the SSIS service: `modal deploy sundial/verifier/modal_ssis.py`
+once per Modal account.
 
 ## Pinned versions
 

@@ -8,14 +8,14 @@ What the data is, where it comes from, and how it is split. The numbers below ar
 
 ## What counts as data in this project
 
-There is **no image dataset**. Training is reinforcement learning: the model draws its own images
-and the reward scores them. So the data is:
+There is **no external image dataset**. RL training draws its own images and the reward scores them; the SFT
+data is also made from the model's own images. So the data is:
 
 | Kind | What | Where | Used for |
 | --- | --- | --- | --- |
 | **Prompts** | sentences with their requested lighting stored as a label | `data/prompts/` | training, validation, test |
 | **Human labels** | three people's left / right / none / unclear / conflict for generated images | `data/labelsets/`, `data/labels/`, `data/final/` | checking that the reward agrees with people (never training) |
-| **External benchmarks** | GenEval prompts, DrawBench prompts | downloaded at evaluation time | side effects: alignment, quality, diversity |
+| **SFT dataset** | untuned SD3.5-M images of training prompts, checked, relabelled and mirrored (below) | `sft_dataset_v2.zip` (not in git); raw images: `results/train_sd35/` | the SFT stage |
 
 ## How prompts are made
 
@@ -101,7 +101,7 @@ one factor to an unseen value, answering *does it generalize, and along which fa
 
 | Part | Used for | Never used for |
 | --- | --- | --- |
-| Train | Flow-GRPO, SFT, best-of-N candidates | any reported number |
+| Train | Flow-GRPO, the SFT dataset | any reported number |
 | Validation | watching training, choosing settings and checkpoints | final results |
 | Test | final results, once per method, at the end | any decision. It is frozen before training starts. |
 | Human labels | checking the reward against people | training or tuning on test prompts |
@@ -139,3 +139,18 @@ same things and that each check really catches a broken file.
 **val_sd35** (done): 240 untuned SD3.5-Medium images, one per **validation** prompt, labelled by three
 people and adjudicated. Agreement and final labels: `data/final/val_sd35/report.md`. SSIS vs our labels:
 `results/val_sd35/kappa.md`. Test prompts are never labelled before the final evaluation.
+
+## SFT dataset (`sft_dataset_v2.zip`)
+
+One untuned SD3.5-M image per training prompt (seed 1000, the `train_sd35` run, `sundial/sft/modal_base_images.py`).
+Each (prompt, image) pair was checked visually with an AI assistant (not SSIS, so that the evaluation judge is not
+also the data filter):
+
+- the light matches the prompt: **kept**;
+- the light is on the other side: the direction words are **swapped** and the pair is kept;
+- two objects whose shadows disagree: **dropped**.
+
+Every kept pair is also **mirrored** (image flipped, direction words swapped again), so each scene appears with both
+words. Result: 1,282 pairs (481 kept images, their 481 mirrors, 320 prompts without a direction). Only training
+prompts are used. `sundial/train/sft_data.py` is the earlier version of the same idea with SSIS as the checker (the
+pilot `sft_v1`).

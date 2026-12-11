@@ -103,8 +103,16 @@ SUNDIAL_HF_SECRET=<name of your Modal Hugging Face secret> \
 ```
 
 - **The SFT LoRA** must be on the `sundial-train` volume at `<sft name>/lora/`.
-- **Defaults:** 40 epochs (80 steps), with a checkpoint every 20 epochs. Change them with `--epochs` and `--save-freq`.
-- **Evaluate the checkpoints** with `scripts/train/eval_val.py` on any GPU machine.
+- **Defaults:** 40 epochs (80 steps), with a checkpoint every 20 epochs. Our runs used `--epochs 150 --save-freq 25`
+  (300 steps). Reward ablations: `--weights '{"gamma": 0}'` (no R_pref), and so on.
+- **Stopping and continuing:** every `--save-freq` epochs the full training state is saved. With `--max-minutes` the run
+  stops after a save; `--step resume --name <run name>` continues it, on this account or another one
+  (`scripts/train/move_run.py`).
+- **The VLM-judge reward:** `sundial/train/modal_train_vlm.py`, same settings and the same save / resume (see its
+  docstring). Qwen2.5-VL runs on the training GPU; SSIS is not used during the run.
+- **Evaluate the checkpoints** with `scripts/train/eval_val.py` on any GPU machine, or on Modal with
+  `sundial/train/modal_eval_test.py` (test set by default). Both write the layout of
+  `scripts/evaluation/BUNDLE_README.md`.
 
 ## If something goes wrong
 

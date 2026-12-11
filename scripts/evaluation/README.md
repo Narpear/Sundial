@@ -2,6 +2,9 @@
 
 [← Main page](../../README.md) · the reward: [sundial/reward/](../../sundial/reward/README.md) · outputs: [results/](../../results/README.md)
 
+These scripts score the **baseline runs** in `results/` (untuned, LGTM). The trained models are evaluated with the
+`eval_*.py` scripts on the evaluation bundle: [BUNDLE_README.md](BUNDLE_README.md).
+
 Reads `results/<run>/`, needs no GPU or images. Environment: `sundial-data`; figures need `pip install matplotlib`
 (without it the tables are updated but old figures stay).
 

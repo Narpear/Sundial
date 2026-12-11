@@ -56,21 +56,28 @@ sundial_eval/
 | Folder | What | Test | Val |
 |---|---|---|---|
 | `untrained` | SD3.5-Medium, no fine-tuning | ✓ | ✓ |
-| `lgtm` | LGTM (training-free baseline), imported from the earlier evaluation | ✓ (seed 1000 only; no images, no PickScore) | |
+| `lgtm` | LGTM (training-free baseline), imported from the earlier evaluation (`import_baseline.py`) | ✓ (seed 1000 only) | |
 | `sft_v2` | SFT on AI-labelled, relabelled self-generated images (600 steps) | ✓ | ✓ |
-| `sftrl_ssis_s<step>` | SFT + Flow-GRPO with the SSIS reward (run `rlsft_v3`), checkpoints every 50 steps | step 300 | 50-300 |
+| `sftrl_ssis_s<step>` | **Sundial:** SFT + Flow-GRPO with the SSIS reward (run `rlsft_v3`), checkpoints every 50 steps | step 300 | 50-300 |
+| `sftrl_vlm` / `sftrl_vlm_s<step>` | SFT + Flow-GRPO with the VLM-judge reward (RQ2), same settings, checkpoints every 40 steps | step 300 | 40-300 |
 | `rl_only_s<step>` | Flow-GRPO with the SSIS reward from the untrained model, same settings (run `rl_only_v1`) | steps 60 and 300 | 60-300 |
+| `nopref_s<step>` | ablation: Sundial without R_pref (`WEIGHTS='{"gamma": 0}'`, run `rlsft_nopref_v1`) | step 300 | 50-300 |
+| `norcons_s300` | ablation: Sundial without R_cons | step 300 | step 300 |
 
 Checkpoints were chosen on validation by the paired shift of the shadow toward the correct side, compared with the
-untrained model: step 300 for SFT + RL, step 60 for RL only (step 300 is also included, at the same compute).
+untrained model: step 300 for SFT + RL, step 60 for RL only (step 300 is also included, at the same compute). The
+ablations and the VLM run use their final checkpoint (step 300). To include the ablations in the tables, add
+`nopref_s300` and `norcons_s300` to `models` in `final_eval.json` (step 2 below).
 
 **`models/`:**
 - `sft_v2_step600`: the SFT LoRA.
 - `sftrl_ssis_step300`: an RL LoRA **on top of** the SFT model. Merge `sft_v2_step600` into the transformer first,
   then load this LoRA (`sundial/train/val_eval.py`, `set_model`).
 - `rl_only_step60` and `rl_only_step300`: RL LoRAs on the untrained model.
+- The VLM and ablation LoRAs (also on top of `sft_v2_step600`) are shared as separate zips
+  (`sftrl_vlm_model.zip`, `ablate_no_rcons_model.zip`).
 
-## Adding a model (e.g. SFT + RL with the VLM reward, or an ablation)
+## Adding a model
 
 1. **Generate and score its test images,** on a GPU machine with the repo set up. This writes
    `sundial_eval/test/<id>/` and `sundial_eval/test/nodir/<id>/` in exactly this layout:
