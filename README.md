@@ -3,9 +3,6 @@
 Teach SD3.5-Medium to put the light where the prompt asks, using a reward that *measures* the shadows in each
 image (reinforcement learning with Flow-GRPO).
 
-**Status.** Prompts, labels, untuned and LGTM images, SSIS and the reward terms (R_dir, R_cons, R_pref) work.
-R_pref's norm is not fitted yet, and RL training is not built yet.
-
 ## Overall picture
 
 ```
